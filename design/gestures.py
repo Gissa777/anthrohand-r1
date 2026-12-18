@@ -12,6 +12,8 @@ import os
 import random
 import shutil
 import sys
+import functools
+print = functools.partial(print, flush=True)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "cad"))
@@ -98,6 +100,45 @@ def sat_pen(A, B, margin=MARGIN):
     return best
 
 
+def seg_dist(p1, q1, p2, q2):
+    """Shortest distance between segments p1-q1 and p2-q2."""
+    d1 = [q1[i] - p1[i] for i in range(3)]
+    d2 = [q2[i] - p2[i] for i in range(3)]
+    r = [p1[i] - p2[i] for i in range(3)]
+    a, e, f = dot(d1, d1), dot(d2, d2), dot(d2, r)
+    c, b = dot(d1, r), dot(d1, d2)
+    den = a * e - b * b
+    s_ = min(1.0, max(0.0, (b * f - c * e) / den)) if den > 1e-9 else 0.0
+    t = (b * s_ + f) / e
+    if t < 0.0:
+        t, s_ = 0.0, min(1.0, max(0.0, -c / a))
+    elif t > 1.0:
+        t, s_ = 1.0, min(1.0, max(0.0, (b - c) / a))
+    v = [r[i] + d1[i] * s_ - d2[i] * t for i in range(3)]
+    return math.sqrt(dot(v, v))
+
+
+def dome(world, digit):
+    """The rounded fingertip: a cylinder of radius T/2 across the finger. Returns (end, end, radius)."""
+    L, W, T = DIGITS[digit]["dp"]
+    m = world[digit + "_dp"]
+    return apply(m, [-W / 2, L - T / 2, 0]), apply(m, [W / 2, L - T / 2, 0]), T / 2
+
+
+def stub(world, digit):
+    """Distal phalanx box without its rounded tip (the tip is handled by dome())."""
+    L, W, T = DIGITS[digit]["dp"]
+    m = world[digit + "_dp"]
+    return (apply(m, [0, (L - T) / 2, 0]), [[m[0][k], m[1][k], m[2][k]] for k in range(3)],
+            [W / 2, L / 2, T / 2], math.sqrt((W / 2) ** 2 + (L / 2) ** 2 + (T / 2) ** 2))
+
+
+def tip_gap(world, finger):
+    a0, a1, ra = dome(world, "thumb")
+    b0, b1, rb = dome(world, finger)
+    return seg_dist(a0, a1, b0, b1) - ra - rb
+
+
 def boxes(world, names):
     return {n: obb(world, n) for n in names}
 
@@ -136,10 +177,16 @@ def oppose(finger, seed=1):
     static = boxes(W_REST, links_of(*others) + ["palm", "ring_mc", "little_mc"])     # everything that stays put
     neighbours = boxes(W_REST, links_of(*others))
 
+    pinch = {("thumb_dp", finger + "_dp")}
+
     def collide(w):
         th = boxes(w, THUMB_LINKS)
         fi = boxes(w, links_of(finger))
-        return penetration(th, static, BASE) + penetration(th, fi, BASE) + penetration(fi, neighbours, BASE)
+        pen = penetration(th, static, BASE) + penetration(th, fi, BASE, pinch) + penetration(fi, neighbours, BASE)
+        # the two fingertips: their straight parts must not overlap, their rounded tips may touch
+        d = sat_pen(stub(w, "thumb"), stub(w, finger), 0.2)
+        g = tip_gap(w, finger)
+        return pen + d * d + (min(0.0, g - 0.3)) ** 2
 
     def cost(v):
         q = full(dict(zip(names, v)))
@@ -148,18 +195,19 @@ def oppose(finger, seed=1):
         pf, nf = pad(w, finger)
         d = [pf[i] - pt[i] for i in range(3)]
         # pads touch face to face: thumb pad sits 1 mm off the finger pad along its normal
-        tgt = [pf[i] + nf[i] * 1.0 - pt[i] for i in range(3)]
-        e = dot(tgt, tgt) + 30.0 * (1 + dot(nt, nf)) ** 2
+        # tip pinch: the two rounded fingertips 1 mm apart, pads turned towards each other
+        gap = tip_gap(w, finger)
+        e = (gap - 1.0) ** 2 + 2.0 * max(0.0, 0.3 + dot(nt, nf)) ** 2
         e += 40.0 * collide(w)
         e += 0.002 * sum(((x - REST[n]) / 30.0) ** 2 for n, x in zip(names, v))
-        return e, math.sqrt(dot(d, d)), dot(nt, nf)
+        return e, gap, dot(nt, nf)
 
     best = None
-    for _ in range(14):
+    for _ in range(16):
         v = [rng.uniform(*LIM[n]) for n in names]
         e = cost(v)[0]
         step = 20.0
-        while step > 0.02:
+        while step > 0.1:
             improved = False
             for i, n in enumerate(names):
                 for s in (step, -step):
@@ -202,11 +250,11 @@ def thumb_wrap(base):
             return dot(d, d) + 30.0 * (1 + dot(nt, dorsal)) ** 2 + 60.0 * pen, math.sqrt(dot(d, d)), pen
 
         rng = random.Random(7)
-        for _ in range(20):
+        for _ in range(6):
             v = [rng.uniform(*LIM[n]) for n in names]
             e = cost(v)[0]
             step = 20.0
-            while step > 0.05:
+            while step > 0.1:
                 improved = False
                 for i, n in enumerate(names):
                     for s in (step, -step):
@@ -273,7 +321,7 @@ def main():
                 "dip_only", "open", "tabletop", "claw", "open",
                 "wrist_wave_a", "wrist_wave_b", "wrist_flex", "wrist_extend", "open"]
     out = {"gestures": g, "demo_sequence": sequence,
-           "opposition_reach": [{"finger": f, "pad_gap_mm": round(gap, 2), "pad_normal_dot": round(nd, 3)}
+           "opposition_reach": [{"finger": f, "tip_gap_mm": round(gap, 2), "pad_normal_dot": round(nd, 3)}
                                 for f, gap, nd, _, _ in report]}
     path = os.path.join(ROOT, "design", "gestures.json")
     json.dump(out, open(path, "w"), indent=1)
@@ -281,7 +329,7 @@ def main():
     shutil.copy(path, os.path.join(ROOT, "docs", "gestures.json"))
     shutil.copy(os.path.join(ROOT, "design", "hand_spec.json"), os.path.join(ROOT, "docs", "hand_spec.json"))
     for f, gap, nd, pose, pen in report:
-        print("oppose %-7s pad gap %5.2f mm  normal dot %+.2f  box penetration %.3f  %s" % (f, gap, nd, pen, pose))
+        print("oppose %-7s tip gap %5.2f mm  pad normal dot %+.2f  box penetration %.3f  %s" % (f, gap, nd, pen, pose))
 
 
 if __name__ == "__main__":

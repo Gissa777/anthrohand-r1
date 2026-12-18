@@ -1,282 +1,135 @@
 {
- "method": "overlap check of static poses only: chudware check_interference (exact mode, all 325 pairs of 26 components; forearm_frame and servo_bank excluded) on assemblies placed from cad/poses/<pose>.json; assemblies not saved. No motion/swept check. localization = offline octree sampling of the cad/ops primitive models in the same pose (approximate; volumes agree with exact to ~1%), depth_est_mm = 2*max inscribed radius of the overlap.",
- "limits_a": {
-  "pairs_checked": 325,
-  "complete": true,
-  "overlaps": [
-   {
-    "a": "thumb_dp",
-    "b": "ring_pp",
-    "volume_mm3": 248.7801,
-    "joint_internal": false
-   },
-   {
-    "a": "thumb_pp",
-    "b": "ring_pp",
-    "volume_mm3": 59.2964,
-    "joint_internal": false
-   },
-   {
-    "a": "forearm",
-    "b": "palm",
-    "volume_mm3": 23.6088,
-    "joint_internal": true,
-    "localization": {
-     "volume_est_mm3": 23.452,
-     "bbox_min": [
-      -5.39,
-      -8.86,
-      -10.3
-     ],
-     "bbox_max": [
-      -2.97,
-      -3.28,
-      -6.3
-     ],
-     "bbox_size": [
-      2.42,
-      5.58,
-      4.0
-     ],
-     "centroid": [
-      -4.64,
-      -6.31,
-      -8.19
-     ],
-     "depth_est_mm": 1.788,
-     "feature_pairs": {
-      "ArmPalmar x WristLugBar": 23.452
-     }
+ "method": "exact overlap check of static poses in Chudware; no motion between poses",
+ "notes": "26 components per pose (forearm_frame and servo_bank omitted), 325 pairs, all checks complete with no pair/geometry failures. Thumb-vs-finger and finger-vs-finger minima are over phalanx bodies (thumb_mc/pp/dp vs finger pp/mp/dp; different-finger pp/mp/dp). A value given as a lower bound means the pair was not within the tightest rows returned.",
+ "poses": {
+  "limits_a": {
+   "pairs_checked": 325,
+   "overlaps": [
+    {
+     "a": "thumb_dp",
+     "b": "ring_pp",
+     "volume_mm3": 248.7801,
+     "joint_internal": false
+    },
+    {
+     "a": "thumb_pp",
+     "b": "ring_pp",
+     "volume_mm3": 59.2964,
+     "joint_internal": false
+    },
+    {
+     "a": "thumb_dp",
+     "b": "middle_pp",
+     "volume_mm3": 2.0718,
+     "joint_internal": false
+    },
+    {
+     "a": "thumb_pp",
+     "b": "middle_pp",
+     "volume_mm3": 1.2718,
+     "joint_internal": false
     }
-   },
-   {
-    "a": "thumb_dp",
-    "b": "middle_pp",
-    "volume_mm3": 2.0718,
-    "joint_internal": false
-   },
-   {
-    "a": "thumb_pp",
-    "b": "middle_pp",
-    "volume_mm3": 1.2718,
-    "joint_internal": false
-   },
-   {
-    "a": "thumb_base",
-    "b": "thumb_mc",
-    "volume_mm3": 0.0166,
-    "joint_internal": true,
-    "localization": {
-     "volume_est_mm3": 0.0166,
-     "bbox_min": [
-      27.21,
-      10.09,
-      -19.35
-     ],
-     "bbox_max": [
-      29.38,
-      11.34,
-      -18.11
-     ],
-     "bbox_size": [
-      2.16,
-      1.25,
-      1.24
-     ],
-     "centroid": [
-      29.18,
-      10.33,
-      -18.98
-     ],
-     "depth_est_mm": 0.161,
-     "feature_pairs": {
-      "ArmNeckPalmar x LugBar": 0.0164,
-      "ArmPalmar x LugBar": 0.0002
-     }
+   ],
+   "clearances_mm": {
+    "forearm/palm": 0.5,
+    "thumb_base/thumb_mc": 0.0717,
+    "little_mc/little_pp": 0.3999,
+    "palm/index_pp": 0.3479,
+    "palm/middle_pp": 0.4,
+    "ring_mc/ring_pp": 0.4,
+    "palm/ring_mc": 0.2,
+    "palm/little_mc": 0.2,
+    "consecutive_phalanges_min": 0.1999,
+    "palm/thumb_base": 0.0999,
+    "thumb_vs_finger_min": "overlapping (4 pairs, see overlaps); tightest non-overlapping thumb_dp/ring_mp 3.6676",
+    "finger_vs_finger_min": {
+     "pair": "middle_pp/ring_pp",
+     "mm": 0.4904
     }
    }
-  ],
-  "thumb_vs_finger_min_clearance": "thumb overlaps middle_pp/ring_pp (see overlaps)"
+  },
+  "limits_b": {
+   "pairs_checked": 325,
+   "overlaps": [],
+   "clearances_mm": {
+    "forearm/palm": 0.5,
+    "thumb_base/thumb_mc": 0.4,
+    "little_mc/little_pp": 0.0362,
+    "palm/index_pp": 0.4,
+    "palm/middle_pp": 0.4,
+    "ring_mc/ring_pp": 0.348,
+    "palm/ring_mc": 0.2,
+    "palm/little_mc": 0.1999,
+    "consecutive_phalanges_min": 0.1999,
+    "palm/thumb_base": 0.0999,
+    "thumb_vs_finger_min": {
+     "pair": "thumb_dp/middle_dp",
+     "mm": 12.3588
+    },
+    "finger_vs_finger_min": {
+     "pair": "index_pp/middle_pp",
+     "mm": 1.9732
+    }
+   }
+  },
+  "limits_c": {
+   "pairs_checked": 325,
+   "overlaps": [],
+   "clearances_mm": {
+    "forearm/palm": 0.5,
+    "thumb_base/thumb_mc": 0.4,
+    "little_mc/little_pp": 0.4,
+    "palm/index_pp": 0.3999,
+    "palm/middle_pp": 0.3999,
+    "ring_mc/ring_pp": 0.4,
+    "palm/ring_mc": 0.1999,
+    "palm/little_mc": 0.2,
+    "consecutive_phalanges_min": 0.1999,
+    "palm/thumb_base": 0.0999,
+    "thumb_vs_finger_min": {
+     "pair": "thumb_pp/index_pp",
+     "mm": 42.0138
+    },
+    "finger_vs_finger_min": {
+     "pair": "middle_pp/ring_pp",
+     "mm": 0.8327
+    }
+   }
+  },
+  "limits_d": {
+   "pairs_checked": 325,
+   "overlaps": [],
+   "clearances_mm": {
+    "forearm/palm": 0.5,
+    "thumb_base/thumb_mc": 0.4,
+    "little_mc/little_pp": 0.3566,
+    "palm/index_pp": 0.4,
+    "palm/middle_pp": 0.4,
+    "ring_mc/ring_pp": 0.4,
+    "palm/ring_mc": 0.2,
+    "palm/little_mc": 0.2,
+    "consecutive_phalanges_min": 0.1999,
+    "palm/thumb_base": 0.1,
+    "forearm/thumb_base": 0.2169,
+    "thumb_vs_finger_min": "> 10.95 (lower bound; no thumb/finger pair among the 30 tightest phalanx pairs)",
+    "finger_vs_finger_min": {
+     "pair": "index_pp/middle_pp",
+     "mm": 2.76
+    }
+   }
+  }
  },
- "limits_b": {
+ "after_little_mc_neck_lengthened": {
+  "pose": "limits_b",
   "pairs_checked": 325,
-  "complete": true,
-  "overlaps": [
-   {
-    "a": "forearm",
-    "b": "palm",
-    "volume_mm3": 2.6026,
-    "joint_internal": true,
-    "localization": {
-     "volume_est_mm3": 2.6377,
-     "bbox_min": [
-      4.53,
-      -6.31,
-      6.3
-     ],
-     "bbox_max": [
-      5.4,
-      -3.59,
-      10.3
-     ],
-     "bbox_size": [
-      0.88,
-      2.72,
-      4.0
-     ],
-     "centroid": [
-      5.17,
-      -4.93,
-      7.8
-     ],
-     "depth_est_mm": 0.71,
-     "feature_pairs": {
-      "ArmDorsal x WristLugBar": 2.6377
-     }
-    }
-   }
-  ],
-  "thumb_vs_finger_min_clearance": ">4.83 mm (no thumb-vs-finger pair among 40 tightest gaps)",
-  "near_misses_below_0.25mm_excluding_design_gaps": [
-   {
-    "a": "little_mc",
-    "b": "little_pp",
-    "clearance_mm": 0.0121,
-    "joint_internal": true
-   }
-  ]
- },
- "limits_c": {
-  "pairs_checked": 325,
-  "complete": true,
-  "overlaps": [
-   {
-    "a": "forearm",
-    "b": "palm",
-    "volume_mm3": 12.4171,
-    "joint_internal": true,
-    "localization": {
-     "volume_est_mm3": 12.3061,
-     "bbox_min": [
-      -5.39,
-      -7.84,
-      6.3
-     ],
-     "bbox_max": [
-      -3.41,
-      -3.27,
-      10.3
-     ],
-     "bbox_size": [
-      1.98,
-      4.56,
-      4.0
-     ],
-     "centroid": [
-      -4.83,
-      -5.51,
-      8.0
-     ],
-     "depth_est_mm": 1.201,
-     "feature_pairs": {
-      "ArmDorsal x WristLugBar": 12.3061
-     }
-    }
-   },
-   {
-    "a": "thumb_base",
-    "b": "thumb_mc",
-    "volume_mm3": 0.059,
-    "joint_internal": true,
-    "localization": {
-     "volume_est_mm3": 0.059,
-     "bbox_min": [
-      26.91,
-      26.44,
-      13.4
-     ],
-     "bbox_max": [
-      27.49,
-      27.57,
-      14.23
-     ],
-     "bbox_size": [
-      0.58,
-      1.13,
-      0.83
-     ],
-     "centroid": [
-      27.12,
-      27.25,
-      13.84
-     ],
-     "depth_est_mm": 0.222,
-     "feature_pairs": {
-      "ArmDorsal x LugBar": 0.059
-     }
-    }
-   }
-  ],
-  "thumb_vs_finger_min_clearance": ">4.52 mm (same basis)"
- },
- "limits_d": {
-  "pairs_checked": 325,
-  "complete": true,
-  "overlaps": [
-   {
-    "a": "forearm",
-    "b": "palm",
-    "volume_mm3": 7.064,
-    "joint_internal": true,
-    "localization": {
-     "volume_est_mm3": 7.1243,
-     "bbox_min": [
-      4.22,
-      -7.27,
-      -10.3
-     ],
-     "bbox_max": [
-      5.4,
-      -3.6,
-      -6.3
-     ],
-     "bbox_size": [
-      1.19,
-      3.67,
-      4.0
-     ],
-     "centroid": [
-      5.05,
-      -5.67,
-      -8.15
-     ],
-     "depth_est_mm": 0.81,
-     "feature_pairs": {
-      "ArmPalmar x WristLugBar": 7.1243
-     }
-    }
-   }
-  ],
-  "thumb_vs_finger_min_clearance": ">6.33 mm (same basis)",
-  "near_misses_below_0.25mm_excluding_design_gaps": [
-   {
-    "a": "forearm",
-    "b": "thumb_base",
-    "clearance_mm": 0.2169,
-    "joint_internal": false
-   }
-  ]
- },
- "peace": {
-  "pairs_checked": 325,
-  "complete": true,
   "overlaps": [],
-  "thumb_vs_finger_min_clearance": ">5.86 mm (same basis)"
- },
- "hook": {
-  "pairs_checked": 325,
-  "complete": true,
-  "overlaps": [],
-  "thumb_vs_finger_min_clearance": ">6.87 mm (same basis)"
+  "clearances_mm": {
+   "little_mc/little_pp": 0.312,
+   "ring_mc/ring_pp": 0.348,
+   "palm/index_pp": 0.4,
+   "forearm/palm": 0.5,
+   "thumb_base/thumb_mc": 0.4
+  },
+  "note": "little_mc rebuilt after the main run; supersedes the 0.036 mm little_mc/little_pp value above"
  }
 }

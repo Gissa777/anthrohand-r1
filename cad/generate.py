@@ -120,6 +120,24 @@ def uj_derived(u):
     face = math.ceil((math.hypot(fo2, u["c"]) + 0.5) * 10) / 10   # parent head face offset
     return fo, fo2, a, face
 
+def neck_hw(u, yaw_deg, clear=0.35, cap=None):
+    """Widest arm half-width that clears the child's fork arm (inner face at fo, half thickness c)
+    when the child is yawed by yaw_deg and flexed to 90 deg: hw/cos(a) + c*tan(a) <= fo - clear."""
+    fo = u["c"] + u["g"]
+    a = math.radians(abs(yaw_deg))
+    hw = (fo - clear - u["c"] * math.tan(a)) * math.cos(a)
+    return min(hw, cap) if cap else hw
+
+
+def finger_neck(d):
+    """Palmar arm neck for a finger knuckle (fingers flex to 90 deg, extend only 30)."""
+    yaw = max(abs(LIMITS["mcp_abd"][0] + REST_YAW[d]), abs(LIMITS["mcp_abd"][1] + REST_YAW[d]))
+    a = math.radians(yaw)
+    aw = UJ["rm"] - 0.4
+    nk = (UJ["c"] + 0.35 + aw * math.sin(a)) / math.cos(a)      # where the full-width part must stop
+    return {"Palmar": (round(neck_hw(UJ, yaw, cap=1.7), 2), round(max(5.6, nk + 0.05), 2))}
+
+
 def hinge(bp, bd, fmax, ext):
     """Tongue-in-clevis hinge: child shoulder offset a, parent slot depth s."""
     a = bp + 0.5
@@ -210,19 +228,22 @@ class Part:
                          "+z", 0.6, 2 * u["c"] + 2, "cut")
         return a
 
-    def fork_parent(self, u, mx, my, hb=7.0, eyelets=True):
+    def fork_parent(self, u, mx, my, hb=7.0, eyelets=True, neck=None):
         """Distal head with top/bottom ears for a cross; abduction axis = Z through (mx,my)."""
         fo, fo2, _, face = uj_derived(u)
         aw = u["rm"] - 0.4
         self.box("HeadBlock", (mx - fo2, mx + fo2), (my - face - hb, my - face), (-fo2, fo2))
         for s, tag in ((1, "Dorsal"), (-1, "Palmar")):
             z = (fo, fo2) if s > 0 else (-fo2, -fo)
-            if s < 0 and u is UJ:
-                # Palmar arm is necked near the joint: at 90 deg flexion the child's fork arms swing
-                # through this level, and at an abduction limit a full-width arm is in their way.
-                nk = 5.6
+            # The arm is necked near the joint: when the child flexes towards 90 deg its fork arms swing
+            # through this level, and at an abduction angle a full-width arm is in their way.
+            # neck = {tag: (half width, length back from the joint centre)}; see neck_hw().
+            hw, nk = (neck or {}).get(tag, (aw, 0.0))
+            if nk >= face:
+                self.box("Arm" + tag, (mx - hw, mx + hw), (my - face - 0.2, my), z)
+            elif nk > 0:
                 self.box("Arm" + tag, (mx - aw, mx + aw), (my - face - 0.2, my - nk), z)
-                self.box("ArmNeck" + tag, (mx - 1.7, mx + 1.7), (my - nk - 0.2, my), z)
+                self.box("ArmNeck" + tag, (mx - hw, mx + hw), (my - nk - 0.2, my), z)
             else:
                 self.box("Arm" + tag, (mx - aw, mx + aw), (my - face - 0.2, my), z)
             self.cyl("Ear" + tag, (mx, my, s * (fo + fo2) / 2), "+z", u["rm"], u["te"])
@@ -356,7 +377,7 @@ def build_metacarpal(d):
     p.tongue(b, a)
     p.box("BaseBlock", (-6, 6), (a, a + 7), (-b, b))
     p.bone("Shaft", (0, a + 4, 0), (hx, hy - face - 4, 0), 5.0, 3.7)
-    p.fork_parent(UJ, hx, hy)
+    p.fork_parent(UJ, hx, hy, neck=finger_neck(d))
     p.cyl("TonguePinBore", (0, 0, 0), "+x", PIN + RUN, TONGUE + 2, "cut")
     p.cyl("CmcTendonAnchor", (0, a + 3.5, 0), "+z", 0.7, 2 * b + 2, "cut")
     p.fork_parent_cut(UJ, hx, hy)
@@ -386,7 +407,7 @@ def build_thumb_base():
     x, y, z, cb, w = thumb_mount()
     _, fo2, _, face = uj_derived(UJ)
     p = Part("thumb_base")
-    p.fork_parent(UJ, 0, 0, hb=8.0, eyelets=False)
+    p.fork_parent(UJ, 0, 0, hb=8.0, eyelets=False, neck={"Palmar": (1.3, 99), "Dorsal": (1.3, 99)})
     wl = [dot(w, x), dot(w, y), dot(w, z)]            # post direction in the thumb frame
     c0 = (0, -face - 4.0, 0)
     p.rod("MountPost", c0, add(c0, wl, 24.0), 3.4)
@@ -413,7 +434,7 @@ def build_palm():
         mx, my = MCP[d]
         bx, by = MC_BASE[d]
         p.bone("MC_%s_Shaft" % d, (bx, by, 0), (mx, my - face - 4, 0), 5.5, 4.2)
-        p.fork_parent(UJ, mx, my)
+        p.fork_parent(UJ, mx, my, neck=finger_neck(d))
     p.box("PalmWeb", (6, 24), (29, 80), (-2.5, 2.5))
     # 4th / 5th CMC clevises
     for d in ("ring", "little"):
@@ -441,7 +462,8 @@ def build_palm():
 def build_forearm():
     fo, fo2, aw, face = uj_derived(UJW)
     p = Part("forearm_mount")
-    p.fork_parent(UJW, 0, 0, hb=7.0, eyelets=False)
+    wn = round(neck_hw(UJW, max(abs(v) for v in LIMITS["wrist_dev"]), clear=0.4), 2)   # wrist flexes both ways
+    p.fork_parent(UJW, 0, 0, hb=7.0, eyelets=False, neck={"Palmar": (wn, 99), "Dorsal": (wn, 99)})
     p.box("Flange", (-20, 20), (-face - 11, -face - 7), (-15, 15))
     p.fork_parent_cut(UJW, 0, 0, hb=7.0, eyelets=False)
     for sx in (-15, 15):

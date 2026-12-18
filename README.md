@@ -70,18 +70,18 @@ That is a simulation of the drive logic, not of contact physics, and the torque 
 | All 25 CAD parts build as valid solids in the Chudware CAD kernel | Passed; STEP exports validate (servo bank: 48 reference bodies) |
 | Whole hand plus actuator bay, neutral pose, 28 components, 378 pairs | No overlap. Joint clearances measured at their design values (0.2 mm hinges, 0.3 mm knuckle crosses, 0.5 mm forks) |
 | Index finger, mated motion sweeps (25 samples each) | Every joint alone, full curl, and knuckle flexion 0–90° held at each abduction limit: all clear. Clearance palm to finger at 90° flexion is 0.35 mm at one limit and 0.40 mm at the other |
-| Knuckle defect from the first revision | **Fixed.** The finger's fork arm used to hit the palm's knuckle arm when flexed at an abduction limit. The arm is now necked to 3.4 mm near the joint. Re-tested on the index finger only; the other knuckles share the geometry |
-| Static pose checks in CAD (26 hand components, 325 pairs each) | Relaxed, claw, point, peace, hook: clear |
-| Finger knuckles at the corners of their limits (abduction limit with 60° and 90° flexion) | Clear, 0.35 mm or more, except the little finger at one corner (0.01 mm, effectively touching) |
-| **Wrist at combined flexion and deviation limits** | **Fails.** The palm's wrist fork cuts 0.7–1.8 mm into a forearm yoke arm at all four corners (2.6–23.6 mm³). Clear at neutral (0.58 mm) and for each axis within its mid range; see [issue 14](https://github.com/Gissa777/anthrohand-r1/issues/14) |
-| **Thumb base joint at two limit corners** | **Marginal.** 0.16–0.22 mm nicks (0.02–0.06 mm³) |
-| **Fist and thumb-to-finger poses** | **Not clean.** The pose solver avoids collisions with a simplified link model; in CAD the solved poses still overlap: 12–105 mm³ between the two pinching fingertips, 35 mm³ thumb on index in the fist, and the index crossing the middle finger in the index pinch (203 mm³). The animations show these poses. Results in `design/pose_interference_a.json` and `_b.json` |
-| Thumb pad reaches each finger pad within joint limits | Pad-to-pad gaps: index 1.07 mm, middle 1.49 mm, ring 0.99 mm, little 0.96 mm (target 1 mm). Solved kinematically; see the row above for the body overlaps |
+| Knuckle defect from the first revision | **Fixed.** The finger's fork arm used to hit the palm's knuckle arm when flexed at an abduction limit. The arm is now necked near the joint, sized per joint from its abduction range |
+| Static pose checks in CAD (26 hand components, 325 pairs each, exact mode) | Relaxed, claw, peace, hook, point, fist and all four thumb-to-fingertip pinches: **no overlapping bodies** |
+| Thumb tip reaches each fingertip within joint limits | Collision-free tip pinches found for all four fingers. Measured gap between the two distal phalanges in CAD: index 3.9 mm, middle 3.4 mm, ring 2.6 mm, little 1.8 mm. The solver aimed for 1 mm with a simplified fingertip model, so these are near-pinches, to be closed by the silicone pads or a finer solve |
+| Fist | No overlap; thumb lies over the index finger, 0.31 mm from its middle phalanx |
+| **Wrist at combined flexion and deviation limits** | **Fixed.** 0.50 mm clearance at all four corners (it overlapped by 0.7-1.8 mm before the yoke arms were narrowed) |
+| Finger knuckles at the corners of their limits | Clear: 0.35 mm or more (index 0.35, ring 0.35, little 0.31 mm at their tightest corners) |
+| Thumb base joint at its limit corners | Clear but tight at one corner: 0.07 mm at abduction 50° with flexion 50°; 0.40 mm at the other three |
 | Tendon map: 24 actuators, joint angles to drum angles and back | Round-trips for every gesture (error below 1e-12°). Largest drum rotation about 230° |
 | Grip controller | Passes its simulated self-test. **Not run on hardware** |
 | Viewer | Loads all 28 meshes, plays the sequence, grip panel works. Checked in a browser |
 
-Not verified: collisions in poses or along paths other than those listed, the thumb and wrist joints under a mated sweep, strength of printed parts (the necked knuckle arm in particular), tendon friction and routing, real moment arms, printability and fits, servo mounting and horn patterns against the ROBOTIS drawings, anything electrical.
+Not verified: collisions in poses or along paths other than those listed (the wrist and thumb joints were checked at static corner poses, not swept), strength of printed parts (the necked knuckle, thumb-base and wrist arms in particular: the wrist yoke arms are now 4.2 mm wide, the thumb-base arms 2.6 mm), tendon friction and routing, real moment arms, printability and fits, servo mounting and horn patterns against the ROBOTIS drawings, anything electrical.
 
 ## Repository layout
 

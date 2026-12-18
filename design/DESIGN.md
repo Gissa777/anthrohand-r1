@@ -97,6 +97,22 @@ Modelled: the 22 printed parts of the hand and wrist with pin bores, joint clear
 
 Not modelled yet: servo mounting holes and horn details, tendon and sheath paths, fingertip silicone pads, the set-screw hole that locks the thumb post, and pin retention features.
 
+## Knuckle, thumb-base and wrist arm necks
+
+Each two-axis joint is a cross held between two ears on the parent link, and the child link's fork straddles it. When the child flexes towards 90° its fork arms swing through the level of the parent's arm; if the joint is also abducted, a full-width arm is in their way. The arms are therefore necked near the joint. With the fork's inner face at distance `fo` from the axis and half thickness `c`, an arm of half width `hw` clears at abduction angle `a` when
+
+    hw / cos(a) + c · tan(a) ≤ fo − clearance
+
+and the full-width part of the arm must stop `(c + clearance + aw · sin(a)) / cos(a)` short of the joint centre (`aw` = full half width). `cad/generate.py` sizes every neck from this rule and the joint's abduction range. CAD checks at the limit corners agree with it to within 0.05 mm.
+
+| Joint | Arms necked | Neck width | Measured clearance at the worst limit corner |
+|---|---|---|---|
+| Finger knuckles | palmar | 3.4 mm (little finger 2.8 mm) | 0.31–0.40 mm |
+| Wrist | both (it flexes both ways) | 4.2 mm | 0.50 mm |
+| Thumb base | both | 2.6 mm | 0.07 mm at abduction 50° with flexion 50°; 0.40 mm elsewhere |
+
+The thumb base abducts to 50°, where the rule cannot be met for a full 90° of flexion; its neck was set from the flexion it actually has (50°). These necks are the thinnest load-bearing sections in the hand and their strength is unchecked.
+
 ## Fits
 
 - Pins press into the outer ears (bore 2.00 mm nominal; ream after printing) and run in the centre part (bore 2.10 mm).

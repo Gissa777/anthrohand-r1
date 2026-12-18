@@ -86,9 +86,8 @@
   <details><summary>24 servos, one per joint</summary>
   <table id="acts"><tr><th>#  joint</th><th>drum</th><th>mA</th></tr></table></details>
   <h2>Thumb opposition reach</h2>
-  <table id="reach"><tr><th>Thumb pad to</th><th>gap, mm</th></tr></table>
-  <p class="note">Solved inside the joint limits by <code>design/gestures.py</code>. A gap of about 1 mm means the
-    pads meet face to face.</p>
+  <table id="reach"><tr><th>Thumb tip to</th><th>gap, mm</th></tr></table>
+  <p class="note">Solved inside the joint limits by <code>design/gestures.py</code>. The target is a tip pinch with the two rounded fingertips 1 mm apart, without any link passing through another. The table is the solver's simplified model; measured on the CAD bodies the gaps are 1.8 to 3.9 mm and nothing overlaps.</p>
   <p class="note">Design-stage model: not yet built or load-tested.
     <a href="https://github.com/Gissa777/anthrohand-r1">Source, CAD and bill of materials</a>.</p>
 </aside>
@@ -286,7 +285,7 @@ const grip = (seconds = 1.2) => {
 document.getElementById('gripBtn').onclick = () => grip();
 document.getElementById('releaseBtn').onclick = () => { for (const k in contact) delete contact[k]; goTo('open'); };
 const reach = document.getElementById('reach');
-for (const r of lib.opposition_reach) reach.insertAdjacentHTML('beforeend', `<tr><td>${r.finger} pad</td><td>${r.pad_gap_mm.toFixed(2)}</td></tr>`);
+for (const r of lib.opposition_reach) reach.insertAdjacentHTML('beforeend', `<tr><td>${r.finger} tip</td><td>${r.tip_gap_mm.toFixed(2)}</td></tr>`);
 
 // ---- loop
 const resize = () => {
