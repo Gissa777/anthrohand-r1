@@ -29,6 +29,7 @@
   h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
        margin: 18px 0 8px; font-weight: 600; }
   h2:first-child { margin-top: 0; }
+  h2 small { text-transform: none; letter-spacing: 0; font-weight: 400; }
   .row { display: flex; flex-wrap: wrap; gap: 6px; }
   button { font: inherit; color: var(--ink); background: var(--chip); border: 1px solid var(--line);
            border-radius: 6px; padding: 5px 10px; cursor: pointer; }
@@ -64,7 +65,7 @@
 <div id="stage">
   <div id="title">
     <h1>ANTHROHAND-R1</h1>
-    <p>Left hand · 24 joints · geometry exported from the CAD parts · drag to orbit</p>
+    <p>Left hand · 24 joints, 24 tendon-drive servos · geometry exported from the CAD parts · drag to orbit</p>
   </div>
   <div id="status">loading…</div>
 </div>
@@ -72,9 +73,18 @@
   <h2>Gestures</h2>
   <div class="row" id="gestures"></div>
   <label class="check"><input type="checkbox" id="demo" checked> Play the demo sequence</label>
-  <label class="check"><input type="checkbox" id="couple" checked> Couple DIP to PIP (as built: one flexor tendon)</label>
+  <label class="check"><input type="checkbox" id="bay" checked> Show the forearm actuator bay</label>
+  <h2>Grip by motor current <small>(simulated)</small></h2>
+  <label class="joint"><span>strength</span><input type="range" id="strength" min="5" max="100" value="30" aria-label="grip strength"><output id="strengthOut"></output></label>
+  <label class="joint"><span>object size</span><input type="range" id="objsize" min="20" max="90" value="55" aria-label="object size"><output id="objOut"></output></label>
+  <div class="row"><button id="gripBtn">Grip</button><button id="releaseBtn">Release</button></div>
+  <p class="note" id="gripNote">Fingers close until they meet the object, then each servo holds its current ceiling.
+    The encoders report where every joint stopped.</p>
   <h2>Joints (degrees)</h2>
   <div id="joints"></div>
+  <h2>Actuators: drum angle and current</h2>
+  <details><summary>24 servos, one per joint</summary>
+  <table id="acts"><tr><th>#  joint</th><th>drum</th><th>mA</th></tr></table></details>
   <h2>Thumb opposition reach</h2>
   <table id="reach"><tr><th>Thumb pad to</th><th>gap, mm</th></tr></table>
   <p class="note">Solved inside the joint limits by <code>design/gestures.py</code>. A gap of about 1 mm means the
@@ -116,9 +126,12 @@ const MAT = {
   palm: new THREE.MeshStandardMaterial({ color: 0xd9d2c2, roughness: 0.66, metalness: 0.02 }),
   cross: new THREE.MeshStandardMaterial({ color: 0xb4532a, roughness: 0.5, metalness: 0.15 }),
   mount: new THREE.MeshStandardMaterial({ color: 0x4b505a, roughness: 0.55, metalness: 0.3 }),
+  servo: new THREE.MeshStandardMaterial({ color: 0x2b2e35, roughness: 0.5, metalness: 0.2 }),
+  mark: new THREE.MeshStandardMaterial({ color: 0xe08a5b, roughness: 0.5, metalness: 0.1 }),
 };
 const matFor = part => part.startsWith('cross') ? MAT.cross
-  : part === 'forearm_mount' ? MAT.mount
+  : part === 'servo_bank' ? MAT.servo
+  : part.startsWith('forearm') ? MAT.mount
   : (part === 'palm' || part.endsWith('_mc') && !part.startsWith('thumb') || part === 'thumb_base') ? MAT.palm : MAT.link;
 
 const [spec, lib] = await Promise.all([
@@ -133,7 +146,9 @@ const loadGeo = part => {
   if (!geoCache.has(part)) geoCache.set(part, loader.loadAsync(`meshes/${part}.stl`).then(g => { g.computeVertexNormals(); return g; }));
   return geoCache.get(part);
 };
-const nodes = {}, joints = {};
+const nodes = {}, joints = {}, bayParts = [];
+const bayBox = document.getElementById('bay');
+if (params.get('bay') === '0') bayBox.checked = false;
 const root = new THREE.Group();
 scene.add(root);
 let loaded = 0;
@@ -147,9 +162,11 @@ for (const c of spec.components) {
   fixed.add(jointNode);
   (c.parent ? nodes[c.parent] : root).add(fixed);
   nodes[c.id] = jointNode;
-  if (c.joint) joints[c.joint] = { node: jointNode, axis: new THREE.Vector3(...c.axis).normalize(), limits: c.limits, rest: c.rest, couple: c.couple, comp: c.id };
+  if (c.joint) joints[c.joint] = { node: jointNode, axis: new THREE.Vector3(...c.axis).normalize(), limits: c.limits, rest: c.rest, comp: c.id };
   pending.push(loadGeo(c.part).then(g => {
-    jointNode.add(new THREE.Mesh(g, matFor(c.part)));
+    const mesh = new THREE.Mesh(g, matFor(c.part));
+    if (c.part === 'servo_bank' || c.part === 'forearm_frame') { bayParts.push(mesh); mesh.visible = bayBox.checked; }
+    jointNode.add(mesh);
     status.textContent = ++loaded < spec.components.length ? `loading meshes ${loaded}/${spec.components.length}` : '';
   }).catch(() => { status.textContent = `missing mesh: ${c.part}.stl`; }));
 }
@@ -157,14 +174,26 @@ for (const c of spec.components) {
 // ---- pose state
 const q = {}, from = {}, to = {};
 for (const [name, j] of Object.entries(joints)) q[name] = from[name] = to[name] = j.rest;
-const coupleBox = document.getElementById('couple');
 const resolve = pose => {
   const out = {};
   for (const [name, j] of Object.entries(joints)) out[name] = name in pose ? pose[name] : j.rest;
-  if (coupleBox.checked) for (const [name, j] of Object.entries(joints))
-    if (j.couple && !(name in pose)) out[name] = j.couple.ratio * out[j.couple.to];
   return out;
 };
+// ---- actuators: drum angle = sum(moment arm x joint angle) / drum radius; a spoke on every drum shows it
+const STALL = { 'XL330-M288-T': 1470, 'XC330-M288-T': 1800 };
+const drumDeg = a => a.path.reduce((s, p) => s + p.arm_mm * (q[p.joint] - joints[p.joint].rest), 0) / a.drum_radius_mm;
+const contact = {};                       // joint -> held current (mA) while gripping
+const spokes = [];
+for (const a of spec.actuators) {
+  const g = new THREE.Group();
+  g.position.set(...a.drum_at);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(13, 2.2, 1.2), MAT.mark);
+  bar.position.z = a.drum_axis[2] * 4.2;
+  g.add(bar);
+  nodes.forearm.add(g);
+  spokes.push({ a, g });
+  bayParts.push(bar);
+}
 const applyPose = () => {
   for (const [name, j] of Object.entries(joints)) j.node.quaternion.setFromAxisAngle(j.axis, THREE.MathUtils.degToRad(q[name]));
 };
@@ -183,7 +212,7 @@ for (const name of Object.keys(lib.gestures)) {
   const b = document.createElement('button');
   b.textContent = name.replaceAll('_', ' ');
   b.dataset.g = name;
-  b.onclick = () => { demo.checked = false; goTo(name); };
+  b.onclick = () => { demo.checked = false; for (const k in contact) delete contact[k]; goTo(name); };
   gbox.append(b);
 }
 const demo = document.getElementById('demo');
@@ -205,8 +234,7 @@ for (const [title, test] of Object.entries(groups)) {
     input.oninput = () => {
       demo.checked = false;
       q[name] = to[name] = from[name] = +input.value;
-      if (coupleBox.checked) for (const [n2, j2] of Object.entries(joints))
-        if (j2.couple && j2.couple.to === name) q[n2] = to[n2] = from[n2] = j2.couple.ratio * q[name];
+      for (const k in contact) delete contact[k];
       dur = 0;
     };
     sliders[name] = { input, out: row.querySelector('output'), j };
@@ -214,7 +242,49 @@ for (const [title, test] of Object.entries(groups)) {
   }
   jbox.append(d);
 }
-coupleBox.onchange = () => goTo(current, 0.4);
+const frame = () => {
+  for (const m of bayParts) m.visible = bayBox.checked;
+  if (params.get('capture')) return;
+  if (bayBox.checked) { camera.position.set(400, 170, 700); controls.target.set(0, -15, 0); }
+  else { camera.position.set(190, 150, 330); controls.target.set(0, 82, 0); }
+};
+bayBox.onchange = frame;
+frame();
+const actRows = {};
+const actTable = document.getElementById('acts');
+for (const a of spec.actuators) {
+  const tr = actTable.insertRow();
+  tr.innerHTML = `<td>${a.id}  ${a.joint.replaceAll('_', ' ')}</td><td></td><td></td>`;
+  actRows[a.id] = tr.cells;
+}
+// ---- grip: close toward a fist; joints stop where the object is; stalled servos sit at the current ceiling
+const strength = document.getElementById('strength'), objsize = document.getElementById('objsize');
+const labels = () => {
+  document.getElementById('strengthOut').textContent = strength.value + '%';
+  document.getElementById('objOut').textContent = objsize.value + ' mm';
+};
+strength.oninput = objsize.oninput = () => { labels(); if (Object.keys(contact).length) grip(0.3); };
+labels();
+const grip = (seconds = 1.2) => {
+  demo.checked = false;
+  const fist = resolve(lib.gestures.fist);
+  // crude object model: the bigger the object, the earlier each flexion joint stops (not a contact solver)
+  const f = THREE.MathUtils.clamp(1.25 - objsize.value / 80, 0.12, 1);
+  const pose = {};
+  for (const k in contact) delete contact[k];
+  for (const a of spec.actuators) {
+    const j = a.joint, rest = joints[j].rest;
+    const flex = /_(mcp_flex|pip|dip|mcp|ip)$/.test(j) && Math.abs(fist[j] - rest) > 2;
+    pose[j] = flex ? rest + (fist[j] - rest) * f : fist[j];
+    if (flex && f < 1) contact[j] = Math.round(STALL[a.servo] * strength.value / 100);
+  }
+  current = 'grip';
+  Object.assign(from, q); Object.assign(to, pose);
+  t0 = performance.now(); dur = seconds * 1000;
+  for (const b of document.querySelectorAll('#gestures button')) b.classList.remove('on');
+};
+document.getElementById('gripBtn').onclick = () => grip();
+document.getElementById('releaseBtn').onclick = () => { for (const k in contact) delete contact[k]; goTo('open'); };
 const reach = document.getElementById('reach');
 for (const r of lib.opposition_reach) reach.insertAdjacentHTML('beforeend', `<tr><td>${r.finger} pad</td><td>${r.pad_gap_mm.toFixed(2)}</td></tr>`);
 
@@ -245,8 +315,19 @@ renderer.setAnimationLoop(now => {
   for (const [name, s] of Object.entries(sliders)) {
     if (document.activeElement !== s.input) s.input.value = q[name];
     s.out.textContent = q[name].toFixed(0) + '°';
-    s.input.disabled = coupleBox.checked && !!s.j.couple;
   }
+  let total = 0;
+  for (const { a, g } of spokes) {
+    const d = drumDeg(a);
+    g.rotation.z = THREE.MathUtils.degToRad(d) * a.drum_axis[2];
+    const moving = dur > 0 && Math.abs(to[a.joint] - q[a.joint]) > 0.5;
+    const ma = dur === 0 && contact[a.joint] ? contact[a.joint] : moving ? 60 : 15;
+    total += ma;
+    actRows[a.id][1].textContent = d.toFixed(0) + '°';
+    actRows[a.id][2].textContent = ma;
+  }
+  if (Object.keys(contact).length && dur === 0)
+    document.getElementById('gripNote').textContent = `Holding: ${Object.keys(contact).length} joints in contact, bus draw about ${(total / 1000).toFixed(1)} A at 5 V (simulated; drive model only, no contact physics).`;
   controls.update();
   renderer.render(scene, camera);
 });
@@ -265,9 +346,12 @@ if (capture) {
     demo: { seq: lib.demo_sequence, cam: [225, 175, 390] },
     oppose: { seq: ['open', 'oppose_index', 'open', 'oppose_middle', 'open', 'oppose_ring', 'open', 'oppose_little', 'open'], cam: [265, 215, -290] },
     grasp: { seq: ['open', 'relaxed', 'fist', 'relaxed', 'open', 'spread', 'open'], cam: [-175, 160, -400] },
+    independent: { seq: ['open', 'dip_only', 'open', 'tabletop', 'claw', 'hook', 'open'], cam: [300, 120, 300] },
+    drive: { seq: ['open', 'fist', 'open', 'oppose_index', 'open', 'wrist_flex', 'wrist_extend', 'open'], cam: [370, 200, 740], target: [0, -12, 0], bay: true },
   };
   const clip = clips[capture];
-  camera.position.set(...clip.cam); controls.target.set(0, 84, 0); controls.update();
+  for (const m of bayParts) m.visible = !!clip.bay;
+  camera.position.set(...clip.cam); controls.target.set(...(clip.target || [0, 84, 0])); controls.update();
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d', { willReadFrequently: true });
   const gif = GIFEncoder();
@@ -279,13 +363,15 @@ if (capture) {
     gif.writeFrame(applyPalette(data, palette), W, H, { palette, delay });
   };
   let prev = resolve(lib.gestures[clip.seq[0]] || {});
-  Object.assign(q, prev); shot(500);
+  const spin = () => { for (const { a, g } of spokes) g.rotation.z = THREE.MathUtils.degToRad(drumDeg(a)) * a.drum_axis[2]; };
+  Object.assign(q, prev); spin(); shot(500);
   for (const name of clip.seq.slice(1)) {
     const next = resolve(lib.gestures[name] || {});
     const N = 12;
     for (let i = 1; i <= N; i++) {
       const k = ease(i / N);
       for (const j in q) q[j] = prev[j] + (next[j] - prev[j]) * k;
+      spin();
       shot(i === N ? 450 : 60);
     }
     prev = next;

@@ -1,0 +1,58 @@
+{
+ "method": "Overlap check of static poses only. Each pose built as an unsaved Chudware assembly (26 components placed by world transform from cad/poses/<pose>.json; forearm_frame and servo_bank excluded), then check_interference in exact clearance mode over all 325 pairs. No motion/sweep between poses, no tendons, fasteners or servo hardware. joint_internal = the two links are joined through one cross or hinge. min_thumb_finger_clearance_mm is the smallest measured gap among non-overlapping thumb-vs-finger pairs.",
+ "fist": {
+  "pairs_checked": 325,
+  "complete": true,
+  "overlaps": [
+   {"a": "thumb_dp", "b": "index_mp", "volume_mm3": 34.933651267923636, "joint_internal": false},
+   {"a": "thumb_dp", "b": "index_pp", "volume_mm3": 2.102968234670997, "joint_internal": false}
+  ],
+  "min_thumb_finger_clearance_mm": {"a": "thumb_pp", "b": "index_pp", "distance": 1.390155245413812}
+ },
+ "oppose_index": {
+  "pairs_checked": 325,
+  "complete": true,
+  "overlaps": [
+   {"a": "index_pp", "b": "middle_pp", "volume_mm3": 202.69138732071428, "joint_internal": false},
+   {"a": "thumb_dp", "b": "index_dp", "volume_mm3": 105.2956461761008, "joint_internal": false},
+   {"a": "index_mp", "b": "middle_pp", "volume_mm3": 45.09379177439007, "joint_internal": false}
+  ],
+  "min_thumb_finger_clearance_mm": {"a": "thumb_dp", "b": "index_mp", "distance": 2.3359840734709603}
+ },
+ "oppose_middle": {
+  "pairs_checked": 325,
+  "complete": true,
+  "overlaps": [
+   {"a": "thumb_dp", "b": "middle_dp", "volume_mm3": 70.50224998148052, "joint_internal": false},
+   {"a": "thumb_dp", "b": "middle_mp", "volume_mm3": 8.965735389900003, "joint_internal": false}
+  ],
+  "min_thumb_finger_clearance_mm": {"a": "thumb_dp", "b": "middle_pp", "distance": 2.7475591783730864}
+ },
+ "oppose_ring": {
+  "pairs_checked": 325,
+  "complete": true,
+  "overlaps": [
+   {"a": "palm", "b": "thumb_mc", "volume_mm3": 257.1237256141103, "joint_internal": false},
+   {"a": "palm", "b": "thumb_pp", "volume_mm3": 59.44001267447477, "joint_internal": false},
+   {"a": "thumb_dp", "b": "ring_dp", "volume_mm3": 12.636222896287833, "joint_internal": false},
+   {"a": "thumb_dp", "b": "ring_mp", "volume_mm3": 2.1675035118809443, "joint_internal": false}
+  ],
+  "min_thumb_finger_clearance_mm": {"a": "thumb_dp", "b": "ring_pp", "distance": 3.5014763595133425}
+ },
+ "oppose_little": {
+  "pairs_checked": 325,
+  "complete": true,
+  "overlaps": [
+   {"a": "thumb_dp", "b": "little_dp", "volume_mm3": 36.07169313174847, "joint_internal": false},
+   {"a": "thumb_dp", "b": "little_mp", "volume_mm3": 13.306852834461093, "joint_internal": false},
+   {"a": "thumb_base", "b": "thumb_mc", "volume_mm3": 0.01662698427471715, "joint_internal": true, "localized": false}
+  ],
+  "min_thumb_finger_clearance_mm": {"a": "thumb_dp", "b": "little_pp", "distance": 2.6981447419387123}
+ },
+ "point": {
+  "pairs_checked": 325,
+  "complete": true,
+  "overlaps": [],
+  "min_thumb_finger_clearance_mm": {"note": "no thumb-vs-finger pair among the 45 tightest gaps; all are above 5.63 mm"}
+ }
+}

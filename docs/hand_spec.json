@@ -8,7 +8,645 @@
  "frame": "palm frame: +X radial (thumb side), +Y distal, +Z dorsal; origin = wrist centre",
  "convention": "T_world(child) = T_world(parent) * T_parent * Rot(axis, q); q=0 is the CAD zero pose",
  "dof": 24,
- "actuated": 19,
+ "actuated": 24,
+ "actuators": [
+  {
+   "id": 1,
+   "joint": "wrist_dev",
+   "servo": "XC330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": 10.0
+    }
+   ],
+   "drum_at": [
+    -29.0,
+    -65.5,
+    32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 2,
+   "joint": "wrist_flex",
+   "servo": "XC330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 10.0
+    }
+   ],
+   "drum_at": [
+    0.0,
+    -65.5,
+    32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 3,
+   "joint": "thumb_cmc_abd",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "thumb_cmc_abd",
+     "arm_mm": 5.2
+    }
+   ],
+   "drum_at": [
+    29.0,
+    -65.5,
+    32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 4,
+   "joint": "thumb_cmc_flex",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "thumb_cmc_flex",
+     "arm_mm": 5.2
+    },
+    {
+     "joint": "thumb_cmc_abd",
+     "arm_mm": 4.6
+    }
+   ],
+   "drum_at": [
+    -29.0,
+    -105.5,
+    32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 5,
+   "joint": "thumb_mcp",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "thumb_mcp",
+     "arm_mm": 4.7
+    },
+    {
+     "joint": "thumb_cmc_flex",
+     "arm_mm": 5.2
+    },
+    {
+     "joint": "thumb_cmc_abd",
+     "arm_mm": 4.6
+    }
+   ],
+   "drum_at": [
+    0.0,
+    -105.5,
+    32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 6,
+   "joint": "thumb_ip",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "thumb_ip",
+     "arm_mm": 4.7
+    },
+    {
+     "joint": "thumb_mcp",
+     "arm_mm": 4.7
+    },
+    {
+     "joint": "thumb_cmc_flex",
+     "arm_mm": 5.2
+    },
+    {
+     "joint": "thumb_cmc_abd",
+     "arm_mm": 4.6
+    }
+   ],
+   "drum_at": [
+    29.0,
+    -105.5,
+    32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 7,
+   "joint": "index_mcp_abd",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "index_mcp_abd",
+     "arm_mm": 5.2
+    }
+   ],
+   "drum_at": [
+    -29.0,
+    -145.5,
+    32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 8,
+   "joint": "index_mcp_flex",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "index_mcp_flex",
+     "arm_mm": 7.0
+    }
+   ],
+   "drum_at": [
+    0.0,
+    -145.5,
+    32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 9,
+   "joint": "index_pip",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "index_pip",
+     "arm_mm": 4.7
+    },
+    {
+     "joint": "index_mcp_flex",
+     "arm_mm": 7.0
+    },
+    {
+     "joint": "index_mcp_abd",
+     "arm_mm": -2.5
+    }
+   ],
+   "drum_at": [
+    29.0,
+    -145.5,
+    32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 10,
+   "joint": "index_dip",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "index_dip",
+     "arm_mm": 3.95
+    },
+    {
+     "joint": "index_pip",
+     "arm_mm": 4.7
+    },
+    {
+     "joint": "index_mcp_flex",
+     "arm_mm": 7.0
+    },
+    {
+     "joint": "index_mcp_abd",
+     "arm_mm": 2.5
+    }
+   ],
+   "drum_at": [
+    -29.0,
+    -185.5,
+    32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 11,
+   "joint": "middle_mcp_abd",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "middle_mcp_abd",
+     "arm_mm": 5.2
+    }
+   ],
+   "drum_at": [
+    0.0,
+    -185.5,
+    32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 12,
+   "joint": "middle_mcp_flex",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "middle_mcp_flex",
+     "arm_mm": 7.0
+    }
+   ],
+   "drum_at": [
+    29.0,
+    -185.5,
+    32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "id": 13,
+   "joint": "middle_pip",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "middle_pip",
+     "arm_mm": 4.95
+    },
+    {
+     "joint": "middle_mcp_flex",
+     "arm_mm": 7.0
+    },
+    {
+     "joint": "middle_mcp_abd",
+     "arm_mm": -2.5
+    }
+   ],
+   "drum_at": [
+    -29.0,
+    -65.5,
+    -32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": 14,
+   "joint": "middle_dip",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "middle_dip",
+     "arm_mm": 4.2
+    },
+    {
+     "joint": "middle_pip",
+     "arm_mm": 4.95
+    },
+    {
+     "joint": "middle_mcp_flex",
+     "arm_mm": 7.0
+    },
+    {
+     "joint": "middle_mcp_abd",
+     "arm_mm": 2.5
+    }
+   ],
+   "drum_at": [
+    0.0,
+    -65.5,
+    -32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": 15,
+   "joint": "ring_cmc",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "ring_cmc",
+     "arm_mm": 3.5
+    }
+   ],
+   "drum_at": [
+    29.0,
+    -65.5,
+    -32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": 16,
+   "joint": "ring_mcp_abd",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "ring_mcp_abd",
+     "arm_mm": 5.2
+    }
+   ],
+   "drum_at": [
+    -29.0,
+    -105.5,
+    -32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": 17,
+   "joint": "ring_mcp_flex",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "ring_mcp_flex",
+     "arm_mm": 7.0
+    }
+   ],
+   "drum_at": [
+    0.0,
+    -105.5,
+    -32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": 18,
+   "joint": "ring_pip",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "ring_pip",
+     "arm_mm": 4.45
+    },
+    {
+     "joint": "ring_mcp_flex",
+     "arm_mm": 7.0
+    },
+    {
+     "joint": "ring_mcp_abd",
+     "arm_mm": -2.5
+    }
+   ],
+   "drum_at": [
+    29.0,
+    -105.5,
+    -32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": 19,
+   "joint": "ring_dip",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "ring_dip",
+     "arm_mm": 3.7
+    },
+    {
+     "joint": "ring_pip",
+     "arm_mm": 4.45
+    },
+    {
+     "joint": "ring_mcp_flex",
+     "arm_mm": 7.0
+    },
+    {
+     "joint": "ring_mcp_abd",
+     "arm_mm": 2.5
+    }
+   ],
+   "drum_at": [
+    -29.0,
+    -145.5,
+    -32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": 20,
+   "joint": "little_cmc",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "little_cmc",
+     "arm_mm": 3.5
+    }
+   ],
+   "drum_at": [
+    0.0,
+    -145.5,
+    -32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": 21,
+   "joint": "little_mcp_abd",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "little_mcp_abd",
+     "arm_mm": 5.2
+    }
+   ],
+   "drum_at": [
+    29.0,
+    -145.5,
+    -32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": 22,
+   "joint": "little_mcp_flex",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "little_mcp_flex",
+     "arm_mm": 7.0
+    }
+   ],
+   "drum_at": [
+    -29.0,
+    -185.5,
+    -32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": 23,
+   "joint": "little_pip",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "little_pip",
+     "arm_mm": 3.7
+    },
+    {
+     "joint": "little_mcp_flex",
+     "arm_mm": 7.0
+    },
+    {
+     "joint": "little_mcp_abd",
+     "arm_mm": -2.5
+    }
+   ],
+   "drum_at": [
+    0.0,
+    -185.5,
+    -32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": 24,
+   "joint": "little_dip",
+   "servo": "XL330-M288-T",
+   "drum_radius_mm": 6.0,
+   "path": [
+    {
+     "joint": "little_dip",
+     "arm_mm": 3.2
+    },
+    {
+     "joint": "little_pip",
+     "arm_mm": 3.7
+    },
+    {
+     "joint": "little_mcp_flex",
+     "arm_mm": 7.0
+    },
+    {
+     "joint": "little_mcp_abd",
+     "arm_mm": 2.5
+    }
+   ],
+   "drum_at": [
+    29.0,
+    -185.5,
+    -32.0
+   ],
+   "drum_axis": [
+    0,
+    0,
+    -1
+   ]
+  }
+ ],
+ "feedback": {
+  "position": "12-bit absolute encoder in every servo (4096 counts/rev)",
+  "current": "present-current register in every servo (1 mA units), used as the grip-force signal"
+ },
  "bone_lengths_mm": {
   "thumb": {
    "mc": 46.0,
@@ -41,6 +679,78 @@
    "id": "forearm",
    "part": "forearm_mount",
    "parent": null,
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": null,
+   "axis": null,
+   "limits": null,
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "forearm_frame",
+   "part": "forearm_frame",
+   "parent": "forearm",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": null,
+   "axis": null,
+   "limits": null,
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "servo_bank",
+   "part": "servo_bank",
+   "parent": "forearm",
    "T_parent": [
     [
      1.0,
@@ -537,10 +1247,7 @@
     80
    ],
    "rest": 0.0,
-   "couple": {
-    "to": "index_pip",
-    "ratio": 0.7
-   }
+   "couple": null
   },
   {
    "id": "middle_cross",
@@ -712,10 +1419,7 @@
     80
    ],
    "rest": 0.0,
-   "couple": {
-    "to": "middle_pip",
-    "ratio": 0.7
-   }
+   "couple": null
   },
   {
    "id": "ring_mc",
@@ -930,10 +1634,7 @@
     80
    ],
    "rest": 0.0,
-   "couple": {
-    "to": "ring_pip",
-    "ratio": 0.7
-   }
+   "couple": null
   },
   {
    "id": "little_mc",
@@ -1148,10 +1849,7 @@
     80
    ],
    "rest": 0.0,
-   "couple": {
-    "to": "little_pip",
-    "ratio": 0.7
-   }
+   "couple": null
   }
  ],
  "fingertips": {
@@ -1222,8 +1920,10 @@
   }
  },
  "parts": [
+  "capstan_drum",
   "cross_mcp",
   "cross_wrist",
+  "forearm_frame",
   "forearm_mount",
   "index_dp",
   "index_mp",
@@ -1240,6 +1940,7 @@
   "ring_mc",
   "ring_mp",
   "ring_pp",
+  "servo_bank",
   "thumb_base",
   "thumb_dp",
   "thumb_mc",

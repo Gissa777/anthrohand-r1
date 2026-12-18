@@ -100,7 +100,9 @@ LIMITS = {  # degrees; flexion positive
     "ring_cmc": (0, 15), "little_cmc": (0, 25),
     "thumb_cmc_abd": (-20, 50), "thumb_cmc_flex": (-25, 50), "thumb_mcp": (0, 60), "thumb_ip": (-15, 80),
 }
-DIP_RATIO = 0.7   # DIP follows PIP (shared flexor tendon, elastic extensor)
+DRUM_R = 6.0       # capstan drum pitch radius on every servo, mm
+CH_X, CH_R = 1.25, 0.55   # tendon channel lateral offset and radius
+COLLAR = 2.5       # thickness of the annular "pulley" collars at each end of a bone shaft
 
 # Universal-joint (cross) geometry: half cube, gap, lug thickness, ear radius, pin radius
 UJ = {"c": 3.5, "g": 0.3, "te": 2.8, "rm": 3.4, "pin": 1.0}
@@ -167,6 +169,21 @@ class Part:
         """Cylinder centred on c."""
         self._f("cylinder", label, {"radius": round(r, 4), "height": round(h, 4)}, c, axis, mode)
 
+    def cone(self, label, p0, p1, r0, r1):
+        """Frustum from p0 (radius r0) to p1 (radius r1)."""
+        d = add(p1, p0, -1)
+        h = math.sqrt(dot(d, d))
+        self._f("cone", label, {"r1": round(r0, 4), "r2": round(r1, 4), "height": round(h, 4)}, p0, norm(d),
+                centered=False)
+
+    def bone(self, label, p0, p1, r_end, r_waist):
+        """Hourglass bone shaft: two frustums, wide at the ends, narrow at the middle."""
+        mid = [(a + b) / 2 for a, b in zip(p0, p1)]
+        over = add(mid, norm(add(p1, p0, -1)), 0.2)
+        under = add(mid, norm(add(p1, p0, -1)), -0.2)
+        self.cone(label + "Prox", p0, over, r_end, r_waist)
+        self.cone(label + "Dist", p1, under, r_end, r_waist)
+
     def rod(self, label, p0, p1, r, mode="boss"):
         """Cylinder from p0 to p1."""
         d = add(p1, p0, -1)
@@ -200,11 +217,18 @@ class Part:
         self.box("HeadBlock", (mx - fo2, mx + fo2), (my - face - hb, my - face), (-fo2, fo2))
         for s, tag in ((1, "Dorsal"), (-1, "Palmar")):
             z = (fo, fo2) if s > 0 else (-fo2, -fo)
-            self.box("Arm" + tag, (mx - aw, mx + aw), (my - face - 0.2, my), z)
+            if s < 0 and u is UJ:
+                # Palmar arm is necked near the joint: at 90 deg flexion the child's fork arms swing
+                # through this level, and at an abduction limit a full-width arm is in their way.
+                nk = 5.6
+                self.box("Arm" + tag, (mx - aw, mx + aw), (my - face - 0.2, my - nk), z)
+                self.box("ArmNeck" + tag, (mx - 1.7, mx + 1.7), (my - nk - 0.2, my), z)
+            else:
+                self.box("Arm" + tag, (mx - aw, mx + aw), (my - face - 0.2, my), z)
             self.cyl("Ear" + tag, (mx, my, s * (fo + fo2) / 2), "+z", u["rm"], u["te"])
         if eyelets:
-            self.box("FlexorEyelet", (mx - 5, mx + 5), (my - face - hb, my - face - 1), (-fo2 - 3.4, -fo2 + 0.2))
-            self.box("ExtensorEyelet", (mx - 3, mx + 3), (my - face - hb, my - face - 1), (fo2 - 0.2, fo2 + 2.6))
+            self.box("FlexorEyelet", (mx - 5, mx + 5), (my - face - hb, my - face - 3), (-fo2 - 3.4, -fo2 + 0.2))
+            self.box("ExtensorEyelet", (mx - 5, mx + 5), (my - face - hb, my - face - 3), (fo2 - 0.2, fo2 + 2.6))
 
     def fork_parent_cut(self, u, mx, my, hb=7.0, eyelets=True):
         fo, fo2, _, face = uj_derived(u)
@@ -213,7 +237,8 @@ class Part:
             yc = my - face - hb / 2
             for i, dx in enumerate((-2.5, 0.0, 2.5)):
                 self.cyl("FlexorGuide%d" % (i + 1), (mx + dx, yc, -fo2 - 1.8), "+y", 0.7, hb + 4, "cut")
-            self.cyl("ExtensorGuide", (mx, yc, fo2 + 1.3), "+y", 0.7, hb + 4, "cut")
+            for i, dx in enumerate((-2.5, 0.0, 2.5)):
+                self.cyl("ExtensorGuide%d" % (i + 1), (mx + dx, yc, fo2 + 1.3), "+y", 0.7, hb + 4, "cut")
             for sx in (-1, 1):
                 self.cyl("AbdGuide%s" % ("L" if sx < 0 else "R"), (mx + sx * (fo + u["te"] / 2), yc, 0),
                          "+y", 0.6, hb + 4, "cut")
@@ -236,13 +261,24 @@ class Part:
             f.write(compact(self.ops))
 
 
-def channels(p, length, t, xs_palmar=(0.0,), y0=None):
-    """Tendon channels along the link: flexor(s) palmar, extensor dorsal."""
+def tendon_holes(p, t, y0, y1, xs, tag):
+    """Flexor (palmar) and extensor (dorsal) tendon holes along Y between y0 and y1."""
     zc = t / 2 - 1.8
-    h = length + t + 6
-    for i, x in enumerate(xs_palmar):
-        p.cyl("FlexorChannel%d" % (i + 1), (x, length / 2, -zc), "+y", 0.65, h, "cut")
-    p.cyl("ExtensorChannel", (0, length / 2, zc), "+y", 0.65, h, "cut")
+    for x in xs:
+        side = "C" if x == 0 else ("L" if x < 0 else "R")
+        p.cyl("%sFlexor%s" % (tag, side), (x, (y0 + y1) / 2, -zc), "+y", CH_R, y1 - y0, "cut")
+        p.cyl("%sExtensor%s" % (tag, side), (x, (y0 + y1) / 2, zc), "+y", CH_R, y1 - y0, "cut")
+
+
+def shaft(p, w, t, y0, y1):
+    """Body between y0 and y1: collar, hourglass bone shaft, head block. Returns True if waisted."""
+    yh = y1
+    if yh - (y0 + COLLAR) < 5.0:                       # too short to waist: plain block
+        p.box("Body", (-w / 2, w / 2), (y0, y1), (-t / 2, t / 2))
+        return False
+    p.box("BaseCollar", (-w / 2, w / 2), (y0, y0 + COLLAR), (-t / 2, t / 2))
+    p.bone("Shaft", (0, y0 + COLLAR - 0.2, 0), (0, yh + 0.2, 0), t / 2, max(0.34 * t, 3.4))
+    return True
 
 
 PARTS, HINGES = {}, {}
@@ -253,42 +289,49 @@ def build_phalanges():
         names = ["mc", "pp", "dp"] if thumb else ["pp", "mp", "dp"]
         jl = ["thumb_mcp", "thumb_ip"] if thumb else ["pip", "dip"]
         dims = [seg[n] for n in names]
-        # hinge between link0-link1 and link1-link2
         hs = []
         for k in range(2):
             fmax = LIMITS[jl[k]][1]
             ext = max(0, -LIMITS[jl[k]][0])
             hs.append(hinge(dims[k][2] / 2, dims[k + 1][2] / 2, fmax, ext))
         HINGES[d] = hs
-        # link 0: fork at the base, clevis at the tip
+        # link 0: fork at the base (universal joint), clevis at the tip
         L, W, T = dims[0]
         p = Part("%s_%s" % (d, names[0]))
         a = p.fork_child(UJ, T)
-        p.box("Body", (-W / 2, W / 2), (a, L), (-T / 2, T / 2))
+        yh = L - hs[0][1] - COLLAR
+        shaft(p, W, T, a, yh)
+        p.box("HeadBlock", (-W / 2, W / 2), (yh, L), (-T / 2, T / 2))
         p.clevis(0, L, W, T / 2)
         p.fork_child_cut(UJ, T)
         p.clevis_cut(0, L, W, T / 2, hs[0][1])
-        channels(p, L, T, xs_palmar=(-1.5, 1.5))
+        tendon_holes(p, T, a - 1, L + 1, (-CH_X, CH_X), "Pass")          # next two joints' tendons
+        tendon_holes(p, T, a - 1, a + COLLAR + 1, (0,), "Anchor")          # this joint's own pair
         PARTS[p.name] = p
         # link 1: tongue at the base, clevis at the tip
         L, W, T = dims[1]
         p = Part("%s_%s" % (d, names[1]))
-        p.tongue(T / 2, hs[0][0])
-        p.box("Body", (-W / 2, W / 2), (hs[0][0], L), (-T / 2, T / 2))
+        a = hs[0][0]
+        p.tongue(T / 2, a)
+        yh = L - hs[1][1] - COLLAR
+        shaft(p, W, T, a, yh)
+        p.box("HeadBlock", (-W / 2, W / 2), (yh, L), (-T / 2, T / 2))
         p.clevis(0, L, W, T / 2)
         p.cyl("TonguePinBore", (0, 0, 0), "+x", PIN + RUN, TONGUE + 2, "cut")
         p.clevis_cut(0, L, W, T / 2, hs[1][1])
-        channels(p, L, T)
+        tendon_holes(p, T, -T / 2 - 1, L + 1, (CH_X,), "Pass")           # distal joint's tendons
+        tendon_holes(p, T, -T / 2 - 1, a + COLLAR + 1, (-CH_X,), "Anchor")  # this joint's own pair
         PARTS[p.name] = p
         # link 2: tongue at the base, rounded fingertip
         L, W, T = dims[2]
         p = Part("%s_%s" % (d, names[2]))
-        p.tongue(T / 2, hs[1][0])
-        p.box("Body", (-W / 2, W / 2), (hs[1][0], L - T / 2), (-T / 2, T / 2))
+        a = hs[1][0]
+        p.tongue(T / 2, a)
+        p.box("Body", (-W / 2, W / 2), (a, L - T / 2), (-T / 2, T / 2))
         p.cyl("Fingertip", (0, L - T / 2, 0), "+x", T / 2, W)
         p.cyl("TonguePinBore", (0, 0, 0), "+x", PIN + RUN, TONGUE + 2, "cut")
-        channels(p, L - T, T)
-        p.cyl("TendonAnchor", (0, L * 0.62, 0), "+z", 0.8, T + 2, "cut")
+        tendon_holes(p, T, -T / 2 - 1, L - T / 2, (CH_X,), "Anchor")
+        p.cyl("TendonAnchor", (CH_X, L * 0.62, 0), "+z", 0.8, T + 2, "cut")
         PARTS[p.name] = p
 
 
@@ -312,9 +355,10 @@ def build_metacarpal(d):
     p = Part("%s_mc" % d)
     p.tongue(b, a)
     p.box("BaseBlock", (-6, 6), (a, a + 7), (-b, b))
-    p.rod("Shaft", (0, a + 4, 0), (hx, hy - face - 4, 0), 5.0)
+    p.bone("Shaft", (0, a + 4, 0), (hx, hy - face - 4, 0), 5.0, 3.7)
     p.fork_parent(UJ, hx, hy)
     p.cyl("TonguePinBore", (0, 0, 0), "+x", PIN + RUN, TONGUE + 2, "cut")
+    p.cyl("CmcTendonAnchor", (0, a + 3.5, 0), "+z", 0.7, 2 * b + 2, "cut")
     p.fork_parent_cut(UJ, hx, hy)
     PARTS[p.name] = p
     return hx, hy
@@ -347,6 +391,10 @@ def build_thumb_base():
     c0 = (0, -face - 4.0, 0)
     p.rod("MountPost", c0, add(c0, wl, 24.0), 3.4)
     p.fork_parent_cut(UJ, 0, 0, hb=8.0, eyelets=False)
+    yc = -face - 4.0
+    p.cyl("FlexorGuide", (4.6, yc, -5.2), "+y", 1.1, 10, "cut")       # three thumb flexors share it
+    p.cyl("ExtensorGuideR", (4.6, yc, 5.2), "+y", 0.9, 10, "cut")
+    p.cyl("ExtensorGuideL", (-4.6, yc, 5.2), "+y", 0.9, 10, "cut")
     PARTS[p.name] = p
 
 
@@ -364,7 +412,7 @@ def build_palm():
     for d in ("index", "middle"):
         mx, my = MCP[d]
         bx, by = MC_BASE[d]
-        p.rod("MC_%s_Shaft" % d, (bx, by, 0), (mx, my - face - 4, 0), 5.5)
+        p.bone("MC_%s_Shaft" % d, (bx, by, 0), (mx, my - face - 4, 0), 5.5, 4.2)
         p.fork_parent(UJ, mx, my)
     p.box("PalmWeb", (6, 24), (29, 80), (-2.5, 2.5))
     # 4th / 5th CMC clevises
@@ -402,6 +450,99 @@ def build_forearm():
     PARTS[p.name] = p
 
 
+SERVO = (20.0, 34.0, 26.0)       # XL330 / XC330 body: width, length, depth (mm)
+BAY_X = (-29.0, 0.0, 29.0)
+BAY_Y = (-75.0, -115.0, -155.0, -195.0)
+SPINE_T = 4.0
+
+
+def bay_slots():
+    """24 servo slots: (index, side, x, y). Side +1 = dorsal face of the spine, -1 = palmar."""
+    out, i = [], 0
+    for side in (1, -1):
+        for y in BAY_Y:
+            for x in BAY_X:
+                out.append((i, side, x, y))
+                i += 1
+    return out
+
+
+def build_drum():
+    """Capstan drum that bolts to a servo horn; the tendon pair wraps it in opposite directions."""
+    p = Part("capstan_drum")
+    p.cyl("Hub", (0, 0, 3.5), "+z", DRUM_R - CH_R, 7.0)
+    p.cyl("FlangeBottom", (0, 0, 0.5), "+z", DRUM_R + 2.0, 1.0)
+    p.cyl("FlangeTop", (0, 0, 6.5), "+z", DRUM_R + 2.0, 1.0)
+    p.cyl("CentreBore", (0, 0, 3.5), "+z", 1.3, 9.0, "cut")
+    p.cyl("TendonCrossHole", (0, 0, 3.5), "+x", 0.6, 2 * DRUM_R + 6, "cut")
+    for i, (hx, hy) in enumerate(((4.0, 0), (-4.0, 0), (0, 4.0), (0, -4.0))):
+        p.cyl("HornScrew%d" % (i + 1), (hx, hy, 3.5), "+z", 1.05, 9.0, "cut")
+    PARTS[p.name] = p
+
+
+def build_forearm_frame():
+    """Spine plate carrying 12 servos per face, bolted to the wrist mount flange."""
+    _, _, _, face = uj_derived(UJW)
+    y0 = -face - 11.0                                    # back of the wrist mount flange
+    p = Part("forearm_frame")
+    p.box("EndPlate", (-22, 22), (y0 - 4, y0), (-17, 17))
+    p.box("Spine", (-45, 45), (-218, y0 - 3.8), (-SPINE_T / 2, SPINE_T / 2))
+    p.box("SheathComb", (-45, 45), (-50, -44), (-15, 15))
+    for sx in (-15, 15):
+        for sz in (-10, 10):
+            p.cyl("M3Hole_%d_%d" % (sx, sz), (sx, y0 - 2, sz), "+y", 1.7, 8, "cut")
+    n = 0
+    for z in (-11.0, -6.0, 6.0, 11.0):
+        for k in range(12):
+            n += 1
+            p.cyl("SheathSeat%02d" % n, (-38.5 + 7.0 * k, -47, z), "+y", 1.05, 8, "cut")
+    PARTS[p.name] = p
+
+
+def build_servo_bank():
+    """Reference envelope of the 24 servos and their drums (not a printed part)."""
+    p = Part("servo_bank")
+    w, l, dpt = SERVO
+    for i, side, x, y in bay_slots():
+        zc = side * (SPINE_T / 2 + dpt / 2)
+        p._f("box", "Servo%02d" % (i + 1), {"length": w, "width": l, "height": dpt}, (x, y, zc), mode="new")
+        p._f("cylinder", "Drum%02d" % (i + 1), {"radius": DRUM_R + 2.0, "height": 7.0},
+             (x, y + 9.5, side * (SPINE_T / 2 + dpt + 0.5 + 3.5)), mode="new")
+    PARTS[p.name] = p
+
+
+def build_actuators():
+    """One servo per joint. Each tendon pair's path is a list of (joint, moment arm mm): the drum
+    angle that holds a pose is sum(arm * q) / DRUM_R, so proximal joints are compensated in software."""
+    acts = []
+
+    def act(joint, path, model="XL330-M288-T"):
+        acts.append({"id": len(acts) + 1, "joint": joint, "servo": model, "drum_radius_mm": DRUM_R,
+                     "path": [{"joint": j, "arm_mm": round(r, 2)} for j, r in path]})
+
+    act("wrist_dev", [("wrist_dev", 10.0)], "XC330-M288-T")
+    act("wrist_flex", [("wrist_flex", 10.0)], "XC330-M288-T")
+    fo = UJ["c"] + UJ["g"]
+    abd_arm = fo + UJ["te"] / 2
+    tb = [DIGITS["thumb"][k][2] / 2 - 1.8 for k in ("mc", "pp")]
+    act("thumb_cmc_abd", [("thumb_cmc_abd", abd_arm)])
+    act("thumb_cmc_flex", [("thumb_cmc_flex", 5.2), ("thumb_cmc_abd", 4.6)])
+    act("thumb_mcp", [("thumb_mcp", tb[0]), ("thumb_cmc_flex", 5.2), ("thumb_cmc_abd", 4.6)])
+    act("thumb_ip", [("thumb_ip", tb[1]), ("thumb_mcp", tb[0]), ("thumb_cmc_flex", 5.2), ("thumb_cmc_abd", 4.6)])
+    for d in ("index", "middle", "ring", "little"):
+        if d in CMC_HINGE:
+            act(d + "_cmc", [(d + "_cmc", 3.5)])
+        fb = [DIGITS[d][k][2] / 2 - 1.8 for k in ("pp", "mp")]
+        act(d + "_mcp_abd", [(d + "_mcp_abd", abd_arm)])
+        act(d + "_mcp_flex", [(d + "_mcp_flex", 7.0)])
+        act(d + "_pip", [(d + "_pip", fb[0]), (d + "_mcp_flex", 7.0), (d + "_mcp_abd", -2.5)])
+        act(d + "_dip", [(d + "_dip", fb[1]), (d + "_pip", fb[0]), (d + "_mcp_flex", 7.0), (d + "_mcp_abd", 2.5)])
+    for a_, (i, side, x, y) in zip(acts, bay_slots()):      # where each drum sits, in the forearm frame
+        a_["drum_at"] = [x, y + 9.5, side * (SPINE_T / 2 + SERVO[2] + 0.5 + 3.5)]
+        a_["drum_axis"] = [0, 0, side]
+    return acts
+
+
 # --------------------------------------------------------------- kinematic tree
 def build_spec(mc_heads):
     x, y, z = thumb_frame()
@@ -414,6 +555,8 @@ def build_spec(mc_heads):
 
     FLEX, ABD = [-1, 0, 0], [0, 0, 1]
     comp("forearm", "forearm_mount", None)
+    comp("forearm_frame", "forearm_frame", "forearm")
+    comp("servo_bank", "servo_bank", "forearm")
     comp("wrist_cross", "cross_wrist", "forearm", None, "wrist_dev", ABD, LIMITS["wrist_dev"])
     comp("palm", "palm", "wrist_cross", None, "wrist_flex", FLEX, LIMITS["wrist_flex"])
     # thumb
@@ -436,8 +579,7 @@ def build_spec(mc_heads):
              (lim[0] + REST_YAW[d], lim[1] + REST_YAW[d]), rest=REST_YAW[d])
         comp(d + "_pp", d + "_pp", d + "_cross", None, d + "_mcp_flex", FLEX, LIMITS["mcp_flex"])
         comp(d + "_mp", d + "_mp", d + "_pp", trans((0, DIGITS[d]["pp"][0], 0)), d + "_pip", FLEX, LIMITS["pip"])
-        comp(d + "_dp", d + "_dp", d + "_mp", trans((0, DIGITS[d]["mp"][0], 0)), d + "_dip", FLEX, LIMITS["dip"],
-             couple={"to": d + "_pip", "ratio": DIP_RATIO})
+        comp(d + "_dp", d + "_dp", d + "_mp", trans((0, DIGITS[d]["mp"][0], 0)), d + "_dip", FLEX, LIMITS["dip"])
     tips = {}
     for d, seg in DIGITS.items():
         L, W, T = seg["dp"]
@@ -446,7 +588,9 @@ def build_spec(mc_heads):
         "name": "ANTHROHAND-R1", "side": "left", "units": {"length": "mm", "angle": "deg"},
         "frame": "palm frame: +X radial (thumb side), +Y distal, +Z dorsal; origin = wrist centre",
         "convention": "T_world(child) = T_world(parent) * T_parent * Rot(axis, q); q=0 is the CAD zero pose",
-        "dof": sum(1 for c in comps if c["joint"]), "actuated": 19,
+        "dof": sum(1 for c in comps if c["joint"]), "actuated": 24, "actuators": build_actuators(),
+        "feedback": {"position": "12-bit absolute encoder in every servo (4096 counts/rev)",
+                     "current": "present-current register in every servo (1 mA units), used as the grip-force signal"},
         "bone_lengths_mm": {d: {k: v[0] for k, v in seg.items()} for d, seg in DIGITS.items()},
         "components": comps, "fingertips": tips,
     }
@@ -471,6 +615,9 @@ def main():
     build_phalanges()
     build_cross("cross_mcp", UJ)
     build_cross("cross_wrist", UJW)
+    build_drum()
+    build_forearm_frame()
+    build_servo_bank()
     heads = {d: build_metacarpal(d) for d in CMC_HINGE}
     build_thumb_base()
     build_palm()

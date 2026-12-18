@@ -1,112 +1,647 @@
 {
-  "assembly": "cad/index_finger_study.step+",
-  "tool": "Chudware simulate_motion (check_interference=true, min_clearance_mm=0: overlap only, sampled poses, not continuous-path proof)",
-  "components": {"k1": "palm (fixed)", "k2": "cross_mcp", "k3": "index_pp", "k4": "index_mp", "k5": "index_dp"},
+  "revision": "v2b (necked palmar arm)",
+  "assembly": "cad/native/index_finger_study.step+",
+  "assembly_name": "ah2_index_finger_study",
+  "tool": "Chudware simulate_motion (check_interference=true, min_clearance_mm=0: overlap only, sampled poses, not continuous-path proof); clearances from simulate_motion min_clearance_mm=3 (exact distance) at 2 poses and check_interference exact at rest",
+  "components": {
+    "k1": "palm (fixed)",
+    "k2": "cross_mcp",
+    "k3": "index_pp",
+    "k4": "index_mp",
+    "k5": "index_dp"
+  },
+  "component_sources": {
+    "k1": "cad/native/palm.step+",
+    "k2": "cad/native/cross_mcp.step+",
+    "k3": "cad/native/index_pp.step+",
+    "k4": "cad/native/index_mp.step+",
+    "k5": "cad/native/index_dp.step+"
+  },
+  "placement": "components placed from cad/rest_pose.json (palm, index_cross, index_pp, index_mp, index_dp): rest yaw -4 deg about world Z through (27,94,0)",
+  "mates": "12 mates, same faces and values as v1: per joint concentric (bore/bore) + distance (0.3 mm MCP, 0.2 mm PIP/DIP side gap) + driven angle (m3, m6, m9, m12). dof 4, residual_dof 0",
   "sign_convention": {
-    "m3_mcp_abduction": "right-hand rotation about world +Z through (27,94,0); +16 deg moves the fingertip toward -X, -24 deg toward +X",
-    "m6_mcp_flexion": "right-hand rotation about +X; NEGATIVE = flexion (fingertip toward -Z), positive = extension",
+    "m3_mcp_abduction": "right-hand rotation about world +Z through (27,94,0). CHANGED vs v1: m3 = 0 is the REST pose (absolute yaw -4 deg), so m3 = absolute yaw + 4. m3 -20 = absolute yaw -24 (fingertip toward +X), m3 +20 = absolute yaw +16 (fingertip toward -X)",
+    "m6_mcp_flexion": "right-hand rotation about the cross flexion axis (local +X); NEGATIVE = flexion (fingertip toward -Z), positive = extension",
     "m9_pip": "NEGATIVE = flexion",
     "m12_dip": "NEGATIVE = flexion, positive = extension"
   },
-  "zero_pose": {"interference_complete": true, "pairs_checked": 10, "interferences": []},
+  "zero_pose": {
+    "interference_complete": true,
+    "pairs_checked": 10,
+    "interferences": [],
+    "clearances_mm": {
+      "palm/cross_mcp": 0.3,
+      "palm/index_pp": 0.5,
+      "cross_mcp/index_pp": 0.3,
+      "index_pp/index_mp": 0.2,
+      "index_mp/index_dp": 0.2
+    }
+  },
+  "v1_defect_status": {
+    "verdict": "FIXED by the necked palmar arm: no overlap in any re-run sweep",
+    "abduction_minus24": "clear at all 25 samples 0..90 deg flexion (was 3.3793 mm^3 at 90 deg); min distance palm/index_pp at 90 deg flexion = 0.3479 mm",
+    "abduction_plus16": "clear at all 25 samples 0..90 deg flexion (was 0.5141 mm^3 at 90 deg); min distance palm/index_pp at 90 deg flexion = 0.4000 mm",
+    "note": "distances are whole-body minimum palm<->index_pp at that pose (exact); the location of the closest points was not extracted. Expected fork-arm-to-neck gap from geometry: 0.35 mm at -24, 0.99 mm at +16, so the 0.40 mm at +16 is set by another face pair",
+    "previous": "see before_neck_fix.v1_defect_status"
+  },
   "sweeps": [
     {
-      "name": "MCP abduction",
-      "joints": [{"mate_id": "m3", "start_deg": -24, "stop_deg": 16}],
-      "others": "0",
+      "name": "MCP abduction at flexion 0",
+      "joints": [
+        {
+          "mate_id": "m3",
+          "start_deg": -20,
+          "stop_deg": 20,
+          "meaning": "absolute yaw -24 to +16"
+        },
+        {
+          "mate_id": "m6",
+          "start_deg": 0,
+          "stop_deg": 0
+        }
+      ],
+      "others": "PIP 0, DIP 0",
       "steps": 25,
       "converged": true,
       "complete": true,
       "frames_checked": 25,
-      "collisions": []
+      "collisions": [],
+      "palm": "necked (re-run)"
+    },
+    {
+      "name": "MCP abduction at flexion 45",
+      "joints": [
+        {
+          "mate_id": "m3",
+          "start_deg": -20,
+          "stop_deg": 20,
+          "meaning": "absolute yaw -24 to +16"
+        },
+        {
+          "mate_id": "m6",
+          "start_deg": -45,
+          "stop_deg": -45
+        }
+      ],
+      "others": "PIP 0, DIP 0",
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": [],
+      "palm": "necked (re-run)"
+    },
+    {
+      "name": "MCP abduction at flexion 90",
+      "joints": [
+        {
+          "mate_id": "m3",
+          "start_deg": -20,
+          "stop_deg": 20,
+          "meaning": "absolute yaw -24 to +16"
+        },
+        {
+          "mate_id": "m6",
+          "start_deg": -90,
+          "stop_deg": -90
+        }
+      ],
+      "others": "PIP 0, DIP 0",
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": [],
+      "palm": "necked (re-run)"
     },
     {
       "name": "MCP flexion/extension",
-      "joints": [{"mate_id": "m6", "start_deg": 30, "stop_deg": -90, "meaning": "30 deg extension to 90 deg flexion"}],
-      "others": "0",
+      "joints": [
+        {
+          "mate_id": "m6",
+          "start_deg": 30,
+          "stop_deg": -90,
+          "meaning": "30 deg extension to 90 deg flexion"
+        }
+      ],
+      "others": "0 (abduction at rest, absolute yaw -4)",
       "steps": 25,
       "converged": true,
       "complete": true,
       "frames_checked": 25,
-      "collisions": []
-    },
-    {
-      "name": "PIP flexion",
-      "joints": [{"mate_id": "m9", "start_deg": 0, "stop_deg": -105, "meaning": "0 to 105 deg flexion"}],
-      "others": "0",
-      "steps": 25,
-      "converged": true,
-      "complete": true,
-      "frames_checked": 25,
-      "collisions": []
-    },
-    {
-      "name": "DIP extension/flexion",
-      "joints": [{"mate_id": "m12", "start_deg": 5, "stop_deg": -80, "meaning": "5 deg extension to 80 deg flexion"}],
-      "others": "0",
-      "steps": 25,
-      "converged": true,
-      "complete": true,
-      "frames_checked": 25,
-      "collisions": []
+      "collisions": [],
+      "palm": "necked (re-run)"
     },
     {
       "name": "MCP flexion 0-90 with abduction held at +16",
       "joints": [
-        {"mate_id": "m3", "start_deg": 16, "stop_deg": 16},
-        {"mate_id": "m6", "start_deg": 0, "stop_deg": -90}
+        {
+          "mate_id": "m3",
+          "start_deg": 20,
+          "stop_deg": 20,
+          "meaning": "absolute yaw +16"
+        },
+        {
+          "mate_id": "m6",
+          "start_deg": 0,
+          "stop_deg": -90
+        }
       ],
+      "others": "PIP 0, DIP 0",
       "steps": 25,
       "converged": true,
       "complete": true,
       "frames_checked": 25,
-      "collisions": [
-        {
-          "pair": ["palm (k1)", "index_pp (k3)"],
-          "first_frame": 20,
-          "first_at": {"m3": 16, "m6": -75.0},
-          "last_clear_at": {"m3": 16, "m6": -71.25},
-          "max_overlap_mm3": 0.5141,
-          "max_at": {"m3": 16, "m6": -90.0},
-          "overlap_by_flexion_deg": {"75": 0.0024, "78.75": 0.0211, "82.5": 0.0960, "86.25": 0.2570, "90": 0.5141}
-        }
-      ]
+      "collisions": [],
+      "palm": "necked (re-run)",
+      "min_clearance_palm_index_pp_at_90_mm": 0.4,
+      "before_neck_fix_max_overlap_mm3": 0.5141
     },
     {
       "name": "MCP flexion 0-90 with abduction held at -24",
       "joints": [
-        {"mate_id": "m3", "start_deg": -24, "stop_deg": -24},
-        {"mate_id": "m6", "start_deg": 0, "stop_deg": -90}
+        {
+          "mate_id": "m3",
+          "start_deg": -20,
+          "stop_deg": -20,
+          "meaning": "absolute yaw -24"
+        },
+        {
+          "mate_id": "m6",
+          "start_deg": 0,
+          "stop_deg": -90
+        }
       ],
+      "others": "PIP 0, DIP 0",
       "steps": 25,
       "converged": true,
       "complete": true,
       "frames_checked": 25,
-      "collisions": [
-        {
-          "pair": ["palm (k1)", "index_pp (k3)"],
-          "first_frame": 14,
-          "first_at": {"m3": -24, "m6": -52.5},
-          "last_clear_at": {"m3": -24, "m6": -48.75},
-          "max_overlap_mm3": 3.4834,
-          "max_at": {"m3": -24, "m6": -90.0},
-          "overlap_by_flexion_deg": {"52.5": 0.0037, "56.25": 0.0148, "60": 0.0419, "63.75": 0.0989, "67.5": 0.2105, "71.25": 0.4183, "75": 0.7442, "78.75": 1.1947, "82.5": 1.7799, "86.25": 2.5111, "90": 3.4834}
-        }
-      ]
+      "collisions": [],
+      "palm": "necked (re-run)",
+      "min_clearance_palm_index_pp_at_90_mm": 0.3479,
+      "before_neck_fix_max_overlap_mm3": 3.3793
     },
     {
       "name": "Full curl (synchronized)",
       "joints": [
-        {"mate_id": "m6", "start_deg": 0, "stop_deg": -90},
-        {"mate_id": "m9", "start_deg": 0, "stop_deg": -105},
-        {"mate_id": "m12", "start_deg": 0, "stop_deg": -73}
+        {
+          "mate_id": "m6",
+          "start_deg": 0,
+          "stop_deg": -90
+        },
+        {
+          "mate_id": "m9",
+          "start_deg": 0,
+          "stop_deg": -105
+        },
+        {
+          "mate_id": "m12",
+          "start_deg": 0,
+          "stop_deg": -80
+        }
       ],
-      "others": "abduction 0",
+      "others": "abduction at rest (absolute yaw -4)",
       "steps": 25,
       "converged": true,
       "complete": true,
       "frames_checked": 25,
-      "collisions": []
+      "collisions": [],
+      "palm": "necked (re-run)"
+    },
+    {
+      "name": "PIP flexion",
+      "joints": [
+        {
+          "mate_id": "m9",
+          "start_deg": 0,
+          "stop_deg": -105,
+          "meaning": "0 to 105 deg flexion"
+        }
+      ],
+      "others": "0",
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": [],
+      "palm": "NOT re-run after the neck fix: result carried over from the pre-fix v2 run"
+    },
+    {
+      "name": "DIP extension/flexion",
+      "joints": [
+        {
+          "mate_id": "m12",
+          "start_deg": 5,
+          "stop_deg": -80,
+          "meaning": "5 deg extension to 80 deg flexion"
+        }
+      ],
+      "others": "0",
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": [],
+      "palm": "NOT re-run after the neck fix: result carried over from the pre-fix v2 run"
+    },
+    {
+      "name": "DIP flexion 0-80 alone (PIP 0, MCP 0)",
+      "joints": [
+        {
+          "mate_id": "m12",
+          "start_deg": 0,
+          "stop_deg": -80
+        }
+      ],
+      "others": "0",
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": [],
+      "palm": "NOT re-run after the neck fix: result carried over from the pre-fix v2 run"
+    },
+    {
+      "name": "PIP flexion 0-105 with DIP held at 80",
+      "joints": [
+        {
+          "mate_id": "m12",
+          "start_deg": -80,
+          "stop_deg": -80
+        },
+        {
+          "mate_id": "m9",
+          "start_deg": 0,
+          "stop_deg": -105
+        }
+      ],
+      "others": "MCP 0, abduction at rest",
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": [],
+      "palm": "NOT re-run after the neck fix: result carried over from the pre-fix v2 run"
+    },
+    {
+      "name": "Extra: abduction sweep with MCP held at 30 deg extension",
+      "joints": [
+        {
+          "mate_id": "m3",
+          "start_deg": -20,
+          "stop_deg": 20,
+          "meaning": "absolute yaw -24 to +16"
+        },
+        {
+          "mate_id": "m6",
+          "start_deg": 30,
+          "stop_deg": 30
+        }
+      ],
+      "steps": 5,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 5,
+      "collisions": [],
+      "palm": "NOT re-run after the neck fix: result carried over from the pre-fix v2 run"
     }
-  ]
+  ],
+  "not_checked": [
+    "positive clearance over the sweeps (overlap only; exact distances only at rest and at 90 deg flexion with abduction -24 and +16)",
+    "location of the closest points for the two measured clearances",
+    "continuous path between samples",
+    "PIP alone, DIP alone, PIP with DIP at 80 and abduction at 30 deg extension were not re-run with the necked palm",
+    "full curl or PIP/DIP sweeps combined with abduction at the limits",
+    "MCP flexion sweeps at intermediate abduction angles (flexion sweeps only at -24, rest -4, +16; abduction sweeps only at flexion 0, 45, 90)"
+  ],
+  "palm_change": "palm doc revision 2: ArmPalmar full width only up to 5.6 mm before the knuckle centre, then 3.4 mm wide neck (ArmNeckPalmar, x 27+-1.7) to the centre. Assembly doc picked the new palm source up live (source_status current, same component k1, same mate face sids, 12 mates ok, dof 4, residual_dof 0); assembly saved at revision 20",
+  "before_neck_fix": {
+    "revision": "v2 (palm revision before ArmNeckPalmar)",
+    "zero_pose": {
+      "interference_complete": true,
+      "pairs_checked": 10,
+      "interferences": []
+    },
+    "v1_defect_status": {
+      "verdict": "NOT FIXED - effectively unchanged",
+      "abduction_minus24": "same onset (52.5 deg flexion), same overlap at every sample up to 86.25 deg; at 90 deg 3.3793 mm^3 vs 3.4834 mm^3 in v1 (-0.104 mm^3, -3%)",
+      "abduction_plus16": "identical to v1 at every sample (onset 75 deg, 0.5141 mm^3 at 90 deg)",
+      "root_cause": "the collision is not with the tendon eyelet blocks. It is the index_pp MCP fork arm (f1 LugBar after f8 ForkGap) against the side face of the palm palmar knuckle arm (f9 ArmPalmar)",
+      "localization": {
+        "method": "boolean common of palm and index_pp posed at the colliding pose in a scratch part (volume matches the sweep value exactly)",
+        "abduction_minus24_flexion90": {
+          "overlap_volume_mm3": 3.3793,
+          "overlap_bbox_world_mm": {
+            "min": [
+              29.048,
+              88.833,
+              -6.6
+            ],
+            "max": [
+              30.0,
+              91.395,
+              -3.8
+            ]
+          },
+          "palm_feature": "f9 ArmPalmar (box x 24..30, y 85.8..94, z -6.6..-3.8): its +X side face x=30, full 2.8 mm thickness",
+          "index_pp_feature": "f1 LugBar +X fork arm (local x 3.8..6.6, y 0..8.4, z -3.5..3.5): inner face x=+3.8 and palmar face z=-3.5, at local y 3.8..6.6",
+          "penetration_depth_mm": 0.95
+        },
+        "abduction_plus16_flexion90": {
+          "overlap_volume_mm3": 0.5141,
+          "overlap_bbox_world_mm": {
+            "min": [
+              24.0,
+              89.499,
+              -6.6
+            ],
+            "max": [
+              24.312,
+              90.676,
+              -3.8
+            ]
+          },
+          "palm_feature": "f9 ArmPalmar: its -X side face x=24",
+          "index_pp_feature": "f1 LugBar -X fork arm: inner face x=-3.8 and palmar face z=-3.5, at local y 3.8..6.6",
+          "penetration_depth_mm": 0.31
+        },
+        "geometry_note": "at 90 deg flexion the fork arms point to -Z through the palmar arm level; with abduction yaw a, the arm inner/palmar edge sits at lateral offset 3.8*cos(a) - 3.5*sin(|a|) from the knuckle centreline: 2.05 mm at 24 deg, 2.69 mm at 16 deg, while ArmPalmar half-width is 3.0 mm"
+      }
+    },
+    "sweeps": [
+      {
+        "name": "MCP abduction",
+        "joints": [
+          {
+            "mate_id": "m3",
+            "start_deg": -20,
+            "stop_deg": 20,
+            "meaning": "absolute yaw -24 to +16"
+          }
+        ],
+        "others": "0",
+        "steps": 25,
+        "converged": true,
+        "complete": true,
+        "frames_checked": 25,
+        "collisions": []
+      },
+      {
+        "name": "MCP flexion/extension",
+        "joints": [
+          {
+            "mate_id": "m6",
+            "start_deg": 30,
+            "stop_deg": -90,
+            "meaning": "30 deg extension to 90 deg flexion"
+          }
+        ],
+        "others": "0 (abduction at rest, absolute yaw -4)",
+        "steps": 25,
+        "converged": true,
+        "complete": true,
+        "frames_checked": 25,
+        "collisions": []
+      },
+      {
+        "name": "PIP flexion",
+        "joints": [
+          {
+            "mate_id": "m9",
+            "start_deg": 0,
+            "stop_deg": -105,
+            "meaning": "0 to 105 deg flexion"
+          }
+        ],
+        "others": "0",
+        "steps": 25,
+        "converged": true,
+        "complete": true,
+        "frames_checked": 25,
+        "collisions": []
+      },
+      {
+        "name": "DIP extension/flexion",
+        "joints": [
+          {
+            "mate_id": "m12",
+            "start_deg": 5,
+            "stop_deg": -80,
+            "meaning": "5 deg extension to 80 deg flexion"
+          }
+        ],
+        "others": "0",
+        "steps": 25,
+        "converged": true,
+        "complete": true,
+        "frames_checked": 25,
+        "collisions": []
+      },
+      {
+        "name": "DIP flexion 0-80 alone (PIP 0, MCP 0)",
+        "joints": [
+          {
+            "mate_id": "m12",
+            "start_deg": 0,
+            "stop_deg": -80
+          }
+        ],
+        "others": "0",
+        "steps": 25,
+        "converged": true,
+        "complete": true,
+        "frames_checked": 25,
+        "collisions": []
+      },
+      {
+        "name": "PIP flexion 0-105 with DIP held at 80",
+        "joints": [
+          {
+            "mate_id": "m12",
+            "start_deg": -80,
+            "stop_deg": -80
+          },
+          {
+            "mate_id": "m9",
+            "start_deg": 0,
+            "stop_deg": -105
+          }
+        ],
+        "others": "MCP 0, abduction at rest",
+        "steps": 25,
+        "converged": true,
+        "complete": true,
+        "frames_checked": 25,
+        "collisions": []
+      },
+      {
+        "name": "MCP flexion 0-90 with abduction held at +16",
+        "joints": [
+          {
+            "mate_id": "m3",
+            "start_deg": 20,
+            "stop_deg": 20,
+            "meaning": "absolute yaw +16"
+          },
+          {
+            "mate_id": "m6",
+            "start_deg": 0,
+            "stop_deg": -90
+          }
+        ],
+        "steps": 25,
+        "converged": true,
+        "complete": true,
+        "frames_checked": 25,
+        "collisions": [
+          {
+            "pair": [
+              "palm (k1)",
+              "index_pp (k3)"
+            ],
+            "first_frame": 20,
+            "first_at": {
+              "m3": 20,
+              "abduction_abs_deg": 16,
+              "m6": -75.0
+            },
+            "last_clear_at": {
+              "m3": 20,
+              "abduction_abs_deg": 16,
+              "m6": -71.25
+            },
+            "max_overlap_mm3": 0.5141,
+            "max_at": {
+              "m3": 20,
+              "abduction_abs_deg": 16,
+              "m6": -90.0
+            },
+            "overlap_by_flexion_deg": {
+              "75": 0.0024,
+              "78.75": 0.0211,
+              "82.5": 0.096,
+              "86.25": 0.257,
+              "90": 0.5141
+            },
+            "v1_max_overlap_mm3": 0.5141,
+            "features": "palm f9 ArmPalmar -X side face (x=24) vs index_pp f1 LugBar -X fork arm inner/palmar edge; overlap region x 24.0..24.31, y 89.50..90.68, z -6.6..-3.8 at 90 deg"
+          }
+        ]
+      },
+      {
+        "name": "MCP flexion 0-90 with abduction held at -24",
+        "joints": [
+          {
+            "mate_id": "m3",
+            "start_deg": -20,
+            "stop_deg": -20,
+            "meaning": "absolute yaw -24"
+          },
+          {
+            "mate_id": "m6",
+            "start_deg": 0,
+            "stop_deg": -90
+          }
+        ],
+        "steps": 25,
+        "converged": true,
+        "complete": true,
+        "frames_checked": 25,
+        "collisions": [
+          {
+            "pair": [
+              "palm (k1)",
+              "index_pp (k3)"
+            ],
+            "first_frame": 14,
+            "first_at": {
+              "m3": -20,
+              "abduction_abs_deg": -24,
+              "m6": -52.5
+            },
+            "last_clear_at": {
+              "m3": -20,
+              "abduction_abs_deg": -24,
+              "m6": -48.75
+            },
+            "max_overlap_mm3": 3.3793,
+            "max_at": {
+              "m3": -20,
+              "abduction_abs_deg": -24,
+              "m6": -90.0
+            },
+            "overlap_by_flexion_deg": {
+              "52.5": 0.0037,
+              "56.25": 0.0148,
+              "60": 0.0419,
+              "63.75": 0.0989,
+              "67.5": 0.2105,
+              "71.25": 0.4183,
+              "75": 0.7442,
+              "78.75": 1.1947,
+              "82.5": 1.7798,
+              "86.25": 2.5111,
+              "90": 3.3793
+            },
+            "v1_max_overlap_mm3": 3.4834,
+            "features": "palm f9 ArmPalmar +X side face (x=30) vs index_pp f1 LugBar +X fork arm inner/palmar edge; overlap region x 29.05..30.0, y 88.83..91.40, z -6.6..-3.8 at 90 deg"
+          }
+        ]
+      },
+      {
+        "name": "Full curl (synchronized)",
+        "joints": [
+          {
+            "mate_id": "m6",
+            "start_deg": 0,
+            "stop_deg": -90
+          },
+          {
+            "mate_id": "m9",
+            "start_deg": 0,
+            "stop_deg": -105
+          },
+          {
+            "mate_id": "m12",
+            "start_deg": 0,
+            "stop_deg": -80
+          }
+        ],
+        "others": "abduction at rest (absolute yaw -4)",
+        "steps": 25,
+        "converged": true,
+        "complete": true,
+        "frames_checked": 25,
+        "collisions": []
+      },
+      {
+        "name": "Extra: abduction sweep with MCP held at 30 deg extension",
+        "joints": [
+          {
+            "mate_id": "m3",
+            "start_deg": -20,
+            "stop_deg": 20,
+            "meaning": "absolute yaw -24 to +16"
+          },
+          {
+            "mate_id": "m6",
+            "start_deg": 30,
+            "stop_deg": 30
+          }
+        ],
+        "steps": 5,
+        "converged": true,
+        "complete": true,
+        "frames_checked": 5,
+        "collisions": []
+      }
+    ],
+    "not_checked": [
+      "positive clearance (min_clearance_mm = 0, overlap only)",
+      "continuous path between samples",
+      "full curl or PIP/DIP sweeps combined with abduction at the limits",
+      "abduction at intermediate angles combined with MCP flexion (only -24, rest -4 and +16)"
+    ]
+  }
 }

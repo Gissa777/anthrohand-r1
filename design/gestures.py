@@ -15,7 +15,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "cad"))
-from generate import fk, apply, dot  # noqa: E402
+from generate import fk, apply, dot, DIGITS  # noqa: E402
 
 spec = json.load(open(os.path.join(ROOT, "design", "hand_spec.json")))
 LIM = {c["joint"]: c["limits"] for c in spec["components"] if c["joint"]}
@@ -32,12 +32,9 @@ def pad(world, digit):
 
 
 def full(q):
-    """Fill in rest values and the DIP coupling."""
+    """Fill in rest values. Every joint has its own motor, so nothing is coupled."""
     out = dict(REST)
     out.update(q)
-    for c in spec["components"]:
-        if c["couple"] and c["joint"] not in q:
-            out[c["joint"]] = c["couple"]["ratio"] * out[c["couple"]["to"]]
     return out
 
 
@@ -54,13 +51,95 @@ def chain_fk(q, tips):
     return fk(sub, q)
 
 
+# ---- collision model: every link is an oriented box (the envelope of the printed part), the palm is one box
+BOXES = {}          # component id -> (local centre, half extents)
+for _d, _seg in DIGITS.items():
+    for _n, (_L, _W, _T) in _seg.items():
+        if _d == "thumb" or _n != "mc":
+            y0, y1 = -_T / 2, (_L if _n == "dp" else _L + _T / 2)
+            BOXES["%s_%s" % (_d, _n)] = ([0, (y0 + y1) / 2, 0], [_W / 2, (y1 - y0) / 2, _T / 2])
+BOXES["palm"] = ([2.8, 46.7, -0.4], [30.8, 52.7, 7.0])          # palm part envelope without the eyelet blocks
+BOXES["ring_mc"] = ([-2.0, 26.0, 0], [8.0, 31.0, 6.6])
+BOXES["little_mc"] = ([-4.5, 22.0, 0], [10.5, 27.0, 6.6])
+THUMB_LINKS = ["thumb_mc", "thumb_pp", "thumb_dp"]
+MARGIN = 0.4        # mm of clearance the solver asks for
+
+
+def obb(world, link):
+    m = world[link]
+    c, h = BOXES[link]
+    return (apply(m, c), [[m[0][k], m[1][k], m[2][k]] for k in range(3)], h, math.sqrt(dot(h, h)))
+
+
+def sat_pen(A, B, margin=MARGIN):
+    """Penetration depth of two oriented boxes (0 if they are at least `margin` apart on some axis)."""
+    ca, ua, ha, ra = A
+    cb, ub, hb, rb = B
+    t = [cb[i] - ca[i] for i in range(3)]
+    if dot(t, t) > (ra + rb + margin) ** 2:
+        return 0.0
+    best = 1e9
+    axes = ua + ub
+    for i in range(3):
+        for j in range(3):
+            x = [ua[i][1] * ub[j][2] - ua[i][2] * ub[j][1], ua[i][2] * ub[j][0] - ua[i][0] * ub[j][2],
+                 ua[i][0] * ub[j][1] - ua[i][1] * ub[j][0]]
+            n = math.sqrt(dot(x, x))
+            if n > 1e-6:
+                axes.append([v / n for v in x])
+    for ax in axes:
+        ea = sum(ha[k] * abs(dot(ua[k], ax)) for k in range(3))
+        eb = sum(hb[k] * abs(dot(ub[k], ax)) for k in range(3))
+        over = ea + eb + margin - abs(dot(t, ax))
+        if over <= 0:
+            return 0.0
+        if over < best:
+            best = over
+    return best
+
+
+def boxes(world, names):
+    return {n: obb(world, n) for n in names}
+
+
+def penetration(moving, others, base=None, skip=()):
+    """Sum of squared box penetrations; `base` holds each pair's value at the rest pose, which is
+    subtracted so that envelopes that already touch at rest (thumb base next to the palm) do not count."""
+    pen = 0.0
+    for a, A in moving.items():
+        for b, B in others.items():
+            if a == b or (a, b) in skip:
+                continue
+            d = sat_pen(A, B) - (base.get((a, b), 0.0) if base else 0.0)
+            if d > 0:
+                pen += d * d
+    return pen
+
+
+W_REST = fk(spec, {c["joint"]: c["rest"] for c in spec["components"] if c["joint"]})
+ALL = boxes(W_REST, BOXES)
+BASE = {(a, b): sat_pen(ALL[a], ALL[b]) for a in BOXES for b in BOXES if a != b and sat_pen(ALL[a], ALL[b]) > 0}
+
+
+def links_of(*digits):
+    return [l for l in BOXES if l.split("_")[0] in digits and not (l.endswith("_mc") and not l.startswith("thumb"))]
+
+
 def oppose(finger, seed=1):
     """Thumb pad to <finger> pad: returns (pose, gap_mm, normal_dot)."""
     names = ["thumb_cmc_abd", "thumb_cmc_flex", "thumb_mcp", "thumb_ip",
-             finger + "_mcp_abd", finger + "_mcp_flex", finger + "_pip"]
+             finger + "_mcp_abd", finger + "_mcp_flex", finger + "_pip", finger + "_dip"]
     if finger in ("ring", "little"):
         names.append(finger + "_cmc")
     rng = random.Random(seed)
+    others = [f for f in FINGERS if f != finger]
+    static = boxes(W_REST, links_of(*others) + ["palm", "ring_mc", "little_mc"])     # everything that stays put
+    neighbours = boxes(W_REST, links_of(*others))
+
+    def collide(w):
+        th = boxes(w, THUMB_LINKS)
+        fi = boxes(w, links_of(finger))
+        return penetration(th, static, BASE) + penetration(th, fi, BASE) + penetration(fi, neighbours, BASE)
 
     def cost(v):
         q = full(dict(zip(names, v)))
@@ -71,6 +150,7 @@ def oppose(finger, seed=1):
         # pads touch face to face: thumb pad sits 1 mm off the finger pad along its normal
         tgt = [pf[i] + nf[i] * 1.0 - pt[i] for i in range(3)]
         e = dot(tgt, tgt) + 30.0 * (1 + dot(nt, nf)) ** 2
+        e += 40.0 * collide(w)
         e += 0.002 * sum(((x - REST[n]) / 30.0) ** 2 for n, x in zip(names, v))
         return e, math.sqrt(dot(d, d)), dot(nt, nf)
 
@@ -94,14 +174,62 @@ def oppose(finger, seed=1):
             best = (e, v)
     e, v = best
     _, gap, nd = cost(v)
-    return {n: round(x, 1) for n, x in zip(names, v)}, gap, nd
+    q = full(dict(zip(names, v)))
+    w = chain_fk(q, ("thumb", finger))
+    pen = collide(w)
+    return {n: round(x, 1) for n, x in zip(names, v)}, gap, nd, pen
 
 
-def curl(fingers, mcp=85, pip=100):
+def thumb_wrap(base):
+    """Thumb pose for a fist: lay the thumb pad on the back of the curled index/middle middle phalanx
+    without the thumb link boxes entering any finger or palm box. Returns (pose, residual, penetration)."""
+    names = ["thumb_cmc_abd", "thumb_cmc_flex", "thumb_mcp", "thumb_ip"]
+    w0 = fk(spec, full(base))
+    fingers = boxes(w0, links_of(*FINGERS) + ["palm", "ring_mc", "little_mc"])
+    best = None
+    for target in ("index_mp", "middle_mp"):
+        m = w0[target]
+        dorsal = [m[0][2], m[1][2], m[2][2]]
+        L, W, T = DIGITS[target.split("_")[0]]["mp"]
+        c = apply(m, [0, L / 2, T / 2])
+        goal = [c[i] + dorsal[i] * 1.0 for i in range(3)]
+
+        def cost(v):
+            w = chain_fk(full(dict(base, **dict(zip(names, v)))), ("thumb",))
+            pt, nt = pad(w, "thumb")
+            d = [goal[i] - pt[i] for i in range(3)]
+            pen = penetration(boxes(w, THUMB_LINKS), fingers, BASE)
+            return dot(d, d) + 30.0 * (1 + dot(nt, dorsal)) ** 2 + 60.0 * pen, math.sqrt(dot(d, d)), pen
+
+        rng = random.Random(7)
+        for _ in range(20):
+            v = [rng.uniform(*LIM[n]) for n in names]
+            e = cost(v)[0]
+            step = 20.0
+            while step > 0.05:
+                improved = False
+                for i, n in enumerate(names):
+                    for s in (step, -step):
+                        t = list(v)
+                        t[i] = min(LIM[n][1], max(LIM[n][0], t[i] + s))
+                        et = cost(t)[0]
+                        if et < e - 1e-9:
+                            v, e, improved = t, et, True
+                if not improved:
+                    step /= 2
+            if best is None or e < best[0]:
+                best = (e, v, cost(v)[1], cost(v)[2], target)
+    e, v, res, pen, target = best
+    return {n: round(x, 1) for n, x in zip(names, v)}, res, pen, target
+
+
+def curl(fingers, mcp=85, pip=100, dip=None):
+    """Finger curl. DIP defaults to the natural ~2/3 of PIP, but it is an independent motor."""
     q = {}
     for f in fingers:
         q[f + "_mcp_flex"] = mcp
         q[f + "_pip"] = pip
+        q[f + "_dip"] = round(0.67 * pip, 1) if dip is None else dip
     return q
 
 
@@ -110,42 +238,50 @@ def main():
     g["open"] = {}
     g["relaxed"] = dict(curl(FINGERS, 25, 35), thumb_cmc_abd=15, thumb_cmc_flex=5, thumb_mcp=15, thumb_ip=15,
                         ring_cmc=4, little_cmc=8)
-    fist = dict(curl(FINGERS), ring_cmc=10, little_cmc=20,
-                thumb_cmc_abd=38, thumb_cmc_flex=28, thumb_mcp=40, thumb_ip=45)
+    fist = dict(curl(FINGERS), ring_cmc=10, little_cmc=20)
+    wrap, res, pen, on = thumb_wrap(fist)
+    print("fist thumb wrap on %s: pad residual %.1f mm, box penetration %.3f  %s" % (on, res, pen, wrap))
+    fist.update(wrap)
     g["fist"] = fist
     g["spread"] = {"index_mcp_abd": REST["index_mcp_abd"] - 16, "ring_mcp_abd": REST["ring_mcp_abd"] + 12,
                    "little_mcp_abd": REST["little_mcp_abd"] + 12, "thumb_cmc_flex": -22, "thumb_cmc_abd": 10}
-    g["point"] = dict(fist, index_mcp_flex=0, index_pip=0)
-    g["peace"] = dict(fist, index_mcp_flex=0, index_pip=0, middle_mcp_flex=0, middle_pip=0,
+    g["point"] = dict(fist, index_mcp_flex=0, index_pip=0, index_dip=0)
+    g["peace"] = dict(fist, index_mcp_flex=0, index_pip=0, index_dip=0, middle_mcp_flex=0, middle_pip=0, middle_dip=0,
                       index_mcp_abd=REST["index_mcp_abd"] - 10, middle_mcp_abd=8)
-    g["thumbs_up"] = dict(curl(FINGERS), ring_cmc=10, little_cmc=20, thumb_cmc_flex=-20, thumb_cmc_abd=0)
+    g["thumbs_up"] = dict(curl(FINGERS), ring_cmc=10, little_cmc=20, thumb_cmc_flex=-20, thumb_cmc_abd=0,
+                          thumb_mcp=0, thumb_ip=0)
     g["hook"] = dict(curl(FINGERS, 0, 100))
+    # only possible with independent DIP motors: DIP alone, and a flat "lumbrical" pinch posture
+    g["dip_only"] = dict(curl(FINGERS, 0, 0, 70))
+    g["tabletop"] = dict(curl(FINGERS, 80, 0, 0), thumb_cmc_abd=20)
+    g["claw"] = dict(curl(FINGERS, -20, 90, 70), thumb_cmc_flex=-15, thumb_ip=60)
     g["wrist_wave_a"] = {"wrist_dev": 28}
     g["wrist_wave_b"] = {"wrist_dev": -18}
     g["wrist_flex"] = dict(g["relaxed"], wrist_flex=60)
     g["wrist_extend"] = dict(g["relaxed"], wrist_flex=-50)
     report = []
     for f in FINGERS:
-        pose, gap, nd = oppose(f)
+        pose, gap, nd, pen = oppose(f)
         g["oppose_" + f] = pose
-        report.append((f, gap, nd, pose))
+        report.append((f, gap, nd, pose, pen))
     for name, q in g.items():
         for j, v in q.items():
             lo, hi = LIM[j]
             assert lo - 1e-6 <= v <= hi + 1e-6, (name, j, v, LIM[j])
     sequence = ["open", "relaxed", "fist", "open", "spread", "open", "oppose_index", "open", "oppose_middle", "open",
                 "oppose_ring", "open", "oppose_little", "open", "point", "peace", "thumbs_up", "hook", "open",
+                "dip_only", "open", "tabletop", "claw", "open",
                 "wrist_wave_a", "wrist_wave_b", "wrist_flex", "wrist_extend", "open"]
     out = {"gestures": g, "demo_sequence": sequence,
            "opposition_reach": [{"finger": f, "pad_gap_mm": round(gap, 2), "pad_normal_dot": round(nd, 3)}
-                                for f, gap, nd, _ in report]}
+                                for f, gap, nd, _, _ in report]}
     path = os.path.join(ROOT, "design", "gestures.json")
     json.dump(out, open(path, "w"), indent=1)
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     shutil.copy(path, os.path.join(ROOT, "docs", "gestures.json"))
     shutil.copy(os.path.join(ROOT, "design", "hand_spec.json"), os.path.join(ROOT, "docs", "hand_spec.json"))
-    for f, gap, nd, pose in report:
-        print("oppose %-7s pad gap %5.2f mm  normal dot %+.2f  %s" % (f, gap, nd, pose))
+    for f, gap, nd, pose, pen in report:
+        print("oppose %-7s pad gap %5.2f mm  normal dot %+.2f  box penetration %.3f  %s" % (f, gap, nd, pen, pose))
 
 
 if __name__ == "__main__":

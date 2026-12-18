@@ -5,8 +5,8 @@ FILE_DESCRIPTION(('Open CASCADE Model',
 ta%5Cclaude_
 pzs8sxrjxfjjc%5Cscratch-workspaces%5Cbf34ebdc-4229-40fe-b832-a23f43b8db5
 c%5Ca1d1f3f3-588e-491d-83e4-53379e492af2%5Cscratch-2026-12-18-4dcce9%5Cc
-ad%5Cparts%5Cforearm_mount.step%2B;doc_hash=c2aa6a3b99924d37'),'2;1');
-FILE_NAME('Open CASCADE Shape Model','2026-12-18T03:58:43',('Author'),(
+ad%5Cnative%5Cforearm_mount.step%2B;doc_hash=10b48f430b3203e1'),'2;1');
+FILE_NAME('Open CASCADE Shape Model','2026-12-18T04:25:52',('Author'),(
     'Open CASCADE'),'Open CASCADE STEP processor 7.9','Open CASCADE 7.9'
   ,'Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
@@ -20,8 +20,8 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('Open CASCADE STEP translator 7.9 58',
-  'Open CASCADE STEP translator 7.9 58','',(#8));
+#7 = PRODUCT('Open CASCADE STEP translator 7.9 248',
+  'Open CASCADE STEP translator 7.9 248','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = ADVANCED_BREP_SHAPE_REPRESENTATION('',(#11,#15),#1789);

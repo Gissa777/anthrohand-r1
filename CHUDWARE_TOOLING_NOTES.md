@@ -34,3 +34,15 @@ What worked well: every part recipe built first time, parallel `add_features` ca
 17. `measure_part` returns no bounding box; `add_features` does.
 18. `render_part(annotate=false)` still draws tile letters and axis triads, and may insert a section view unasked. Its caption reports missing view-ranking weights on every call.
 19. There is no documented way to send an op batch from a file, so every recipe has to be passed inline by the client.
+
+## Found during the second revision (24-motor rebuild)
+
+20. **`new_part` with the name of an already-open document silently edits that document.** `add_features(doc_id=null, ops=[{"op":"new_part","name":"ah2_index_pp"}, ...19 features])` appended the 19 features to the open trial document (38 features, revision 2) and still reported `"created_doc":"doc-cpp0000001d"`. The only sign was a line in `interpreted` ("resumed the open part ... instead of minting a duplicate document") and "duplicate feature name" warnings. A caller that expects a new document corrupts an existing one.
+21. **`asm_edit_mate` reads `axis` / `axis_point` in component a's local frame, while `asm_mate` takes world coordinates.** Editing two hinge mates with the same world values used to create them returned `ok:true` and left all 12 mates unsatisfied (residual 0.09 to 0.57).
+22. **The mate solver tolerance (about 1.5e-9) rejects axis points given to 6 decimals.** `simulate_motion` on a hinge authored with `axis_point` `[29.790259,133.902562,0]` failed with "motion sweep contains unresolved or non-converged frames" (residual 1.8e-9 to 7e-8). A sub-micron offset fails the whole sweep.
+23. **An angle mate's zero is the pose at creation**, not alignment of the two faces. A component placed at −4° yaw stays there at `value: 0`. The documentation only hints at this.
+24. **Misleading boolean error after a transform.** `boolean {op:"common", a:"f1", b:"f2"}` after two transform features on f2 failed with "operand 'f2' was already merged into another body (a default primitive fuses with mode:"boss")". Nothing was merged; the body is owned by the last transform feature, and `b:"f4"` worked.
+25. **Relative paths are refused although the docs call them project-root relative**, and the error's example is a POSIX path on a Windows host: "Pass an ABSOLUTE path, e.g. '/home/you/project/cad/native/forearm_mount.step+'".
+26. **`check_interference` summary repeats and contradicts itself**: "2 pair(s) TOUCH (zero gap) — pass include_coincident:true to list them as contacts 2 pair(s) TOUCH (0 mm gap, face contact — not interference): ...; see contacts." The contacts are already listed.
+27. **A multi-body component counts as one member in an assembly interference check.** The 48-body servo bank gave 378 pairs for 28 components; pairs between its own bodies are silently left out of `pairs_total`.
+28. **`asm_add_component` needs a file path and cannot take an open document's id**, and its `doc_id` parameter (the target assembly) is not described in the docstring.
