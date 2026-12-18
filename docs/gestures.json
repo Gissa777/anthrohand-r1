@@ -1,0 +1,228 @@
+{
+ "gestures": {
+  "open": {},
+  "relaxed": {
+   "index_mcp_flex": 25,
+   "index_pip": 35,
+   "middle_mcp_flex": 25,
+   "middle_pip": 35,
+   "ring_mcp_flex": 25,
+   "ring_pip": 35,
+   "little_mcp_flex": 25,
+   "little_pip": 35,
+   "thumb_cmc_abd": 15,
+   "thumb_cmc_flex": 5,
+   "thumb_mcp": 15,
+   "thumb_ip": 15,
+   "ring_cmc": 4,
+   "little_cmc": 8
+  },
+  "fist": {
+   "index_mcp_flex": 85,
+   "index_pip": 100,
+   "middle_mcp_flex": 85,
+   "middle_pip": 100,
+   "ring_mcp_flex": 85,
+   "ring_pip": 100,
+   "little_mcp_flex": 85,
+   "little_pip": 100,
+   "ring_cmc": 10,
+   "little_cmc": 20,
+   "thumb_cmc_abd": 38,
+   "thumb_cmc_flex": 28,
+   "thumb_mcp": 40,
+   "thumb_ip": 45
+  },
+  "spread": {
+   "index_mcp_abd": -20.0,
+   "ring_mcp_abd": 16.0,
+   "little_mcp_abd": 20.0,
+   "thumb_cmc_flex": -22,
+   "thumb_cmc_abd": 10
+  },
+  "point": {
+   "index_mcp_flex": 0,
+   "index_pip": 0,
+   "middle_mcp_flex": 85,
+   "middle_pip": 100,
+   "ring_mcp_flex": 85,
+   "ring_pip": 100,
+   "little_mcp_flex": 85,
+   "little_pip": 100,
+   "ring_cmc": 10,
+   "little_cmc": 20,
+   "thumb_cmc_abd": 38,
+   "thumb_cmc_flex": 28,
+   "thumb_mcp": 40,
+   "thumb_ip": 45
+  },
+  "peace": {
+   "index_mcp_flex": 0,
+   "index_pip": 0,
+   "middle_mcp_flex": 0,
+   "middle_pip": 0,
+   "ring_mcp_flex": 85,
+   "ring_pip": 100,
+   "little_mcp_flex": 85,
+   "little_pip": 100,
+   "ring_cmc": 10,
+   "little_cmc": 20,
+   "thumb_cmc_abd": 38,
+   "thumb_cmc_flex": 28,
+   "thumb_mcp": 40,
+   "thumb_ip": 45,
+   "index_mcp_abd": -14.0,
+   "middle_mcp_abd": 8
+  },
+  "thumbs_up": {
+   "index_mcp_flex": 85,
+   "index_pip": 100,
+   "middle_mcp_flex": 85,
+   "middle_pip": 100,
+   "ring_mcp_flex": 85,
+   "ring_pip": 100,
+   "little_mcp_flex": 85,
+   "little_pip": 100,
+   "ring_cmc": 10,
+   "little_cmc": 20,
+   "thumb_cmc_flex": -20,
+   "thumb_cmc_abd": 0
+  },
+  "hook": {
+   "index_mcp_flex": 0,
+   "index_pip": 100,
+   "middle_mcp_flex": 0,
+   "middle_pip": 100,
+   "ring_mcp_flex": 0,
+   "ring_pip": 100,
+   "little_mcp_flex": 0,
+   "little_pip": 100
+  },
+  "wrist_wave_a": {
+   "wrist_dev": 28
+  },
+  "wrist_wave_b": {
+   "wrist_dev": -18
+  },
+  "wrist_flex": {
+   "index_mcp_flex": 25,
+   "index_pip": 35,
+   "middle_mcp_flex": 25,
+   "middle_pip": 35,
+   "ring_mcp_flex": 25,
+   "ring_pip": 35,
+   "little_mcp_flex": 25,
+   "little_pip": 35,
+   "thumb_cmc_abd": 15,
+   "thumb_cmc_flex": 5,
+   "thumb_mcp": 15,
+   "thumb_ip": 15,
+   "ring_cmc": 4,
+   "little_cmc": 8,
+   "wrist_flex": 60
+  },
+  "wrist_extend": {
+   "index_mcp_flex": 25,
+   "index_pip": 35,
+   "middle_mcp_flex": 25,
+   "middle_pip": 35,
+   "ring_mcp_flex": 25,
+   "ring_pip": 35,
+   "little_mcp_flex": 25,
+   "little_pip": 35,
+   "thumb_cmc_abd": 15,
+   "thumb_cmc_flex": 5,
+   "thumb_mcp": 15,
+   "thumb_ip": 15,
+   "ring_cmc": 4,
+   "little_cmc": 8,
+   "wrist_flex": -50
+  },
+  "oppose_index": {
+   "thumb_cmc_abd": 33.4,
+   "thumb_cmc_flex": -2.3,
+   "thumb_mcp": 59.5,
+   "thumb_ip": 30.2,
+   "index_mcp_abd": -23.9,
+   "index_mcp_flex": 72.7,
+   "index_pip": 105
+  },
+  "oppose_middle": {
+   "thumb_cmc_abd": 41.5,
+   "thumb_cmc_flex": 15.3,
+   "thumb_mcp": 59.8,
+   "thumb_ip": 24.4,
+   "middle_mcp_abd": -17.0,
+   "middle_mcp_flex": 81.5,
+   "middle_pip": 100.9
+  },
+  "oppose_ring": {
+   "thumb_cmc_abd": 50,
+   "thumb_cmc_flex": 29.5,
+   "thumb_mcp": 60,
+   "thumb_ip": -3.4,
+   "ring_mcp_abd": -10.1,
+   "ring_mcp_flex": 68.0,
+   "ring_pip": 98.3,
+   "ring_cmc": 1.9
+  },
+  "oppose_little": {
+   "thumb_cmc_abd": 50,
+   "thumb_cmc_flex": 50.0,
+   "thumb_mcp": 58.9,
+   "thumb_ip": -14.7,
+   "little_mcp_abd": 20.3,
+   "little_mcp_flex": 61.5,
+   "little_pip": 83.0,
+   "little_cmc": 25
+  }
+ },
+ "demo_sequence": [
+  "open",
+  "relaxed",
+  "fist",
+  "open",
+  "spread",
+  "open",
+  "oppose_index",
+  "open",
+  "oppose_middle",
+  "open",
+  "oppose_ring",
+  "open",
+  "oppose_little",
+  "open",
+  "point",
+  "peace",
+  "thumbs_up",
+  "hook",
+  "open",
+  "wrist_wave_a",
+  "wrist_wave_b",
+  "wrist_flex",
+  "wrist_extend",
+  "open"
+ ],
+ "opposition_reach": [
+  {
+   "finger": "index",
+   "pad_gap_mm": 1.0,
+   "pad_normal_dot": -0.963
+  },
+  {
+   "finger": "middle",
+   "pad_gap_mm": 1.0,
+   "pad_normal_dot": -0.967
+  },
+  {
+   "finger": "ring",
+   "pad_gap_mm": 1.0,
+   "pad_normal_dot": -0.961
+  },
+  {
+   "finger": "little",
+   "pad_gap_mm": 0.93,
+   "pad_normal_dot": -0.833
+  }
+ ]
+}

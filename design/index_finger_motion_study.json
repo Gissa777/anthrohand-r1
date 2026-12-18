@@ -1,0 +1,112 @@
+{
+  "assembly": "cad/index_finger_study.step+",
+  "tool": "Chudware simulate_motion (check_interference=true, min_clearance_mm=0: overlap only, sampled poses, not continuous-path proof)",
+  "components": {"k1": "palm (fixed)", "k2": "cross_mcp", "k3": "index_pp", "k4": "index_mp", "k5": "index_dp"},
+  "sign_convention": {
+    "m3_mcp_abduction": "right-hand rotation about world +Z through (27,94,0); +16 deg moves the fingertip toward -X, -24 deg toward +X",
+    "m6_mcp_flexion": "right-hand rotation about +X; NEGATIVE = flexion (fingertip toward -Z), positive = extension",
+    "m9_pip": "NEGATIVE = flexion",
+    "m12_dip": "NEGATIVE = flexion, positive = extension"
+  },
+  "zero_pose": {"interference_complete": true, "pairs_checked": 10, "interferences": []},
+  "sweeps": [
+    {
+      "name": "MCP abduction",
+      "joints": [{"mate_id": "m3", "start_deg": -24, "stop_deg": 16}],
+      "others": "0",
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": []
+    },
+    {
+      "name": "MCP flexion/extension",
+      "joints": [{"mate_id": "m6", "start_deg": 30, "stop_deg": -90, "meaning": "30 deg extension to 90 deg flexion"}],
+      "others": "0",
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": []
+    },
+    {
+      "name": "PIP flexion",
+      "joints": [{"mate_id": "m9", "start_deg": 0, "stop_deg": -105, "meaning": "0 to 105 deg flexion"}],
+      "others": "0",
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": []
+    },
+    {
+      "name": "DIP extension/flexion",
+      "joints": [{"mate_id": "m12", "start_deg": 5, "stop_deg": -80, "meaning": "5 deg extension to 80 deg flexion"}],
+      "others": "0",
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": []
+    },
+    {
+      "name": "MCP flexion 0-90 with abduction held at +16",
+      "joints": [
+        {"mate_id": "m3", "start_deg": 16, "stop_deg": 16},
+        {"mate_id": "m6", "start_deg": 0, "stop_deg": -90}
+      ],
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": [
+        {
+          "pair": ["palm (k1)", "index_pp (k3)"],
+          "first_frame": 20,
+          "first_at": {"m3": 16, "m6": -75.0},
+          "last_clear_at": {"m3": 16, "m6": -71.25},
+          "max_overlap_mm3": 0.5141,
+          "max_at": {"m3": 16, "m6": -90.0},
+          "overlap_by_flexion_deg": {"75": 0.0024, "78.75": 0.0211, "82.5": 0.0960, "86.25": 0.2570, "90": 0.5141}
+        }
+      ]
+    },
+    {
+      "name": "MCP flexion 0-90 with abduction held at -24",
+      "joints": [
+        {"mate_id": "m3", "start_deg": -24, "stop_deg": -24},
+        {"mate_id": "m6", "start_deg": 0, "stop_deg": -90}
+      ],
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": [
+        {
+          "pair": ["palm (k1)", "index_pp (k3)"],
+          "first_frame": 14,
+          "first_at": {"m3": -24, "m6": -52.5},
+          "last_clear_at": {"m3": -24, "m6": -48.75},
+          "max_overlap_mm3": 3.4834,
+          "max_at": {"m3": -24, "m6": -90.0},
+          "overlap_by_flexion_deg": {"52.5": 0.0037, "56.25": 0.0148, "60": 0.0419, "63.75": 0.0989, "67.5": 0.2105, "71.25": 0.4183, "75": 0.7442, "78.75": 1.1947, "82.5": 1.7799, "86.25": 2.5111, "90": 3.4834}
+        }
+      ]
+    },
+    {
+      "name": "Full curl (synchronized)",
+      "joints": [
+        {"mate_id": "m6", "start_deg": 0, "stop_deg": -90},
+        {"mate_id": "m9", "start_deg": 0, "stop_deg": -105},
+        {"mate_id": "m12", "start_deg": 0, "stop_deg": -73}
+      ],
+      "others": "abduction 0",
+      "steps": 25,
+      "converged": true,
+      "complete": true,
+      "frames_checked": 25,
+      "collisions": []
+    }
+  ]
+}

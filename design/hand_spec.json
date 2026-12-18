@@ -1,0 +1,1308 @@
+{
+ "name": "ANTHROHAND-R1",
+ "side": "left",
+ "units": {
+  "length": "mm",
+  "angle": "deg"
+ },
+ "frame": "palm frame: +X radial (thumb side), +Y distal, +Z dorsal; origin = wrist centre",
+ "convention": "T_world(child) = T_world(parent) * T_parent * Rot(axis, q); q=0 is the CAD zero pose",
+ "dof": 24,
+ "actuated": 19,
+ "bone_lengths_mm": {
+  "thumb": {
+   "mc": 46.0,
+   "pp": 32.0,
+   "dp": 22.0
+  },
+  "index": {
+   "pp": 40.0,
+   "mp": 22.5,
+   "dp": 16.0
+  },
+  "middle": {
+   "pp": 44.5,
+   "mp": 26.5,
+   "dp": 17.5
+  },
+  "ring": {
+   "pp": 41.5,
+   "mp": 26.0,
+   "dp": 17.5
+  },
+  "little": {
+   "pp": 33.0,
+   "mp": 18.0,
+   "dp": 16.0
+  }
+ },
+ "components": [
+  {
+   "id": "forearm",
+   "part": "forearm_mount",
+   "parent": null,
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": null,
+   "axis": null,
+   "limits": null,
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "wrist_cross",
+   "part": "cross_wrist",
+   "parent": "forearm",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "wrist_dev",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    -20,
+    30
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "palm",
+   "part": "palm",
+   "parent": "wrist_cross",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "wrist_flex",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    -70,
+    80
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "thumb_base",
+   "part": "thumb_base",
+   "parent": "palm",
+   "T_parent": [
+    [
+     0.170447,
+     0.548876,
+     0.818342,
+     36.0
+    ],
+    [
+     -0.631172,
+     0.698569,
+     -0.33708,
+     18.0
+    ],
+    [
+     -0.756683,
+     -0.45906,
+     0.465504,
+     -10.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": null,
+   "axis": null,
+   "limits": null,
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "thumb_cross",
+   "part": "cross_mcp",
+   "parent": "thumb_base",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "thumb_cmc_abd",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    -20,
+    50
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "thumb_mc",
+   "part": "thumb_mc",
+   "parent": "thumb_cross",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "thumb_cmc_flex",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    -25,
+    50
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "thumb_pp",
+   "part": "thumb_pp",
+   "parent": "thumb_mc",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     46.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "thumb_mcp",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    0,
+    60
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "thumb_dp",
+   "part": "thumb_dp",
+   "parent": "thumb_pp",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     32.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "thumb_ip",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    -15,
+    80
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "index_cross",
+   "part": "cross_mcp",
+   "parent": "palm",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     27.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     94.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "index_mcp_abd",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    -24.0,
+    16.0
+   ],
+   "rest": -4.0,
+   "couple": null
+  },
+  {
+   "id": "index_pp",
+   "part": "index_pp",
+   "parent": "index_cross",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "index_mcp_flex",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    -30,
+    90
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "index_mp",
+   "part": "index_mp",
+   "parent": "index_pp",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     40.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "index_pip",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    0,
+    105
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "index_dp",
+   "part": "index_dp",
+   "parent": "index_mp",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     22.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "index_dip",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    -5,
+    80
+   ],
+   "rest": 0.0,
+   "couple": {
+    "to": "index_pip",
+    "ratio": 0.7
+   }
+  },
+  {
+   "id": "middle_cross",
+   "part": "cross_mcp",
+   "parent": "palm",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     7.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     96.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "middle_mcp_abd",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    -20.0,
+    20.0
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "middle_pp",
+   "part": "middle_pp",
+   "parent": "middle_cross",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "middle_mcp_flex",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    -30,
+    90
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "middle_mp",
+   "part": "middle_mp",
+   "parent": "middle_pp",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     44.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "middle_pip",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    0,
+    105
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "middle_dp",
+   "part": "middle_dp",
+   "parent": "middle_mp",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     26.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "middle_dip",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    -5,
+    80
+   ],
+   "rest": 0.0,
+   "couple": {
+    "to": "middle_pip",
+    "ratio": 0.7
+   }
+  },
+  {
+   "id": "ring_mc",
+   "part": "ring_mc",
+   "parent": "palm",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -8.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     34.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "ring_cmc",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    0,
+    15
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "ring_cross",
+   "part": "cross_mcp",
+   "parent": "ring_mc",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -3.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     54.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "ring_mcp_abd",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    -16.0,
+    24.0
+   ],
+   "rest": 4.0,
+   "couple": null
+  },
+  {
+   "id": "ring_pp",
+   "part": "ring_pp",
+   "parent": "ring_cross",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "ring_mcp_flex",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    -30,
+    90
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "ring_mp",
+   "part": "ring_mp",
+   "parent": "ring_pp",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     41.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "ring_pip",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    0,
+    105
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "ring_dp",
+   "part": "ring_dp",
+   "parent": "ring_mp",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     26.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "ring_dip",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    -5,
+    80
+   ],
+   "rest": 0.0,
+   "couple": {
+    "to": "ring_pip",
+    "ratio": 0.7
+   }
+  },
+  {
+   "id": "little_mc",
+   "part": "little_mc",
+   "parent": "palm",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -21.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     34.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "little_cmc",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    0,
+    25
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "little_cross",
+   "part": "cross_mcp",
+   "parent": "little_mc",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -8.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     46.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "little_mcp_abd",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    -12.0,
+    28.0
+   ],
+   "rest": 8.0,
+   "couple": null
+  },
+  {
+   "id": "little_pp",
+   "part": "little_pp",
+   "parent": "little_cross",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "little_mcp_flex",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    -30,
+    90
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "little_mp",
+   "part": "little_mp",
+   "parent": "little_pp",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     33.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "little_pip",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    0,
+    105
+   ],
+   "rest": 0.0,
+   "couple": null
+  },
+  {
+   "id": "little_dp",
+   "part": "little_dp",
+   "parent": "little_mp",
+   "T_parent": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     18.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "little_dip",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    -5,
+    80
+   ],
+   "rest": 0.0,
+   "couple": {
+    "to": "little_pip",
+    "ratio": 0.7
+   }
+  }
+ ],
+ "fingertips": {
+  "thumb": {
+   "component": "thumb_dp",
+   "pad": [
+    0.0,
+    15.95,
+    -5.5
+   ],
+   "tip": [
+    0.0,
+    22.0,
+    0.0
+   ]
+  },
+  "index": {
+   "component": "index_dp",
+   "pad": [
+    0.0,
+    10.5,
+    -5.0
+   ],
+   "tip": [
+    0.0,
+    16.0,
+    0.0
+   ]
+  },
+  "middle": {
+   "component": "middle_dp",
+   "pad": [
+    0.0,
+    11.725,
+    -5.25
+   ],
+   "tip": [
+    0.0,
+    17.5,
+    0.0
+   ]
+  },
+  "ring": {
+   "component": "ring_dp",
+   "pad": [
+    0.0,
+    12.0,
+    -5.0
+   ],
+   "tip": [
+    0.0,
+    17.5,
+    0.0
+   ]
+  },
+  "little": {
+   "component": "little_dp",
+   "pad": [
+    0.0,
+    11.05,
+    -4.5
+   ],
+   "tip": [
+    0.0,
+    16.0,
+    0.0
+   ]
+  }
+ },
+ "parts": [
+  "cross_mcp",
+  "cross_wrist",
+  "forearm_mount",
+  "index_dp",
+  "index_mp",
+  "index_pp",
+  "little_dp",
+  "little_mc",
+  "little_mp",
+  "little_pp",
+  "middle_dp",
+  "middle_mp",
+  "middle_pp",
+  "palm",
+  "ring_dp",
+  "ring_mc",
+  "ring_mp",
+  "ring_pp",
+  "thumb_base",
+  "thumb_dp",
+  "thumb_mc",
+  "thumb_pp"
+ ],
+ "hinge_geometry": {
+  "thumb": [
+   [
+    7.0,
+    7.1
+   ],
+   [
+    7.0,
+    6.1
+   ]
+  ],
+  "index": [
+   [
+    8.6,
+    8.4
+   ],
+   [
+    6.3,
+    5.6
+   ]
+  ],
+  "middle": [
+   [
+    9.0,
+    8.7
+   ],
+   [
+    6.5,
+    5.9
+   ]
+  ],
+  "ring": [
+   [
+    8.3,
+    8.1
+   ],
+   [
+    6.0,
+    5.6
+   ]
+  ],
+  "little": [
+   [
+    7.4,
+    7.3
+   ],
+   [
+    5.5,
+    5.1
+   ]
+  ],
+  "ring_cmc": [
+   5.5,
+   5.6
+  ],
+  "little_cmc": [
+   5.5,
+   5.6
+  ]
+ }
+}
