@@ -25874,7 +25874,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 660.40 185.42 0)
 			(effects
 				(font
@@ -25890,7 +25890,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 660.40 185.42 0)
 			(effects
 				(font
@@ -26756,7 +26756,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 736.60 185.42 0)
 			(effects
 				(font
@@ -26772,7 +26772,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 736.60 185.42 0)
 			(effects
 				(font
@@ -27638,7 +27638,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 812.80 185.42 0)
 			(effects
 				(font
@@ -27654,7 +27654,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 812.80 185.42 0)
 			(effects
 				(font
@@ -28520,7 +28520,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 889.00 185.42 0)
 			(effects
 				(font
@@ -28536,7 +28536,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 889.00 185.42 0)
 			(effects
 				(font
@@ -29402,7 +29402,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 965.20 185.42 0)
 			(effects
 				(font
@@ -29418,7 +29418,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 965.20 185.42 0)
 			(effects
 				(font
@@ -30284,7 +30284,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1041.40 185.42 0)
 			(effects
 				(font
@@ -30300,7 +30300,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1041.40 185.42 0)
 			(effects
 				(font
@@ -31166,7 +31166,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1117.60 185.42 0)
 			(effects
 				(font
@@ -31182,7 +31182,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1117.60 185.42 0)
 			(effects
 				(font
@@ -32048,7 +32048,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1193.80 185.42 0)
 			(effects
 				(font
@@ -32064,7 +32064,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1193.80 185.42 0)
 			(effects
 				(font
@@ -32930,7 +32930,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1270.00 185.42 0)
 			(effects
 				(font
@@ -32946,7 +32946,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1270.00 185.42 0)
 			(effects
 				(font
@@ -33812,7 +33812,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1346.20 185.42 0)
 			(effects
 				(font
@@ -33828,7 +33828,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1346.20 185.42 0)
 			(effects
 				(font
@@ -34694,7 +34694,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1422.40 185.42 0)
 			(effects
 				(font
@@ -34710,7 +34710,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1422.40 185.42 0)
 			(effects
 				(font
@@ -35576,7 +35576,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1498.60 185.42 0)
 			(effects
 				(font
@@ -35592,7 +35592,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1498.60 185.42 0)
 			(effects
 				(font
@@ -36458,7 +36458,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1574.80 185.42 0)
 			(effects
 				(font
@@ -36474,7 +36474,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1574.80 185.42 0)
 			(effects
 				(font
@@ -37340,7 +37340,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1651.00 185.42 0)
 			(effects
 				(font
@@ -37356,7 +37356,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1651.00 185.42 0)
 			(effects
 				(font
@@ -38222,7 +38222,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1727.20 185.42 0)
 			(effects
 				(font
@@ -38238,7 +38238,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1727.20 185.42 0)
 			(effects
 				(font
@@ -39104,7 +39104,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1803.40 185.42 0)
 			(effects
 				(font
@@ -39120,7 +39120,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1803.40 185.42 0)
 			(effects
 				(font
@@ -39986,7 +39986,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1879.60 185.42 0)
 			(effects
 				(font
@@ -40002,7 +40002,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1879.60 185.42 0)
 			(effects
 				(font
@@ -40868,7 +40868,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 1955.80 185.42 0)
 			(effects
 				(font
@@ -40884,7 +40884,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 1955.80 185.42 0)
 			(effects
 				(font
@@ -41750,7 +41750,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 2032.00 185.42 0)
 			(effects
 				(font
@@ -41766,7 +41766,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 2032.00 185.42 0)
 			(effects
 				(font
@@ -42632,7 +42632,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 2108.20 185.42 0)
 			(effects
 				(font
@@ -42648,7 +42648,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 2108.20 185.42 0)
 			(effects
 				(font
@@ -43514,7 +43514,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 2184.40 185.42 0)
 			(effects
 				(font
@@ -43530,7 +43530,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 2184.40 185.42 0)
 			(effects
 				(font
@@ -44396,7 +44396,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 2260.60 185.42 0)
 			(effects
 				(font
@@ -44412,7 +44412,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 2260.60 185.42 0)
 			(effects
 				(font
@@ -45278,7 +45278,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 2336.80 185.42 0)
 			(effects
 				(font
@@ -45294,7 +45294,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 2336.80 185.42 0)
 			(effects
 				(font
@@ -46160,7 +46160,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 			(at 2413.00 185.42 0)
 			(effects
 				(font
@@ -46176,7 +46176,7 @@
 				) hide
 			)
 		)
-		(property "LCSC" "C131342"
+		(property "LCSC" "C495631"
 			(at 2413.00 185.42 0)
 			(effects
 				(font

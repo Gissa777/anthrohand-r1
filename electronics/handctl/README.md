@@ -9,19 +9,28 @@ The board is built to [../CONTRACT.md](../CONTRACT.md): 160 × 70 mm, 4 layers, 
 | Item | State |
 |---|---|
 | Schematic (`gen_schematic.py` → `handctl.kicad_sch`) | Done. 291 parts. KiCad ERC: **0 violations**. Chudware ERC: 0 errors. Chudware lint: clean. |
-| Placement, stackup and planes (`gen_layout.py`) | Done. 0 courtyard overlaps. All parts inside the 160 × 70 outline (USB-C and XT30 mouths overhang the edge on purpose). |
+| Placement, stackup and planes (`gen_layout.py`, then Chudware) | Done. KiCad DRC: 0 courtyard overlaps. All parts inside the 160 × 70 outline (USB-C and XT30 mouths overhang the edge on purpose). The 24 JST ZH motor connectors were swapped in, placed and rotated in Chudware (`ecad_update_from_sch`, `apply_ascii_edits`). The bottom row is at 0°, the top row at 180°. |
 | Routing | **Not done.** Read [Routing](#routing) before ordering. |
-| BOM and CPL, JLCPCB format (`make_fab.py` → `fab/`) | Done. 287 placed parts, 51 BOM lines, an LCSC number on every line. |
+| BOM and CPL, JLCPCB format (Chudware `ecad_export` → `fab/handctl-bom.csv`, `fab/handctl-cpl.csv`) | Done. 287 placed parts, an LCSC number on every line. The BOM has 74 lines, because Chudware groups parts by value (Chudware #423). |
 | Gerbers and drill | **Not exported on purpose.** An unrouted board must not be ordered. |
-| `handctl.step` | Board, copper and planes only. Component bodies are missing because this machine has no KiCad 3D model library. |
+| `handctl.step` | Chudware `ecad_to_3d(engine="native")` builds the drilled board plus one envelope box per component (288 bodies). KiCad's own models are not installed here (Chudware #424). |
 
 Regenerate everything with:
 
 ```
-python3 gen_schematic.py && python3 gen_layout.py && python3 make_fab.py
+python3 gen_schematic.py && python3 gen_layout.py
 ```
 
-`gen_layout.py` starts from the board that Chudware's `ecad_update_from_sch` builds out of the schematic (the footprints plus their net bindings). It then sets the stackup, the outline, the design rules and the zones, and places every part. If the schematic changes, run `ecad_update_from_sch` again before running it.
+Then, in Chudware:
+
+- `ecad_update_from_sch(pcb, sch, net_names="kicad")` builds the footprints and net bindings from the schematic, with KiCad's `/NET` names, so schematic parity is clean.
+- `ecad_run_drc` checks the board.
+- `ecad_export(kind="bom"|"cpl", opts={"format":"jlcpcb"}, path="fab/")` writes the assembly files.
+- `ecad_to_3d(engine="native")` writes `handctl.step`.
+
+`gen_layout.py` sets the stackup, the outline, the design rules and the zones, and places every part.
+
+The CPL uses KiCad's absolute coordinates, with Y negative. Export the Gerbers in the same frame, without an aux origin.
 
 ## Block diagram
 
@@ -41,7 +50,7 @@ python3 gen_schematic.py && python3 gen_layout.py && python3 make_fab.py
            ├─ SLEEP_CMD (GPIO26) ─1k─► DRV_SLEEP_N (100k pull-down) ◄── 2N7002 pulled low by ESTOP_N
            └─ DRV_FAULT_N (GPIO27, wired-OR of 24 nFAULT, 10k pull-up), ESTOP_N (GPIO30)
 
- Each channel: DRV8876PWP (PH/EN, PMODE=GND, IMODE=GND) → JST PH 6-pin: 1 M1, 2 GND, 3 ENC_A, 4 ENC_B, 5 3V3, 6 M2
+ Each channel: DRV8876PWP (PH/EN, PMODE=GND, IMODE=GND) → JST ZH 1.5 mm 6-pin (B6B-ZR, the Waveshare motor's own connector): 1 M1, 2 GND, 3 ENC_A, 4 ENC_B, 5 3V3, 6 M2
 ```
 
 **E-stop is enforced in hardware.** J_ESTOP takes a normally closed switch to GND.
@@ -122,13 +131,14 @@ kicad-cli pcb export gerbers --layers F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,F.Silkscre
 kicad-cli pcb export drill -o fab/gerber/ handctl.kicad_pcb
 ```
 
-Rerun `make_fab.py` if any part moved.
+Re-export the BOM and CPL with Chudware if any part moved.
 
 ## DRC on the placed board (kicad-cli, with schematic parity)
 
 - **unconnected_items 499:** expected, because the board is unrouted.
 - **silkscreen warnings (overlap, over copper, edge):** cosmetic. JLC clips silk from exposed copper. Passive references are hidden on purpose, since the CPL carries them.
-- **net_conflict 9:** no-connect pins that KiCad names `unconnected-(…)` and the board leaves without a net. Harmless.
+- **footprint_symbol_field_mismatch 24:** the J_M footprints that Chudware re-added lack the `LCSC` field (Chudware #422). The BOM still carries C495631, because it reads the field from the schematic.
+- **net_conflict:** 0, now that the board is synced with `net_names="kicad"`.
 - **isolated_copper 1:** a VM pour sliver on In2 at the bottom-left of the channel band. It disappears once the GND/VM fanout vias exist.
 
 ## Bring-up
@@ -160,7 +170,7 @@ Part numbers were checked against LCSC on 2026-12-18 where marked. Prices are LC
 | 74HC165PW × 6 | C80696 | ~$0.15 | $0.9 | yes (corrected) |
 | 74HC595PW × 3 | C5948 | ~$0.12 | $0.4 | yes (corrected) |
 | 74HC4051PW × 3 | C5645 | ~$0.2 | $0.6 | yes (corrected) |
-| JST B6B-PH-K-S × 24 | C131342 | ~$0.07 | $1.6 | yes (corrected) |
+| JST B6B-ZR-3.4(LF)(SN) × 24 | C495631 | ~$0.11-0.14 | $3.0 | yes, 2026-12-19 (25k in stock). Was PH 2.0, which does not mate with the motor |
 | XT30PW-M | C431092 | ~$0.5 | $0.5 | yes (corrected) |
 | USB-C HRO TYPE-C-31-M-12 | C165948 | ~$0.17 | $0.17 | yes |
 | SMBJ15CA | C113989 | ~$0.04 | $0.04 | yes (corrected) |

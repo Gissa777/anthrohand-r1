@@ -1446,6 +1446,33 @@
       ],
       "XOUT_X": [
         "Default"
+      ],
+      "unconnected-(J2-SBU1-PadA8)": [
+        "Default"
+      ],
+      "unconnected-(J2-SBU2-PadB8)": [
+        "Default"
+      ],
+      "unconnected-(U_E0-~{Q7}-Pad7)": [
+        "Default"
+      ],
+      "unconnected-(U_E1-~{Q7}-Pad7)": [
+        "Default"
+      ],
+      "unconnected-(U_E2-~{Q7}-Pad7)": [
+        "Default"
+      ],
+      "unconnected-(U_E3-~{Q7}-Pad7)": [
+        "Default"
+      ],
+      "unconnected-(U_E4-~{Q7}-Pad7)": [
+        "Default"
+      ],
+      "unconnected-(U_E5-~{Q7}-Pad7)": [
+        "Default"
+      ],
+      "unconnected-(U_P2-QH'-Pad9)": [
+        "Default"
       ]
     },
     "netclass_patterns": []

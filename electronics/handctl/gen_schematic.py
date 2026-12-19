@@ -396,7 +396,7 @@ def build():
         C("10u25", "VM", group=g)
         R("3.3k", "IPROPI%d" % n, "GND", g)
         part("J_M%d" % n, "Connector_Generic", "Conn_01x06", "MOTOR %d" % n,
-             "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical", "C131342",
+             "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical", "C495631",
              {"1": "M%d_1" % n, "2": "GND", "3": "ENC%d_A" % n, "4": "ENC%d_B" % n, "5": "3V3", "6": "M%d_2" % n}, g)
 
     for net in ("VM", "3V3", "GND", "DVDD", "VREG_AVDD", "VIN_LOGIC", "VM_P"):

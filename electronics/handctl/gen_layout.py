@@ -9,7 +9,7 @@ DRC and fabrication outputs go back through Chudware.
 Floor plan (contract coordinates: mm from the board's lower-left corner, y up; 160 x 70):
   x   0-38   USB-C (left edge), RP2350B, flash, crystal, 3V3 buck, buttons, SWD, AUX, Qwiic
   x  38-140  24 channel slots, 8.5 mm pitch: channels 1-12 along the bottom edge, 13-24 along
-             the top edge (left to right). Each slot: JST PH connector at the edge (two staggered
+             the top edge (left to right). Each slot: JST ZH connector at the edge (two staggered
              rows), DRV8876 behind it, its five passives around it.
   y  26-44   logic band between the two channel rows: 6 x 74HC165, 3 x 74HC595, 3 x 74HC4051,
              12 pull-up arrays
@@ -68,7 +68,7 @@ def place_table():
         def put(ref, dx, y, rot):
             T[ref] = (xc + s * dx, y if not top else H - y, (rot + (180 if top else 0)) % 360)
 
-        put("J_M%d" % n, -5.0, ycon, 0)
+        put("J_M%d" % n, -3.75, ycon, 0)   # JST ZH B6B-ZR: origin at pin 1, 5 x 1.5 mm pitch
         put("U_D%d" % n, 0.0, 19.9, 0)
         put(c10, -2.1, 15.7, 0)
         put(cvm, 2.3, 15.7, 0)
@@ -199,11 +199,6 @@ def main():
     b.SetCopperLayerCount(4)
     T = place_table()
     fps = {fp.GetReference(): fp for fp in b.GetFootprints()}
-    # keep the LCSC field in step with the schematic generator (the source of truth for parts)
-    nl = json.load(open(os.path.join(HERE, "netlist.json")))
-    for p in nl["parts"]:
-        if p["ref"] in fps and p["lcsc"]:
-            fps[p["ref"]].SetField("LCSC", p["lcsc"])
     for ref, (cx, cy, rot) in T.items():
         fp = fps[ref]
         if fp.IsFlipped():
@@ -221,19 +216,7 @@ def main():
         ref.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
         ref.SetTextThickness(mm(0.12))
         fp.Value().SetVisible(False)
-    # Chudware's ecad_update_from_sch named the nets without KiCad's sheet prefix ("GND" for the
-    # schematic's local label net "/GND"), which KiCad's schematic-parity check flags on every pad.
-    # No-connect pins got named nets ("N$6"); KiCad wants them unconnected.
-    for name, net in list(b.GetNetsByName().items()):
-        name = str(name)
-        if not name:
-            continue
-        if name.startswith("N$"):
-            for pad in b.GetPads():
-                if pad.GetNetname() == name:
-                    pad.SetNetCode(0)
-        elif not name.startswith("/"):
-            net.SetNetname("/" + name)
+    # Net names and the LCSC fields come from Chudware: ecad_update_from_sch(net_names='kicad').
     b.BuildConnectivity()
     # ---- outline
     for d in list(b.GetDrawings()):
