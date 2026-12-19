@@ -793,17 +793,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 63.5 -330.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "31e52e9b-3a63-4a9e-a5df-38885e161397")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 63.5 -330.2 90)
 			(layer "F.Fab")
@@ -973,17 +962,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C8598\"}"
-			(at 0 -228.6 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bc81e979-e143-4874-b159-4f284172d4e7")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1305,17 +1283,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 38.1 -50.8 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e77739c2-d907-4d96-b231-d672cde1a424")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 38.1 -50.8 270)
 			(layer "F.Fab")
@@ -1493,17 +1460,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 50.8 -203.2 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a9642994-27d1-41c2-9746-b98779a1a368")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1687,17 +1643,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C23186\"}"
-			(at 38.1 -304.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "de5d121e-5925-44e5-801a-b3820955a1a8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 38.1 -304.8 0)
 			(layer "F.Fab")
@@ -1878,17 +1823,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 50.8 -12.7 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bdac3920-4bb6-4b65-be5d-b0655a8e4fb8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 50.8 -12.7 90)
 			(layer "F.Fab")
@@ -2065,17 +1999,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C3343\"}"
-			(at 50.8 -215.9 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "815f6b30-49d3-499e-8695-0212faebb6de")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2548,17 +2471,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 50.8 -127 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "aeb0b0c3-09c1-4a8e-abed-5bd33b499447")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 50.8 -127 90)
 			(layer "F.Fab")
@@ -2735,17 +2647,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5947\"}"
-			(at 12.7 -457.2 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9652515e-0f37-4c02-8946-be1029be8254")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -3169,17 +3070,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 25.4 -12.7 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ed618e39-d518-4e22-85aa-a1092d7ae36f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 25.4 -12.7 180)
 			(layer "F.Fab")
@@ -3356,17 +3246,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 88.9 -419.1 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8eff8470-61b0-4f98-ae87-1a4f897b221b")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -3968,17 +3847,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C45783\"}"
-			(at 12.7 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5de5f8fb-faf8-4c3c-9d0a-28738b2dae47")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 12.7 0 90)
 			(layer "F.Fab")
@@ -4156,17 +4024,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C1644\"}"
-			(at 25.4 -88.9 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "03be2e0a-ccd1-4ac6-bfca-5a4b819783ea")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4350,17 +4207,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 50.8 -114.3 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "10426ccd-fd23-4bf1-8028-d37d02b91afa")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 50.8 -114.3 90)
 			(layer "F.Fab")
@@ -4530,17 +4376,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C29718\"}"
-			(at 12.7 -381 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ab7e6830-93ac-4e85-b938-8a9bc788cdc9")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4818,17 +4653,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5613\"}"
-			(at 25.4 -444.5 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0eff1d01-8620-46b4-b21b-b720fa1de931")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5252,17 +5076,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 0 -63.5 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "380907bf-12c5-43e9-86d5-9ad93577f654")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 -63.5 180)
 			(layer "F.Fab")
@@ -5440,17 +5253,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C19666\"}"
-			(at 76.2 -88.9 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3f9e48c0-b4aa-4d13-8e7a-5b00f43b797c")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5634,17 +5436,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21190\"}"
-			(at 76.2 -292.1 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4394d1c0-fe1d-4745-b85a-77cb938afd61")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 76.2 -292.1 90)
 			(layer "F.Fab")
@@ -5822,17 +5613,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 12.7 -152.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7d93016c-2cec-48e6-be0b-1644d2cbd8de")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6016,17 +5796,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 0 -50.8 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0be966de-0098-4bd6-a7db-efa574a22eef")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 -50.8 180)
 			(layer "F.Fab")
@@ -6204,17 +5973,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 12.7 -114.3 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bd8dbee4-a7e2-4b43-9652-9d88700b81d1")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6398,17 +6156,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5832368\"}"
-			(at 0 -292.1 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3965c11d-eeda-476a-be10-89cddeeb2d45")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:L\""
 			(at 0 -292.1 0)
 			(layer "F.Fab")
@@ -6585,17 +6332,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 63.5 -406.4 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "defc82d4-8baf-424f-837d-c8bb6792ddc0")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -7197,17 +6933,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 25.4 -152.4 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a92264b2-213b-4192-b1a2-6361e61314ba")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 25.4 -152.4 90)
 			(layer "F.Fab")
@@ -7384,17 +7109,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 38.1 -419.1 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a97ded00-07e8-4a6d-8349-fc8e75a53bc7")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -7996,17 +7710,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 12.7 -190.5 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6ec0fcf3-c888-43d1-9562-20995abe2357")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 12.7 -190.5 90)
 			(layer "F.Fab")
@@ -8184,17 +7887,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 50.8 -330.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e880e389-749a-4389-aebb-fe0c3e0fe1f5")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -8378,17 +8070,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 88.9 -330.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "137a6fa2-e763-46b4-aaff-34645fd29a0c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 88.9 -330.2 90)
 			(layer "F.Fab")
@@ -8565,17 +8246,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 63.5 -419.1 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5b0cb31d-af73-463a-9e95-de07706432bf")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9177,17 +8847,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 76.2 -101.6 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "39ae5b58-43a8-4518-ae16-e876e8dbe0d6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 76.2 -101.6 90)
 			(layer "F.Fab")
@@ -9365,17 +9024,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 50.8 -25.4 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "eccd1fdb-3670-412e-a787-15bdb9fdbfe8")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9558,17 +9206,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C72043\",\"Sim.Pins\":\"1=K 2=A\"}"
-			(at 25.4 -228.6 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "cc5295ad-aa5b-4a95-bd4a-c0b277310cc2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:LED\""
 			(at 25.4 -228.6 90)
 			(layer "F.Fab")
@@ -9733,6 +9370,16 @@
 				(xyz 0 0 0)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 135.6 118.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -9795,17 +9442,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 76.2 -50.8 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "991f5532-bd52-4ac2-8e3f-1fdca0bff47d")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9985,17 +9621,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 50.8 -419.1 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a576aafe-2573-4888-ba84-ebdceff54af6")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10597,17 +10222,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 38.1 -215.9 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "aa45d8c8-eeb5-461e-a2d9-383a151382fd")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 38.1 -215.9 180)
 			(layer "F.Fab")
@@ -10784,17 +10398,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C3343\"}"
-			(at 63.5 -215.9 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4f60baba-43ae-42f2-aee2-d720050a561c")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -11267,17 +10870,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 38.1 -330.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "06f4aa74-3d0c-4415-956e-a2997d798141")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 38.1 -330.2 90)
 			(layer "F.Fab")
@@ -11455,17 +11047,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 12.7 -63.5 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1dba54cf-d78a-4986-8210-cced81cb215c")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -11649,17 +11230,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 12.7 -127 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7ee1e331-70c6-4c36-a436-a5feed4aa477")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 12.7 -127 90)
 			(layer "F.Fab")
@@ -11837,17 +11407,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 38.1 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "366786f9-48e5-4bed-ab35-2f6a2d2495aa")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -12031,17 +11590,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 63.5 -88.9 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "70536f8e-4a47-451e-8887-968bb4b2dabf")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 63.5 -88.9 0)
 			(layer "F.Fab")
@@ -12211,17 +11759,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C8598\"}"
-			(at 12.7 -228.6 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "147b1706-d79c-42cb-a2e1-2b27580859a4")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -12539,17 +12076,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5947\"}"
-			(at 0 -457.2 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2bbb5617-6f73-4f3b-9d18-89ba56dd2f38")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -12969,17 +12495,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5995\"}"
-			(at 50.8 -444.5 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f43adb6f-35d5-4f3c-80ab-2c4e7e8c52e4")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -13403,17 +12918,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 76.2 -177.8 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "90817559-9135-4380-9572-2423f2328121")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 76.2 -177.8 90)
 			(layer "F.Fab")
@@ -13591,17 +13095,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21190\"}"
-			(at 0 -304.8 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3468807e-5123-45fa-835f-cecf06a1b8c7")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -13785,17 +13278,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 38.1 -152.4 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ca6cae02-88dd-4cac-a3b4-0fbbdb411741")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 38.1 -152.4 90)
 			(layer "F.Fab")
@@ -13973,17 +13455,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 0 -215.9 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "aabb1622-7227-4549-a486-cb6885273eff")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -14167,17 +13638,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 88.9 -25.4 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6b2e6fae-4240-4dda-b775-a72c947df593")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 88.9 -25.4 90)
 			(layer "F.Fab")
@@ -14355,17 +13815,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 25.4 -330.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6da8daeb-48ed-4146-97d7-07dcb042eaa9")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -14549,17 +13998,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21190\"}"
-			(at 76.2 -355.6 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3a78ed52-e8e6-46c8-b37b-7305be74add1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 76.2 -355.6 0)
 			(layer "F.Fab")
@@ -14737,17 +14175,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 38.1 -63.5 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b19586a1-d95c-4d44-9552-7de686a46d4d")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -14931,17 +14358,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 0 -177.8 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9747b3a5-716a-4d75-b0a9-211d1b8f9de7")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 -177.8 90)
 			(layer "F.Fab")
@@ -15122,17 +14538,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 63.5 -63.5 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0d601864-4404-472c-b962-8616b207d840")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 63.5 -63.5 0)
 			(layer "F.Fab")
@@ -15302,17 +14707,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C29718\"}"
-			(at 76.2 -368.3 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5962d5ef-d432-4146-b431-39545dfb17e9")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -15590,17 +14984,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5613\"}"
-			(at 88.9 -431.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e3d4f1e0-16e0-4de3-b530-f46c9f87ee0e")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -16247,17 +15630,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 88.9 -317.5 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "15aab34a-111a-4f5a-b57d-e707aefc6cff")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 88.9 -317.5 90)
 			(layer "F.Fab")
@@ -16435,17 +15807,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 0 -101.6 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d3012228-45e9-490c-a425-27e05c7f83e6")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -16629,17 +15990,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 12.7 -101.6 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "68e12301-285e-4997-95be-abcb2ac4f9ad")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 12.7 -101.6 90)
 			(layer "F.Fab")
@@ -16817,17 +16167,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 25.4 -165.1 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2f283d26-200d-4861-864b-ae622e908a51")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -17011,17 +16350,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 50.8 -317.5 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "13e6e3a5-b867-4b53-933d-3029aabafd6b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 50.8 -317.5 90)
 			(layer "F.Fab")
@@ -17199,17 +16527,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C25190\"}"
-			(at 63.5 -304.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "dbe4799a-eb26-4e36-8119-f27797e65180")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -17393,17 +16710,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 12.7 -25.4 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "170f064a-4a64-4aef-8177-666cfe4f64d8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 12.7 -25.4 270)
 			(layer "F.Fab")
@@ -17581,17 +16887,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 0 -114.3 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bfadf093-378c-4945-930f-3a655d48b6c9")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -17775,17 +17070,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 50.8 -38.1 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a41b72ff-1802-4514-b96d-c9d5e4952f2b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 50.8 -38.1 180)
 			(layer "F.Fab")
@@ -17963,17 +17247,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C1644\"}"
-			(at 38.1 -88.9 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "413f19cb-c6a9-40f3-97de-2873c1b7c04a")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -18157,17 +17430,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 12.7 -38.1 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b4679602-9640-4340-ad9d-004944759536")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 12.7 -38.1 270)
 			(layer "F.Fab")
@@ -18348,17 +17610,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C25190\"}"
-			(at 50.8 -304.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "13e24336-39a8-4019-958a-fcacbac7588b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 50.8 -304.8 0)
 			(layer "F.Fab")
@@ -18535,17 +17786,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5995\"}"
-			(at 63.5 -444.5 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "16bad640-73ab-40c2-b43a-e3257476909b")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -18969,17 +18209,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C23140\"}"
-			(at 63.5 -292.1 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b78218bd-d91e-4fff-b7b5-cfe7a840c329")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 63.5 -292.1 90)
 			(layer "F.Fab")
@@ -19157,17 +18386,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 88.9 -63.5 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "951b8fd0-8229-43b2-a76d-afa6616480c4")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19351,17 +18569,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C25804\"}"
-			(at 0 -368.3 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ac3f50fa-2384-48f8-8736-07488620fac5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 0 -368.3 0)
 			(layer "F.Fab")
@@ -19539,17 +18746,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 63.5 -25.4 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "535a4e83-5527-49ff-812f-3fe5e1af24a6")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19733,17 +18929,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C25804\"}"
-			(at 76.2 -304.8 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c927610d-2d14-4014-9f4d-10d797817c9f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 76.2 -304.8 90)
 			(layer "F.Fab")
@@ -19921,17 +19106,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 88.9 -101.6 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "20bf2483-e0c6-499d-83f3-e2011472d318")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -20115,17 +19289,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C23162\"}"
-			(at 50.8 -342.9 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9b0c5d76-5714-4174-a662-313f86739756")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 50.8 -342.9 90)
 			(layer "F.Fab")
@@ -20303,17 +19466,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 0 -25.4 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0575d241-4429-4077-91cf-8e8bc612ddf1")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -20497,17 +19649,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C25804\"}"
-			(at 88.9 -292.1 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2b9f20fe-0a09-456e-b1af-9d673050226d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 88.9 -292.1 90)
 			(layer "F.Fab")
@@ -20676,17 +19817,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C72443\"}"
-			(at 88.9 -381 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8d9617b1-c323-4502-9843-741a9b23a5f4")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -20971,17 +20101,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 50.8 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "326b7d79-ac5b-4e37-9e2b-d97dc2cf2a2c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 50.8 0 270)
 			(layer "F.Fab")
@@ -21150,17 +20269,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C3164524\"}"
-			(at 50.8 -228.6 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "941051b6-6a1f-4f56-adaf-8dc6c65e1424")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -21414,17 +20522,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 63.5 -38.1 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c89840db-cfd4-41b3-9c32-bca082d6a0bd")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 63.5 -38.1 270)
 			(layer "F.Fab")
@@ -21602,17 +20699,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 76.2 -190.5 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "db030d8d-bb3a-4230-bbb0-060cb5d3888e")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -21796,17 +20882,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 63.5 -317.5 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "43a0d01b-559e-4313-968f-6cb77458b064")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 63.5 -317.5 90)
 			(layer "F.Fab")
@@ -21984,17 +21059,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 38.1 -190.5 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "94993309-e65f-4823-b16a-4f4db6dbc4e1")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -22178,17 +21242,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 25.4 -38.1 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3ad3a452-22c4-440b-8514-5e898fe30632")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 25.4 -38.1 270)
 			(layer "F.Fab")
@@ -22366,17 +21419,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 25.4 -127 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "92c7ced0-12de-41bc-abf5-7d7f71a1b527")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -22560,17 +21602,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 63.5 -165.1 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2b00c64f-eb2a-436c-9d50-f671dc5d05ad")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 63.5 -165.1 0)
 			(layer "F.Fab")
@@ -22751,17 +21782,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C1588\"}"
-			(at 63.5 -114.3 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "85d726f8-c86a-4df8-a10b-3e19536ba00d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 63.5 -114.3 90)
 			(layer "F.Fab")
@@ -22938,17 +21958,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C42411118\"}"
-			(at 12.7 -393.7 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9f5c0dfb-bc58-4793-a83b-196e03499816")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -24096,17 +23105,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 76.2 -342.9 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fe1cbd11-b91c-44d5-be5f-d7dd854d1c57")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 76.2 -342.9 270)
 			(layer "F.Fab")
@@ -24283,17 +23281,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5613\"}"
-			(at 0 -444.5 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ef7ad734-ed91-4dae-94b9-db3a9cb210ba")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -24713,17 +23700,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 12.7 -419.1 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "be548c37-df9f-4b84-853f-6060f097776c")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -25325,17 +24301,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 0 -355.6 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8ed931b4-9360-4760-9516-184fc92dd4f1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 0 -355.6 270)
 			(layer "F.Fab")
@@ -25513,17 +24478,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 63.5 -101.6 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5eb599d7-57a2-4eea-a2da-204bf78b9b70")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -25706,17 +24660,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C2286\",\"Sim.Pins\":\"1=K 2=A\"}"
-			(at 38.1 -228.6 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e8f473ce-ea17-4d71-a627-d9d66fb5d3a7")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:LED\""
 			(at 38.1 -228.6 90)
 			(layer "F.Fab")
@@ -25881,6 +24824,16 @@
 				(xyz 0 0 0)
 			)
 		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 241.8 130.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Package_TO_SOT_SMD:TSOT-23-6"
 		(layer "F.Cu")
@@ -25942,17 +24895,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C2071056\"}"
-			(at 63.5 -393.7 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8171922e-66b7-4e15-95fc-a7b3b8517773")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -26336,17 +25278,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C1588\"}"
-			(at 38.1 -114.3 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "27fbb899-cfff-468c-976a-a779464ad41b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 38.1 -114.3 90)
 			(layer "F.Fab")
@@ -26524,17 +25455,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 50.8 -50.8 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3b6865ec-0de0-481d-86c3-c3fbc558044a")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -26718,17 +25638,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 38.1 -203.2 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "69528456-6726-420b-8166-0ec4841fae30")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 38.1 -203.2 0)
 			(layer "F.Fab")
@@ -26906,17 +25815,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15849\"}"
-			(at 63.5 -127 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d002f838-61d6-4132-88a0-b7258efc6dbe")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -27100,17 +25998,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C23162\"}"
-			(at 88.9 -304.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bf0c848b-ee97-4ac6-8d33-4339007018b8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 88.9 -304.8 0)
 			(layer "F.Fab")
@@ -27288,17 +26175,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 76.2 -203.2 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1d45c118-5775-4b4d-b74b-14eab9f32409")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -27482,17 +26358,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C25804\"}"
-			(at 12.7 -304.8 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9fa751f3-aca8-40c5-b7ed-5adf5a64eb9f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 12.7 -304.8 90)
 			(layer "F.Fab")
@@ -27673,17 +26538,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 88.9 -177.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "53bbdd1a-42f9-410a-a8cd-04536123527c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 88.9 -177.8 0)
 			(layer "F.Fab")
@@ -27860,17 +26714,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5613\"}"
-			(at 12.7 -444.5 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d3778946-0ccf-40bc-b5e3-864994a8ef3e")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -28286,17 +27129,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C29718\"}"
-			(at 88.9 -368.3 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "51803451-4099-43c1-80b3-f4b1b566e1c7")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R_Pack04\""
 			(at 88.9 -368.3 0)
 			(layer "F.Fab")
@@ -28575,17 +27407,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 63.5 -152.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f8c951d4-5785-478c-a4b9-e32d3f7162d3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 63.5 -152.4 0)
 			(layer "F.Fab")
@@ -28763,17 +27584,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 38.1 -12.7 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b799a219-41a6-4159-b3da-db929f8fa71b")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -28957,17 +27767,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 63.5 -76.2 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d1ee134a-e451-40e8-ad6d-d5ce296b323e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 63.5 -76.2 0)
 			(layer "F.Fab")
@@ -29145,17 +27944,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C8545\"}"
-			(at 25.4 -292.1 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "50ff1220-c524-4641-a8d2-6e5343053f15")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -29565,17 +28353,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 88.9 -203.2 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "eb6d1a78-106a-4eb0-8a55-d5a75ccfb9e6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 88.9 -203.2 180)
 			(layer "F.Fab")
@@ -29753,17 +28530,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 76.2 -127 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "66113587-ea74-4a37-8d42-1bc892958e7d")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -29947,17 +28713,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 76.2 -63.5 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7f4e3cf7-aa0c-436c-bab3-69dd38cf74a2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 76.2 -63.5 180)
 			(layer "F.Fab")
@@ -30135,17 +28890,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 88.9 -50.8 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b77286aa-6c92-4bd4-93b5-622289493b13")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -30329,17 +29073,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C19666\"}"
-			(at 12.7 -88.9 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "633c48a7-1016-4819-9203-145e23d936c3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 12.7 -88.9 90)
 			(layer "F.Fab")
@@ -30517,17 +29250,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 25.4 -342.9 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b25b160e-e39f-410b-9681-6cce3de064a1")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -30711,17 +29433,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C25804\"}"
-			(at 63.5 -355.6 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d2c81227-47b7-4dde-889b-94158361fa84")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 63.5 -355.6 0)
 			(layer "F.Fab")
@@ -30899,17 +29610,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 63.5 -139.7 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c7bc94b8-c3af-4cf1-885e-39049455ba65")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -31093,17 +29793,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 25.4 -203.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e94ed2c5-0ef2-452e-8e50-fcfd8ae0099b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 25.4 -203.2 90)
 			(layer "F.Fab")
@@ -31273,17 +29962,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C29718\"}"
-			(at 38.1 -381 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "61239727-5a47-4b1f-ae88-ef1823b6e8b7")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -31562,17 +30240,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C83557\"}"
-			(at 12.7 -292.1 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3d52a84c-7cd9-4090-bfb4-07f254ba24c2")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -31913,17 +30580,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C29718\"}"
-			(at 0 -381 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6528105b-f549-4f53-88cb-1a9e068aba14")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R_Pack04\""
 			(at 0 -381 0)
 			(layer "F.Fab")
@@ -32191,17 +30847,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C339747\"}"
-			(at 88.9 -279.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4433f877-9ef3-4e8e-8b83-b4fd61638968")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -32501,17 +31146,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 12.7 -177.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2689dc3d-ff5a-4052-91ef-0deeae461978")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 12.7 -177.8 0)
 			(layer "F.Fab")
@@ -32688,17 +31322,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 38.1 -431.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f37959c8-6099-4b80-a8c0-e23f0d5ce874")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -33300,17 +31923,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 50.8 -101.6 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "928b4a31-9f48-4f81-93ec-833fd49ba0d9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 50.8 -101.6 90)
 			(layer "F.Fab")
@@ -33488,17 +32100,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 38.1 -342.9 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ebacb8d5-aee7-4e11-b94e-e147657aec9c")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -33682,17 +32283,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C19666\"}"
-			(at 0 -88.9 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "101b2c12-8368-4372-a59a-bb92e19a1e0c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 -88.9 0)
 			(layer "F.Fab")
@@ -33870,17 +32460,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 76.2 -114.3 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a023cf8c-2ed3-4826-a798-5dd2c45a9bc8")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -34064,17 +32643,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 0 -342.9 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5af93fe1-4637-4cd8-8c53-6c4e42794075")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 0 -342.9 270)
 			(layer "F.Fab")
@@ -34252,17 +32820,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 50.8 -177.8 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b82253c7-2cbe-436f-b2e0-12ae6bec5c2e")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -34446,17 +33003,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 0 -38.1 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5b530215-423f-4584-97b7-be57a231396f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 -38.1 180)
 			(layer "F.Fab")
@@ -34632,17 +33178,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C9002\"}"
-			(at 25.4 -457.2 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "65238947-5f54-4a5d-9065-f03be28d3d74")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -34847,17 +33382,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 76.2 -152.4 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "304533e6-bd01-41d3-bc08-0bc1550b6bdc")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 76.2 -152.4 90)
 			(layer "F.Fab")
@@ -35035,17 +33559,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 76.2 -317.5 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3b5992d7-1505-4d62-a551-c20b75efea85")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -35229,17 +33742,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 12.7 -355.6 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ff697510-33c7-43e2-8912-e48c4f61e330")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 12.7 -355.6 270)
 			(layer "F.Fab")
@@ -35416,17 +33918,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 25.4 -419.1 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "de093c45-58b1-4e73-9c2f-53638f4709a4")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -36028,17 +34519,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C25804\"}"
-			(at 25.4 -317.5 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c4227aac-8d2e-4462-8a10-ea8d60e68c83")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 25.4 -317.5 90)
 			(layer "F.Fab")
@@ -36215,17 +34695,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 38.1 -406.4 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "78d76c16-644c-4374-8e31-ef8b1757cd2b")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -36827,17 +35296,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 88.9 -38.1 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b1fbd199-5481-4f65-a888-b802f80b05fc")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 88.9 -38.1 180)
 			(layer "F.Fab")
@@ -37018,17 +35476,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 12.7 -12.7 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3eecf5f3-9d89-4ad4-8abc-cc519d6467f9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 12.7 -12.7 180)
 			(layer "F.Fab")
@@ -37198,17 +35645,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C29718\"}"
-			(at 25.4 -381 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d026a696-c1ad-4013-9c7f-07c468272948")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -37490,17 +35926,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C23138\"}"
-			(at 12.7 -317.5 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ebeec9d9-49c0-4d4e-a4ca-edaac2759455")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 12.7 -317.5 90)
 			(layer "F.Fab")
@@ -37678,17 +36103,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 12.7 -139.7 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2bee459a-190b-4cf9-a595-3b57e7c5b36c")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -37872,17 +36286,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 12.7 -342.9 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5dfbcb41-b660-4ece-a2ca-f762049f5d45")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 12.7 -342.9 270)
 			(layer "F.Fab")
@@ -38052,17 +36455,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C29718\"}"
-			(at 38.1 -368.3 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6dad0699-4cd5-42ab-bd97-060fcb419cc7")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -38344,17 +36736,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 12.7 -76.2 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4d5473fc-9db9-4b2d-90cd-3afdde714a4b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 12.7 -76.2 0)
 			(layer "F.Fab")
@@ -38531,17 +36912,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 12.7 -406.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "dbccea97-dcaa-4a34-8f00-29fc65c65009")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -39143,17 +37513,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 25.4 -76.2 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ad8132e0-95c9-4e71-a2a6-9b9bb50e92c7")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 25.4 -76.2 0)
 			(layer "F.Fab")
@@ -39331,17 +37690,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 76.2 -139.7 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4b2cfd68-5ba6-4af4-bc08-8062d6f6512e")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -39525,17 +37873,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 38.1 -139.7 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7949c5e2-e96f-47f3-8c47-89eb3bd7042f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 38.1 -139.7 0)
 			(layer "F.Fab")
@@ -39713,17 +38050,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 38.1 -165.1 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "83755e68-3c5b-4ed8-a5bd-ec86f9ddc6b4")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -39907,17 +38233,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 88.9 -139.7 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2af9ddb3-f66c-48b9-9fc5-1a77fa4a7685")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 88.9 -139.7 0)
 			(layer "F.Fab")
@@ -40095,17 +38410,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 25.4 -355.6 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "913bce81-516c-4da5-96ff-c0ee306ef5a1")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -40289,17 +38593,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "00866390-3a34-4842-9cbf-b5ca11853f56")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 0 90)
 			(layer "F.Fab")
@@ -40477,17 +38770,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 25.4 -25.4 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3ba07c8e-618f-4a6d-a2f7-d924cd0d5870")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -40671,17 +38953,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C4190\"}"
-			(at 12.7 -330.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "da9d72ea-5a89-4f79-9407-b4b29fd84bbc")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 12.7 -330.2 90)
 			(layer "F.Fab")
@@ -40858,17 +39129,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 76.2 -419.1 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b4f1aba4-3682-49d2-a282-27c0f52050b1")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -41469,17 +39729,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C2337\"}"
-			(at 50.8 -241.3 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0520d817-3b43-4f6c-bef7-c0c518dc5d7f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x05\""
 			(at 50.8 -241.3 90)
 			(layer "F.Fab")
@@ -41768,17 +40017,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 88.9 -12.7 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "548e6af6-ade5-49d3-a527-7bb81ca6aff6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 88.9 -12.7 180)
 			(layer "F.Fab")
@@ -41955,17 +40193,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 63.5 -431.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "40ed2221-82ea-475b-8226-573f37fa2ea3")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -42567,17 +40794,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 38.1 -25.4 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6518092f-9118-4e2b-a52a-8f9993c0ef0f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 38.1 -25.4 180)
 			(layer "F.Fab")
@@ -42754,17 +40970,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 76.2 -406.4 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "600d5438-6735-44c3-b2f7-7e11b1868cc6")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -43366,17 +41571,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 0 -152.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "31c031b9-b953-4ae4-a4ec-10e19a278523")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 -152.4 0)
 			(layer "F.Fab")
@@ -43554,17 +41748,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 0 -139.7 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "028ab289-8ef3-442f-9e80-b1135fdcf0a4")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -43748,17 +41931,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 0 -127 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "168558ba-81cf-4fac-a055-90cea4839e5d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 -127 90)
 			(layer "F.Fab")
@@ -43935,17 +42107,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 76.2 -393.7 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b553fada-f9a8-40e0-ada7-c66100abbf95")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -44547,17 +42708,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 88.9 -165.1 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "58cb888f-fae2-460c-9a39-4d4676af7493")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 88.9 -165.1 90)
 			(layer "F.Fab")
@@ -44735,17 +42885,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 25.4 -63.5 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "480bcd6f-52e2-4e47-8c8a-c755bdad9230")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -44929,17 +43068,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 0 -203.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "204481dc-4004-4949-bb95-4b05cf21f4ba")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 -203.2 90)
 			(layer "F.Fab")
@@ -45116,17 +43244,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 0 -419.1 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "38d5c516-0449-4cea-970c-ef0c8819b574")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -45728,17 +43845,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 63.5 -203.2 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "416da132-6bda-478f-b4fd-d83f227b2fc7")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 63.5 -203.2 270)
 			(layer "F.Fab")
@@ -45916,17 +44022,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C45783\"}"
-			(at 12.7 -203.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7395f9b1-70d8-426f-b2a5-553a63ca3f82")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -46110,17 +44205,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 50.8 -355.6 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6c03bbf0-5531-4942-aee9-dd2df295634e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 50.8 -355.6 270)
 			(layer "F.Fab")
@@ -46290,17 +44374,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C29718\"}"
-			(at 50.8 -368.3 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e93dad6b-7f7d-44ff-93e7-f2abd45e69d9")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -46582,17 +44655,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 76.2 -76.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b9a86282-2d91-4e96-8c7b-8a44c6a1ca55")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 76.2 -76.2 90)
 			(layer "F.Fab")
@@ -46770,17 +44832,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 12.7 -165.1 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "019353ab-b71d-4842-b426-c022d3b75364")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -46964,17 +45015,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 88.9 -127 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "67ec9424-e441-40e1-ba19-d40bd652a085")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 88.9 -127 0)
 			(layer "F.Fab")
@@ -47151,17 +45191,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C97521\"}"
-			(at 25.4 -393.7 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e10806af-6235-4de0-a0a3-7fd4c7ef1bdf")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -47561,17 +45590,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 50.8 -165.1 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fcb74d22-3514-4a30-8560-2c9900df9568")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 50.8 -165.1 90)
 			(layer "F.Fab")
@@ -47749,17 +45767,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C25804\"}"
-			(at 38.1 -292.1 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0a3451e5-a2ec-45b3-a3bb-8614395c9fca")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -47943,17 +45950,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 50.8 -152.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "99722ed4-7505-4ac4-aa3c-c9e6a3c0becc")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 50.8 -152.4 0)
 			(layer "F.Fab")
@@ -48131,17 +46127,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 25.4 -50.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2df99858-4182-4c56-9925-c7d60235c48d")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -48325,17 +46310,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 63.5 0 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "102481b1-3edf-4ec9-8320-d32a1aeb5b2c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 63.5 0 180)
 			(layer "F.Fab")
@@ -48513,17 +46487,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 38.1 -177.8 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8bcd9784-a5c0-48c6-88f8-232a64d35bd0")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -48707,17 +46670,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 50.8 -139.7 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "accdc84b-0bdf-4b7d-aa8a-88306f769998")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 50.8 -139.7 0)
 			(layer "F.Fab")
@@ -48894,17 +46846,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 50.8 -406.4 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7f9a3460-d6fc-4d22-8bdb-943c8b947746")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -49502,17 +47443,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 25.4 -431.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "96824256-f9e6-48b4-8d86-32aecc3ca790")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -50114,17 +48044,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 63.5 -177.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "aec6dcf8-fd7e-484d-b715-c15f1e0ef3d3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 63.5 -177.8 0)
 			(layer "F.Fab")
@@ -50305,17 +48224,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 0 -165.1 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e9291e57-8b42-4979-9ab6-4fae06333247")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 -165.1 0)
 			(layer "F.Fab")
@@ -50485,17 +48393,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C8062\"}"
-			(at 76.2 -215.9 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f20d998b-9e59-4be9-bffa-988188d3252f")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -50814,17 +48711,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 38.1 -38.1 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d4f89b61-ca33-4993-952b-acd8d36c28d1")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -51231,17 +49117,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 25.4 -139.7 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a9db2f06-764c-4ba6-a911-27e424b40a5b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 25.4 -139.7 90)
 			(layer "F.Fab")
@@ -51418,17 +49293,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 50.8 -431.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "693a31ff-7920-4abf-a163-f5a5df5b9b84")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -52030,17 +49894,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 76.2 -330.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9378322a-51fa-404f-8d0e-77a3b3117f2c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 76.2 -330.2 90)
 			(layer "F.Fab")
@@ -52217,17 +50070,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 0 -431.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "26b62c85-1c1b-4b73-90db-44410cece68d")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -52829,17 +50671,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 38.1 -127 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fb539589-095f-41af-8db3-4746bb17c952")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 38.1 -127 0)
 			(layer "F.Fab")
@@ -53017,17 +50848,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 12.7 -50.8 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d62a32c6-c3d8-42f2-b92c-8317a342fd68")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -53211,17 +51031,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 63.5 -190.5 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e9f07d8d-180b-4ddb-9697-340e07c9703e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 63.5 -190.5 90)
 			(layer "F.Fab")
@@ -53402,17 +51211,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C25804\"}"
-			(at 50.8 -292.1 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "aab393f1-43ad-41fc-9981-de24b355018a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 50.8 -292.1 90)
 			(layer "F.Fab")
@@ -53589,17 +51387,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5947\"}"
-			(at 88.9 -444.5 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a2a62080-4303-48db-8961-01f36a485d74")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -54023,17 +51810,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 50.8 -63.5 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3df56030-3fad-4437-981d-ad0b21a75deb")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 50.8 -63.5 180)
 			(layer "F.Fab")
@@ -54203,17 +51979,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C29718\"}"
-			(at 50.8 -381 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b57b7ec7-5924-4f40-a9d1-2e2321ae850d")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -54483,17 +52248,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C2913282\"}"
-			(at 12.7 -241.3 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b098027b-fe06-4f18-87ea-4beaed378554")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -54960,17 +52714,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C25804\"}"
-			(at 12.7 -368.3 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b98debef-d51c-4e7f-9805-17dd8b333a81")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 12.7 -368.3 90)
 			(layer "F.Fab")
@@ -55151,17 +52894,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 0 -330.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "315eda61-0619-4091-b2ff-625c995c5672")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 0 -330.2 90)
 			(layer "F.Fab")
@@ -55331,17 +53063,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C29718\"}"
-			(at 63.5 -381 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9009862b-50e2-4cc7-9b8b-804e3e696b5f")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -55623,17 +53344,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 0 -12.7 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "77ecee55-c0a8-4f95-9add-fcb1ed01828f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 -12.7 270)
 			(layer "F.Fab")
@@ -55811,17 +53521,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 38.1 -317.5 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "507356af-d73e-4117-b4ad-a5dca4cce0d3")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -56005,17 +53704,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 76.2 0 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6b14b0cb-492f-4cdc-8ea0-4dc174c6392e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 76.2 0 180)
 			(layer "F.Fab")
@@ -56193,17 +53881,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C25803\"}"
-			(at 88.9 -355.6 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "61ce0165-578d-4eaa-b8e5-2dbcd095db33")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -56387,17 +54064,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C19666\"}"
-			(at 38.1 -76.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b0695469-dde3-4678-8022-dae1485e2456")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 38.1 -76.2 90)
 			(layer "F.Fab")
@@ -56575,17 +54241,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 76.2 -12.7 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f23088a8-5425-4eb7-b392-490ba6d79ddc")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -56769,17 +54424,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 63.5 -50.8 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "004f4dd7-bcc0-4a3c-95a4-3a020584a729")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 63.5 -50.8 180)
 			(layer "F.Fab")
@@ -56957,17 +54601,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 25.4 0 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8f4eb6a7-4a3c-4822-b194-01c6f1111120")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -57151,17 +54784,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C23186\"}"
-			(at 25.4 -304.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6d653640-7965-4a46-b25d-de09621f9362")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 25.4 -304.8 0)
 			(layer "F.Fab")
@@ -57339,17 +54961,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C1588\"}"
-			(at 88.9 -114.3 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e9807bbe-ae40-4e41-8259-55efc910dcc9")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -57533,17 +55144,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 12.7 -215.9 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fa144c97-4add-422b-8503-368ba968f8c2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 12.7 -215.9 270)
 			(layer "F.Fab")
@@ -57713,17 +55313,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C29718\"}"
-			(at 63.5 -368.3 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "56e784db-a225-48e8-986e-f61762851f84")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -58002,17 +55591,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 50.8 -190.5 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6427f376-256c-4ac7-8d73-4b380470dfc8")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -58419,17 +55997,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 25.4 -190.5 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e2f37845-3841-420c-b2ec-c3ed1c813c8a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 25.4 -190.5 0)
 			(layer "F.Fab")
@@ -58610,17 +56177,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 88.9 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6eef2cb1-4d4b-4229-b4fd-8d9733c145a5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 88.9 0 270)
 			(layer "F.Fab")
@@ -58797,17 +56353,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C158012\"}"
-			(at 76.2 -241.3 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8e488694-9bb9-4b8e-a35c-8a29c633a0f2")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -59114,17 +56659,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5613\"}"
-			(at 76.2 -431.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "cc3ac869-2372-4e22-ad17-83438d4c26e9")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -59540,17 +57074,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C29718\"}"
-			(at 25.4 -368.3 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "372f172a-33e9-460f-a6a3-c2aecc0f4266")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R_Pack04\""
 			(at 25.4 -368.3 0)
 			(layer "F.Fab")
@@ -59829,17 +57352,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 0 -76.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "54998e48-c523-4df4-8760-3ce491a76166")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 -76.2 90)
 			(layer "F.Fab")
@@ -60016,17 +57528,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5995\"}"
-			(at 76.2 -444.5 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4c0e4a92-7a58-41a6-ab72-2d89ddc2a8f0")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -60450,17 +57951,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 25.4 -215.9 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7ca6be28-4d33-41c3-a634-356ee9c08198")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 25.4 -215.9 270)
 			(layer "F.Fab")
@@ -60637,17 +58127,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 0 -406.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "af2889e4-fd05-46ba-8d26-1c1af36b51c7")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -61249,17 +58728,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 76.2 -38.1 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ca7f3ed2-42b1-4098-a267-d90f7e871080")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 76.2 -38.1 270)
 			(layer "F.Fab")
@@ -61440,17 +58908,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 88.9 -88.9 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "cbcae50f-f8b7-4c4c-9c83-839260e291fd")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 88.9 -88.9 90)
 			(layer "F.Fab")
@@ -61627,17 +59084,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 25.4 -406.4 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0a1c8005-7856-4c01-b283-297b898c5106")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -62239,17 +59685,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C2933920\"}"
-			(at 76.2 -381 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "26420666-c673-4d06-8724-59d76b97bfcf")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 76.2 -381 0)
 			(layer "F.Fab")
@@ -62427,17 +59862,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 63.5 -342.9 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fdf303b4-96bc-4199-b2d7-196667a2e254")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -62621,17 +60045,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 38.1 -101.6 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7c73bd55-288c-4ee9-a8b0-c73d2d3ef26e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 38.1 -101.6 90)
 			(layer "F.Fab")
@@ -62809,17 +60222,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 88.9 -76.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "15f79be6-d33d-4644-aeac-7933c95111e3")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -63003,17 +60405,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 88.9 -342.9 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7524800c-77ec-40af-b16b-504c9fbeb2cf")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 88.9 -342.9 270)
 			(layer "F.Fab")
@@ -63182,17 +60573,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C72443\"}"
-			(at 0 -393.7 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b1c9cb1f-24cc-4f10-9c9f-1459f206768d")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -63477,17 +60857,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C22978\"}"
-			(at 38.1 -355.6 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bb3bdaf1-7002-4852-a4de-e1e2330c2bc6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 38.1 -355.6 270)
 			(layer "F.Fab")
@@ -63668,17 +61037,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 25.4 -114.3 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7cf4cd7f-a7a9-4d37-9ea8-d5c633c47355")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 25.4 -114.3 0)
 			(layer "F.Fab")
@@ -63855,17 +61213,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C7519\"}"
-			(at 38.1 -393.7 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e601fa4a-cbc4-488f-976f-678548ae3545")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -64237,17 +61584,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C165948\"}"
-			(at 25.4 -241.3 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0474194a-3ee4-4d83-8f36-b348f9a8135e")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -64685,17 +62021,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C21122\"}"
-			(at 0 -190.5 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "595e0773-bd6a-4e78-9a62-338d897e629c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 0 -190.5 90)
 			(layer "F.Fab")
@@ -64873,17 +62198,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 63.5 -12.7 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fc384cf5-5b06-428c-ae43-2ec6b319fea7")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -65067,17 +62381,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 76.2 -25.4 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "19b1698e-95ea-4941-abf5-9d15c5f57574")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 76.2 -25.4 180)
 			(layer "F.Fab")
@@ -65255,17 +62558,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 76.2 -165.1 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "47389883-c5fe-4188-af38-2a863ab8c4f5")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -65449,17 +62741,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 25.4 -177.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1b653c03-a4a3-4587-9fa1-d0bd54df7d06")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 25.4 -177.8 0)
 			(layer "F.Fab")
@@ -65636,17 +62917,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 88.9 -406.4 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a3681976-da88-4897-bb93-9ea0f2aa476e")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -66248,17 +63518,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 50.8 -88.9 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "271d46b1-c53c-4101-8e0c-d497af226f4e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 50.8 -88.9 90)
 			(layer "F.Fab")
@@ -66435,17 +63694,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C5613\"}"
-			(at 38.1 -444.5 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b97cf68f-8989-4300-8b30-b7be941828f4")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -66865,17 +64113,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 88.9 -393.7 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f163785a-50fa-449a-bb8c-27590cfad6f5")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -67476,17 +64713,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C160403\"}"
-			(at 38.1 -241.3 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "37c0e4eb-82c3-449f-8c37-2914bfe1f97c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x03\""
 			(at 38.1 -241.3 180)
 			(layer "F.Fab")
@@ -67926,17 +65152,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C130006\"}"
-			(at 50.8 -393.7 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "05817be4-42c6-462c-b278-92dab34f3827")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Amplifier_Current:INA180A2\""
 			(at 50.8 -393.7 0)
 			(layer "F.Fab")
@@ -68355,17 +65570,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C160404\"}"
-			(at 63.5 -241.3 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6759b2d0-d633-4e4f-995a-80d1554b18f3")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -68817,17 +66021,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C23162\"}"
-			(at 0 -317.5 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9040240c-9676-4241-bd01-651d0c99abf1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:R\""
 			(at 0 -317.5 0)
 			(layer "F.Fab")
@@ -69005,17 +66198,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 88.9 -152.4 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5c635499-1411-4b9f-93e1-9c9e47c3934c")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -69422,17 +66604,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 50.8 -76.2 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "13297c68-1437-4f6e-8429-add71930e5b9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 50.8 -76.2 90)
 			(layer "F.Fab")
@@ -69602,17 +66773,6 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C113954\"}"
-			(at 88.9 -215.9 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6408d2f2-9b03-4f78-8e28-2d436836f5f9")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -69924,17 +67084,6 @@
 				)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C15850\"}"
-			(at 88.9 -190.5 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "89470e05-4d5b-4fb8-9e5a-209e5157432c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Device:C\""
 			(at 88.9 -190.5 0)
 			(layer "F.Fab")
@@ -70111,17 +67260,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C575551\"}"
-			(at 12.7 -431.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a8f90502-e8a3-4ef1-b2bd-9661774b9b22")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -70720,17 +67858,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C14663\"}"
-			(at 25.4 -101.6 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "92ed420b-ec5e-4a93-8aff-2c54028e5391")
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -71342,16 +68469,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 138.5 166.0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 138.5 166.0 0)
 			(layer "F.Fab")
@@ -71373,6 +68490,16 @@
 			)
 		)
 		(uuid "bfc186da-dab0-4fe7-ad61-f7c2c14a402f")
+		(property "LCSC" "C495631"
+			(at 138.5 166.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -71866,16 +68993,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 215.0 158.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 215.0 158.4 0)
 			(layer "F.Fab")
@@ -71897,6 +69014,16 @@
 			)
 		)
 		(uuid "4170244a-478f-4c79-ad04-667cc3b4d237")
+		(property "LCSC" "C495631"
+			(at 215.0 158.4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -72390,16 +69517,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 223.5 166.0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 223.5 166.0 0)
 			(layer "F.Fab")
@@ -72421,6 +69538,16 @@
 			)
 		)
 		(uuid "6a1bc0be-12dd-49ed-91d7-ae57020cb932")
+		(property "LCSC" "C495631"
+			(at 223.5 166.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -72914,16 +70041,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 232.0 158.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 232.0 158.4 0)
 			(layer "F.Fab")
@@ -72945,6 +70062,16 @@
 			)
 		)
 		(uuid "297f56f5-268d-47c4-8c07-d266258564ad")
+		(property "LCSC" "C495631"
+			(at 232.0 158.4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -73438,16 +70565,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 146.0 104.0 180.0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 146.0 104.0 180.0)
 			(layer "F.Fab")
@@ -73469,6 +70586,16 @@
 			)
 		)
 		(uuid "b7c72738-1bd2-49fd-8afa-f8476af9ba11")
+		(property "LCSC" "C495631"
+			(at 146.0 104.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -73962,16 +71089,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 154.5 111.6 180.0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 154.5 111.6 180.0)
 			(layer "F.Fab")
@@ -73993,6 +71110,16 @@
 			)
 		)
 		(uuid "4968d1c0-20d4-4b27-ae5c-048f00204818")
+		(property "LCSC" "C495631"
+			(at 154.5 111.6 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -74486,16 +71613,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 163.0 104.0 180.0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 163.0 104.0 180.0)
 			(layer "F.Fab")
@@ -74517,6 +71634,16 @@
 			)
 		)
 		(uuid "9d2e330d-067a-4410-ae57-7364fd717309")
+		(property "LCSC" "C495631"
+			(at 163.0 104.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -75010,16 +72137,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 171.5 111.6 180.0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 171.5 111.6 180.0)
 			(layer "F.Fab")
@@ -75041,6 +72158,16 @@
 			)
 		)
 		(uuid "0a326993-1a40-4f3e-943d-b1f4641c88da")
+		(property "LCSC" "C495631"
+			(at 171.5 111.6 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -75534,16 +72661,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 180.0 104.0 180.0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 180.0 104.0 180.0)
 			(layer "F.Fab")
@@ -75565,6 +72682,16 @@
 			)
 		)
 		(uuid "9c3a0f05-eb76-4fce-b8c9-cb6302b3030c")
+		(property "LCSC" "C495631"
+			(at 180.0 104.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -76058,16 +73185,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 188.5 111.6 180.0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 188.5 111.6 180.0)
 			(layer "F.Fab")
@@ -76089,6 +73206,16 @@
 			)
 		)
 		(uuid "7da09b02-cd4d-4801-bf25-a9969f6e5c14")
+		(property "LCSC" "C495631"
+			(at 188.5 111.6 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -76582,16 +73709,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 197.0 104.0 180.0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 197.0 104.0 180.0)
 			(layer "F.Fab")
@@ -76613,6 +73730,16 @@
 			)
 		)
 		(uuid "2d86e249-d269-43aa-8762-bbfa09f02b88")
+		(property "LCSC" "C495631"
+			(at 197.0 104.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -77106,16 +74233,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 147.0 158.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 147.0 158.4 0)
 			(layer "F.Fab")
@@ -77137,6 +74254,16 @@
 			)
 		)
 		(uuid "23157dc4-9239-4ef3-91fb-3d240ad6f606")
+		(property "LCSC" "C495631"
+			(at 147.0 158.4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -77630,16 +74757,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 205.5 111.6 180.0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 205.5 111.6 180.0)
 			(layer "F.Fab")
@@ -77661,6 +74778,16 @@
 			)
 		)
 		(uuid "5927ad73-044f-4350-9137-f5ac54e29685")
+		(property "LCSC" "C495631"
+			(at 205.5 111.6 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -78154,16 +75281,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 214.0 104.0 180.0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 214.0 104.0 180.0)
 			(layer "F.Fab")
@@ -78185,6 +75302,16 @@
 			)
 		)
 		(uuid "e8c67977-5bbc-4d9e-adca-2d2dd066ca41")
+		(property "LCSC" "C495631"
+			(at 214.0 104.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -78678,16 +75805,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 222.5 111.6 180.0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 222.5 111.6 180.0)
 			(layer "F.Fab")
@@ -78709,6 +75826,16 @@
 			)
 		)
 		(uuid "2993a9c3-a6d7-4e80-9d0c-d70dea25de82")
+		(property "LCSC" "C495631"
+			(at 222.5 111.6 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -79202,16 +76329,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 231.0 104.0 180.0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 231.0 104.0 180.0)
 			(layer "F.Fab")
@@ -79233,6 +76350,16 @@
 			)
 		)
 		(uuid "89f1523b-c88b-4144-953c-f6a3be524d87")
+		(property "LCSC" "C495631"
+			(at 231.0 104.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -79726,16 +76853,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 239.5 111.6 180.0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 239.5 111.6 180.0)
 			(layer "F.Fab")
@@ -79757,6 +76874,16 @@
 			)
 		)
 		(uuid "64a552bf-344d-4610-b33b-d63265eb4fbc")
+		(property "LCSC" "C495631"
+			(at 239.5 111.6 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -80250,16 +77377,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 155.5 166.0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 155.5 166.0 0)
 			(layer "F.Fab")
@@ -80281,6 +77398,16 @@
 			)
 		)
 		(uuid "03ed034b-29ab-4273-8a16-91505db93998")
+		(property "LCSC" "C495631"
+			(at 155.5 166.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -80774,16 +77901,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 164.0 158.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 164.0 158.4 0)
 			(layer "F.Fab")
@@ -80805,6 +77922,16 @@
 			)
 		)
 		(uuid "dc673d9b-3b68-40f7-acd8-e0218dbb3049")
+		(property "LCSC" "C495631"
+			(at 164.0 158.4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -81298,16 +78425,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 172.5 166.0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 172.5 166.0 0)
 			(layer "F.Fab")
@@ -81329,6 +78446,16 @@
 			)
 		)
 		(uuid "898afd10-0ba9-4f83-8dd4-617ad77d5723")
+		(property "LCSC" "C495631"
+			(at 172.5 166.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -81822,16 +78949,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 181.0 158.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 181.0 158.4 0)
 			(layer "F.Fab")
@@ -81853,6 +78970,16 @@
 			)
 		)
 		(uuid "ec5c7e82-ef01-4774-9c10-da3857968b03")
+		(property "LCSC" "C495631"
+			(at 181.0 158.4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -82346,16 +79473,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 189.5 166.0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 189.5 166.0 0)
 			(layer "F.Fab")
@@ -82377,6 +79494,16 @@
 			)
 		)
 		(uuid "ac4ad397-9925-4cde-92c2-459b05505fde")
+		(property "LCSC" "C495631"
+			(at 189.5 166.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -82870,16 +79997,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 198.0 158.4 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 198.0 158.4 0)
 			(layer "F.Fab")
@@ -82901,6 +80018,16 @@
 			)
 		)
 		(uuid "b06dfbe2-d615-4a8f-8af4-02bd0a84b73a")
+		(property "LCSC" "C495631"
+			(at 198.0 158.4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
 		(layer "F.Cu")
@@ -83394,16 +80521,6 @@
 				(xyz 0 0 0)
 			)
 		)
-		(property "Chudware.Fields" "{\"LCSC\":\"C495631\"}"
-			(at 206.5 166.0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Chudware.LibId" "\"Connector_Generic:Conn_01x06\""
 			(at 206.5 166.0 0)
 			(layer "F.Fab")
@@ -83425,6 +80542,16 @@
 			)
 		)
 		(uuid "86024e52-a09e-4827-ba0d-dbb92e5a7264")
+		(property "LCSC" "C495631"
+			(at 206.5 166.0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(zone
 		(net "/GND")

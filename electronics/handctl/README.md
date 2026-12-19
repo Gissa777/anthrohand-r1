@@ -138,7 +138,7 @@ Re-export the BOM and CPL with Chudware if any part moved.
 
 - **unconnected_items 499:** expected, because the board is unrouted.
 - **silkscreen warnings (overlap, over copper, edge):** cosmetic. JLC clips silk from exposed copper. Passive references are hidden on purpose, since the CPL carries them.
-- **footprint_symbol_field_mismatch 24:** the J_M footprints that Chudware re-added lack a real KiCad `LCSC` property. Chudware stores the value only in its own `Chudware.Fields` property (Chudware #422, reopened). The BOM still carries C495631, because it reads the field from the schematic.
+- **footprint_symbol_field_mismatch:** 0. Chudware writes every schematic field (LCSC included) as a KiCad footprint property.
 - **net_conflict:** 0, now that the board is synced with `net_names="kicad"`.
 - **isolated_copper 1:** a VM pour sliver on In2 at the bottom-left of the channel band. It disappears once the GND/VM fanout vias exist.
 
