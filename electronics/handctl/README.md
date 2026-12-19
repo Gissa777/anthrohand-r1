@@ -110,20 +110,20 @@ Bus current: 5 mΩ × 20 (INA180A2) = 0.1 V/A on IBUS_SENSE, so 33 A full scale.
 
 **The board is placed but not routed. Do not order it in this state.**
 
-- Chudware's `ecad_autoroute` was tried. It connected 1078 airwires down to 238, but:
-  - 145 nets failed;
-  - it put signal tracks on both plane layers (In1 595 segments, In2 427);
-  - KiCad DRC found 12 shorts and 27 clearance errors in what it produced.
-- That result was discarded. A copy is in the agent scratchpad, not in the repo.
+Chudware's `ecad_autoroute` was run again on 2026-12-19 (Chudware 86b1e1c81):
 
-To finish, either:
+| Signal layers | Grid | Routed / 308 nets | Airwires left |
+|---|---|---|---|
+| F.Cu, B.Cu (In1 = GND plane, In2 = VM + 3V3) | 0.25 mm | 241 | 293 |
+| F.Cu, B.Cu | 0.20 mm | 245 | 271 |
+| F.Cu, In2.Cu, B.Cu | 0.25 mm | 283 | 230 |
 
-1. Route in KiCad with the interactive router.
-   - Order: fan out every GND and VM pad with a via to its plane; then the 24 motor pairs (0.5 mm, short, connector to driver); then the EN/PH/IPROPI/ENC buses in the middle band.
-   - Each driver slot is a repeated block, so route one, then copy it with KiCad's *Replicate layout* or multichannel tools.
-   - Expect roughly 4-6 hours.
-2. Use Freerouting: install it, export DSN from KiCad, import SES. Then fix the plane layers by hand.
-   - This needs the Freerouting jar downloaded, which was not done without the user's OK.
+- **Every run drops /VM.** The router overlaps a VM stitch track with another net, then removes all 102 VM pad connections (Chudware #436).
+- **Other router limits:** Chudware #431 (wrong "blocked" verdict; `skip_nets` ignores pour nets) and #433 (no neck-down of wide tracks at 0.65 mm pads).
+- **Congestion with two signal layers:** what's left is the shared buses (DRV_SLEEP_N, DRV_FAULT_N, VREF, 3V3) and about 20 single connections near the drivers.
+- **Stackup change worth taking:** opening In2 to signals in the middle band (VM and 3V3 pour around them) is the biggest gain.
+- **Clearance fix:** `power_12v` clearance was cut from 0.25 to 0.15 mm (IPC-2221 needs 0.1 mm at 16 V). At 0.25, no motor OUT2 track could leave the DRV8876 pin next to VM.
+- The partly routed boards are not committed. Rerun once the Chudware issues are fixed. A Freerouting bridge is requested in Chudware #379.
 
 After routing: fill zones, run DRC, then export gerbers and drill:
 
