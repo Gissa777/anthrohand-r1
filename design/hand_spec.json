@@ -1,651 +1,18 @@
 {
  "name": "ANTHROHAND-R1",
+ "revision": 3,
  "side": "left",
  "units": {
   "length": "mm",
   "angle": "deg"
  },
- "frame": "palm frame: +X radial (thumb side), +Y distal, +Z dorsal; origin = wrist centre",
+ "frame": "palm frame: +X radial (thumb side), +Y distal, +Z dorsal; origin = wrist flexion axis centre; the deviation axis is 48 mm proximal (forearm -> carpal -> palm)",
  "convention": "T_world(child) = T_world(parent) * T_parent * Rot(axis, q); q=0 is the CAD zero pose",
  "dof": 24,
  "actuated": 24,
- "actuators": [
-  {
-   "id": 1,
-   "joint": "wrist_dev",
-   "servo": "XC330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "wrist_dev",
-     "arm_mm": 10.0
-    }
-   ],
-   "drum_at": [
-    -29.0,
-    -65.5,
-    32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 2,
-   "joint": "wrist_flex",
-   "servo": "XC330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "wrist_flex",
-     "arm_mm": 10.0
-    }
-   ],
-   "drum_at": [
-    0.0,
-    -65.5,
-    32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 3,
-   "joint": "thumb_cmc_abd",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "thumb_cmc_abd",
-     "arm_mm": 5.2
-    }
-   ],
-   "drum_at": [
-    29.0,
-    -65.5,
-    32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 4,
-   "joint": "thumb_cmc_flex",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "thumb_cmc_flex",
-     "arm_mm": 5.2
-    },
-    {
-     "joint": "thumb_cmc_abd",
-     "arm_mm": 4.6
-    }
-   ],
-   "drum_at": [
-    -29.0,
-    -105.5,
-    32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 5,
-   "joint": "thumb_mcp",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "thumb_mcp",
-     "arm_mm": 4.7
-    },
-    {
-     "joint": "thumb_cmc_flex",
-     "arm_mm": 5.2
-    },
-    {
-     "joint": "thumb_cmc_abd",
-     "arm_mm": 4.6
-    }
-   ],
-   "drum_at": [
-    0.0,
-    -105.5,
-    32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 6,
-   "joint": "thumb_ip",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "thumb_ip",
-     "arm_mm": 4.7
-    },
-    {
-     "joint": "thumb_mcp",
-     "arm_mm": 4.7
-    },
-    {
-     "joint": "thumb_cmc_flex",
-     "arm_mm": 5.2
-    },
-    {
-     "joint": "thumb_cmc_abd",
-     "arm_mm": 4.6
-    }
-   ],
-   "drum_at": [
-    29.0,
-    -105.5,
-    32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 7,
-   "joint": "index_mcp_abd",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "index_mcp_abd",
-     "arm_mm": 5.2
-    }
-   ],
-   "drum_at": [
-    -29.0,
-    -145.5,
-    32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 8,
-   "joint": "index_mcp_flex",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "index_mcp_flex",
-     "arm_mm": 7.0
-    }
-   ],
-   "drum_at": [
-    0.0,
-    -145.5,
-    32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 9,
-   "joint": "index_pip",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "index_pip",
-     "arm_mm": 4.7
-    },
-    {
-     "joint": "index_mcp_flex",
-     "arm_mm": 7.0
-    },
-    {
-     "joint": "index_mcp_abd",
-     "arm_mm": -2.5
-    }
-   ],
-   "drum_at": [
-    29.0,
-    -145.5,
-    32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 10,
-   "joint": "index_dip",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "index_dip",
-     "arm_mm": 3.95
-    },
-    {
-     "joint": "index_pip",
-     "arm_mm": 4.7
-    },
-    {
-     "joint": "index_mcp_flex",
-     "arm_mm": 7.0
-    },
-    {
-     "joint": "index_mcp_abd",
-     "arm_mm": 2.5
-    }
-   ],
-   "drum_at": [
-    -29.0,
-    -185.5,
-    32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 11,
-   "joint": "middle_mcp_abd",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "middle_mcp_abd",
-     "arm_mm": 5.2
-    }
-   ],
-   "drum_at": [
-    0.0,
-    -185.5,
-    32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 12,
-   "joint": "middle_mcp_flex",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "middle_mcp_flex",
-     "arm_mm": 7.0
-    }
-   ],
-   "drum_at": [
-    29.0,
-    -185.5,
-    32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    1
-   ]
-  },
-  {
-   "id": 13,
-   "joint": "middle_pip",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "middle_pip",
-     "arm_mm": 4.95
-    },
-    {
-     "joint": "middle_mcp_flex",
-     "arm_mm": 7.0
-    },
-    {
-     "joint": "middle_mcp_abd",
-     "arm_mm": -2.5
-    }
-   ],
-   "drum_at": [
-    -29.0,
-    -65.5,
-    -32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    -1
-   ]
-  },
-  {
-   "id": 14,
-   "joint": "middle_dip",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "middle_dip",
-     "arm_mm": 4.2
-    },
-    {
-     "joint": "middle_pip",
-     "arm_mm": 4.95
-    },
-    {
-     "joint": "middle_mcp_flex",
-     "arm_mm": 7.0
-    },
-    {
-     "joint": "middle_mcp_abd",
-     "arm_mm": 2.5
-    }
-   ],
-   "drum_at": [
-    0.0,
-    -65.5,
-    -32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    -1
-   ]
-  },
-  {
-   "id": 15,
-   "joint": "ring_cmc",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "ring_cmc",
-     "arm_mm": 3.5
-    }
-   ],
-   "drum_at": [
-    29.0,
-    -65.5,
-    -32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    -1
-   ]
-  },
-  {
-   "id": 16,
-   "joint": "ring_mcp_abd",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "ring_mcp_abd",
-     "arm_mm": 5.2
-    }
-   ],
-   "drum_at": [
-    -29.0,
-    -105.5,
-    -32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    -1
-   ]
-  },
-  {
-   "id": 17,
-   "joint": "ring_mcp_flex",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "ring_mcp_flex",
-     "arm_mm": 7.0
-    }
-   ],
-   "drum_at": [
-    0.0,
-    -105.5,
-    -32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    -1
-   ]
-  },
-  {
-   "id": 18,
-   "joint": "ring_pip",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "ring_pip",
-     "arm_mm": 4.45
-    },
-    {
-     "joint": "ring_mcp_flex",
-     "arm_mm": 7.0
-    },
-    {
-     "joint": "ring_mcp_abd",
-     "arm_mm": -2.5
-    }
-   ],
-   "drum_at": [
-    29.0,
-    -105.5,
-    -32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    -1
-   ]
-  },
-  {
-   "id": 19,
-   "joint": "ring_dip",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "ring_dip",
-     "arm_mm": 3.7
-    },
-    {
-     "joint": "ring_pip",
-     "arm_mm": 4.45
-    },
-    {
-     "joint": "ring_mcp_flex",
-     "arm_mm": 7.0
-    },
-    {
-     "joint": "ring_mcp_abd",
-     "arm_mm": 2.5
-    }
-   ],
-   "drum_at": [
-    -29.0,
-    -145.5,
-    -32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    -1
-   ]
-  },
-  {
-   "id": 20,
-   "joint": "little_cmc",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "little_cmc",
-     "arm_mm": 3.5
-    }
-   ],
-   "drum_at": [
-    0.0,
-    -145.5,
-    -32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    -1
-   ]
-  },
-  {
-   "id": 21,
-   "joint": "little_mcp_abd",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "little_mcp_abd",
-     "arm_mm": 5.2
-    }
-   ],
-   "drum_at": [
-    29.0,
-    -145.5,
-    -32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    -1
-   ]
-  },
-  {
-   "id": 22,
-   "joint": "little_mcp_flex",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "little_mcp_flex",
-     "arm_mm": 7.0
-    }
-   ],
-   "drum_at": [
-    -29.0,
-    -185.5,
-    -32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    -1
-   ]
-  },
-  {
-   "id": 23,
-   "joint": "little_pip",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "little_pip",
-     "arm_mm": 3.7
-    },
-    {
-     "joint": "little_mcp_flex",
-     "arm_mm": 7.0
-    },
-    {
-     "joint": "little_mcp_abd",
-     "arm_mm": -2.5
-    }
-   ],
-   "drum_at": [
-    0.0,
-    -185.5,
-    -32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    -1
-   ]
-  },
-  {
-   "id": 24,
-   "joint": "little_dip",
-   "servo": "XL330-M288-T",
-   "drum_radius_mm": 6.0,
-   "path": [
-    {
-     "joint": "little_dip",
-     "arm_mm": 3.2
-    },
-    {
-     "joint": "little_pip",
-     "arm_mm": 3.7
-    },
-    {
-     "joint": "little_mcp_flex",
-     "arm_mm": 7.0
-    },
-    {
-     "joint": "little_mcp_abd",
-     "arm_mm": 2.5
-    }
-   ],
-   "drum_at": [
-    29.0,
-    -185.5,
-    -32.0
-   ],
-   "drum_axis": [
-    0,
-    0,
-    -1
-   ]
-  }
- ],
  "feedback": {
-  "position": "12-bit absolute encoder in every servo (4096 counts/rev)",
-  "current": "present-current register in every servo (1 mA units), used as the grip-force signal"
+  "position": "hall quadrature encoder on each N20 motor shaft, 4200 counts per output turn; joint zero from homing to the extension hard stop",
+  "current": "DRV8876 IPROPI per motor (current mirror), read through 74HC4051 muxes"
  },
  "bone_lengths_mm": {
   "thumb": {
@@ -748,8 +115,8 @@
    "couple": null
   },
   {
-   "id": "servo_bank",
-   "part": "servo_bank",
+   "id": "carpal",
+   "part": "carpal",
    "parent": "forearm",
    "T_parent": [
     [
@@ -762,43 +129,7 @@
      0.0,
      1.0,
      0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "joint": null,
-   "axis": null,
-   "limits": null,
-   "rest": 0.0,
-   "couple": null
-  },
-  {
-   "id": "wrist_cross",
-   "part": "cross_wrist",
-   "parent": "forearm",
-   "T_parent": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
+     -48.0
     ],
     [
      0.0,
@@ -829,7 +160,7 @@
   {
    "id": "palm",
    "part": "palm",
-   "parent": "wrist_cross",
+   "parent": "carpal",
    "T_parent": [
     [
      1.0,
@@ -841,7 +172,7 @@
      0.0,
      1.0,
      0.0,
-     0.0
+     48.0
     ],
     [
      0.0,
@@ -1919,12 +1250,1154 @@
    ]
   }
  },
+ "actuators": [
+  {
+   "id": 1,
+   "joint": "little_pip",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    -24.0,
+    -200.0
+   ],
+   "drum_col_row": [
+    0,
+    0
+   ],
+   "lower_groove_line": "little_pip_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -3.0,
+     "extensor_arm_mm": -3.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 3.0,
+     "extensor_arm_mm": 3.0
+    },
+    {
+     "joint": "little_mcp_abd",
+     "arm_mm": 3.31,
+     "extensor_arm_mm": 2.386
+    },
+    {
+     "joint": "little_mcp_flex",
+     "arm_mm": 7.164,
+     "extensor_arm_mm": 7.466
+    },
+    {
+     "joint": "little_pip",
+     "arm_mm": 3.7,
+     "extensor_arm_mm": 3.7
+    }
+   ],
+   "flexor": "little_pip_F",
+   "extensor": "little_pip_E",
+   "pair_mismatch_mm": 5.22,
+   "pair_sum_range_mm": [
+    -5.22,
+    0.03
+   ],
+   "linear_model_error_mm": 3.2
+  },
+  {
+   "id": 2,
+   "joint": "little_cmc",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    -24.0,
+    -228.0
+   ],
+   "drum_col_row": [
+    0,
+    1
+   ],
+   "lower_groove_line": "little_cmc_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -3.0,
+     "extensor_arm_mm": -3.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 3.0,
+     "extensor_arm_mm": 3.0
+    },
+    {
+     "joint": "little_cmc",
+     "arm_mm": 3.7,
+     "extensor_arm_mm": 3.7
+    }
+   ],
+   "flexor": "little_cmc_F",
+   "extensor": "little_cmc_E",
+   "pair_mismatch_mm": 1.33,
+   "pair_sum_range_mm": [
+    -1.33,
+    0.0
+   ],
+   "linear_model_error_mm": 1.35
+  },
+  {
+   "id": 3,
+   "joint": "little_dip",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    -24.0,
+    -256.0
+   ],
+   "drum_col_row": [
+    0,
+    2
+   ],
+   "lower_groove_line": "little_dip_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -3.0,
+     "extensor_arm_mm": -3.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 3.0,
+     "extensor_arm_mm": 3.0
+    },
+    {
+     "joint": "little_mcp_abd",
+     "arm_mm": -2.232,
+     "extensor_arm_mm": -3.826
+    },
+    {
+     "joint": "little_mcp_flex",
+     "arm_mm": 7.466,
+     "extensor_arm_mm": 7.16
+    },
+    {
+     "joint": "little_pip",
+     "arm_mm": 2.4,
+     "extensor_arm_mm": 2.4
+    },
+    {
+     "joint": "little_dip",
+     "arm_mm": 3.2,
+     "extensor_arm_mm": 3.2
+    }
+   ],
+   "flexor": "little_dip_F",
+   "extensor": "little_dip_E",
+   "pair_mismatch_mm": 9.7,
+   "pair_sum_range_mm": [
+    -9.7,
+    0.05
+   ],
+   "linear_model_error_mm": 5.63
+  },
+  {
+   "id": 4,
+   "joint": "little_mcp_abd",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    -24.0,
+    -284.0
+   ],
+   "drum_col_row": [
+    0,
+    3
+   ],
+   "lower_groove_line": "little_mcp_abd_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -1.0,
+     "extensor_arm_mm": -1.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 1.0,
+     "extensor_arm_mm": 1.0
+    },
+    {
+     "joint": "little_mcp_abd",
+     "arm_mm": 1.185,
+     "extensor_arm_mm": 3.002
+    }
+   ],
+   "flexor": "little_mcp_abd_F",
+   "extensor": "little_mcp_abd_E",
+   "pair_mismatch_mm": 2.0,
+   "pair_sum_range_mm": [
+    -2.0,
+    1.2
+   ],
+   "linear_model_error_mm": 0.97
+  },
+  {
+   "id": 5,
+   "joint": "little_mcp_flex",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    -24.0,
+    -312.0
+   ],
+   "drum_col_row": [
+    0,
+    4
+   ],
+   "lower_groove_line": "little_mcp_flex_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -1.0,
+     "extensor_arm_mm": -1.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 1.0,
+     "extensor_arm_mm": 1.0
+    },
+    {
+     "joint": "little_mcp_abd",
+     "arm_mm": 0.579,
+     "extensor_arm_mm": -0.61
+    },
+    {
+     "joint": "little_mcp_flex",
+     "arm_mm": 7.938,
+     "extensor_arm_mm": 7.937
+    }
+   ],
+   "flexor": "little_mcp_flex_F",
+   "extensor": "little_mcp_flex_E",
+   "pair_mismatch_mm": 5.09,
+   "pair_sum_range_mm": [
+    -5.09,
+    0.04
+   ],
+   "linear_model_error_mm": 1.87
+  },
+  {
+   "id": 6,
+   "joint": "ring_pip",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    -24.0,
+    -340.0
+   ],
+   "drum_col_row": [
+    0,
+    5
+   ],
+   "lower_groove_line": "ring_pip_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -1.0,
+     "extensor_arm_mm": -1.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 1.0,
+     "extensor_arm_mm": 1.0
+    },
+    {
+     "joint": "ring_mcp_abd",
+     "arm_mm": 3.08,
+     "extensor_arm_mm": 2.648
+    },
+    {
+     "joint": "ring_mcp_flex",
+     "arm_mm": 7.331,
+     "extensor_arm_mm": 7.459
+    },
+    {
+     "joint": "ring_pip",
+     "arm_mm": 4.2,
+     "extensor_arm_mm": 4.2
+    }
+   ],
+   "flexor": "ring_pip_F",
+   "extensor": "ring_pip_E",
+   "pair_mismatch_mm": 6.19,
+   "pair_sum_range_mm": [
+    -6.19,
+    0.0
+   ],
+   "linear_model_error_mm": 3.21
+  },
+  {
+   "id": 7,
+   "joint": "ring_mcp_abd",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    -8.0,
+    -200.0
+   ],
+   "drum_col_row": [
+    1,
+    0
+   ],
+   "lower_groove_line": "ring_mcp_abd_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -3.0,
+     "extensor_arm_mm": -3.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 3.0,
+     "extensor_arm_mm": 3.0
+    },
+    {
+     "joint": "ring_mcp_abd",
+     "arm_mm": 1.716,
+     "extensor_arm_mm": 2.629
+    }
+   ],
+   "flexor": "ring_mcp_abd_F",
+   "extensor": "ring_mcp_abd_E",
+   "pair_mismatch_mm": 1.35,
+   "pair_sum_range_mm": [
+    -1.35,
+    0.94
+   ],
+   "linear_model_error_mm": 1.31
+  },
+  {
+   "id": 8,
+   "joint": "ring_mcp_flex",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    -8.0,
+    -228.0
+   ],
+   "drum_col_row": [
+    1,
+    1
+   ],
+   "lower_groove_line": "ring_mcp_flex_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -3.0,
+     "extensor_arm_mm": -3.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 3.0,
+     "extensor_arm_mm": 3.0
+    },
+    {
+     "joint": "ring_mcp_abd",
+     "arm_mm": 0.29,
+     "extensor_arm_mm": -0.299
+    },
+    {
+     "joint": "ring_mcp_flex",
+     "arm_mm": 7.936,
+     "extensor_arm_mm": 7.936
+    }
+   ],
+   "flexor": "ring_mcp_flex_F",
+   "extensor": "ring_mcp_flex_E",
+   "pair_mismatch_mm": 4.66,
+   "pair_sum_range_mm": [
+    -4.66,
+    0.04
+   ],
+   "linear_model_error_mm": 2.67
+  },
+  {
+   "id": 9,
+   "joint": "middle_pip",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    -8.0,
+    -256.0
+   ],
+   "drum_col_row": [
+    1,
+    2
+   ],
+   "lower_groove_line": "middle_pip_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -3.0,
+     "extensor_arm_mm": -3.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 3.0,
+     "extensor_arm_mm": 3.0
+    },
+    {
+     "joint": "middle_mcp_abd",
+     "arm_mm": 2.819,
+     "extensor_arm_mm": 2.912
+    },
+    {
+     "joint": "middle_mcp_flex",
+     "arm_mm": 7.381,
+     "extensor_arm_mm": 7.381
+    },
+    {
+     "joint": "middle_pip",
+     "arm_mm": 4.7,
+     "extensor_arm_mm": 4.7
+    }
+   ],
+   "flexor": "middle_pip_F",
+   "extensor": "middle_pip_E",
+   "pair_mismatch_mm": 6.05,
+   "pair_sum_range_mm": [
+    -6.05,
+    0.0
+   ],
+   "linear_model_error_mm": 3.89
+  },
+  {
+   "id": 10,
+   "joint": "ring_cmc",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    -8.0,
+    -284.0
+   ],
+   "drum_col_row": [
+    1,
+    3
+   ],
+   "lower_groove_line": "ring_cmc_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -1.0,
+     "extensor_arm_mm": -1.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 1.0,
+     "extensor_arm_mm": 1.0
+    },
+    {
+     "joint": "ring_cmc",
+     "arm_mm": 3.7,
+     "extensor_arm_mm": 3.7
+    }
+   ],
+   "flexor": "ring_cmc_F",
+   "extensor": "ring_cmc_E",
+   "pair_mismatch_mm": 1.88,
+   "pair_sum_range_mm": [
+    -1.88,
+    0.0
+   ],
+   "linear_model_error_mm": 1.01
+  },
+  {
+   "id": 11,
+   "joint": "ring_dip",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    -8.0,
+    -312.0
+   ],
+   "drum_col_row": [
+    1,
+    4
+   ],
+   "lower_groove_line": "ring_dip_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -1.0,
+     "extensor_arm_mm": -1.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 1.0,
+     "extensor_arm_mm": 1.0
+    },
+    {
+     "joint": "ring_mcp_abd",
+     "arm_mm": -2.53,
+     "extensor_arm_mm": -3.284
+    },
+    {
+     "joint": "ring_mcp_flex",
+     "arm_mm": 7.459,
+     "extensor_arm_mm": 7.33
+    },
+    {
+     "joint": "ring_pip",
+     "arm_mm": 2.4,
+     "extensor_arm_mm": 2.4
+    },
+    {
+     "joint": "ring_dip",
+     "arm_mm": 3.7,
+     "extensor_arm_mm": 3.7
+    }
+   ],
+   "flexor": "ring_dip_F",
+   "extensor": "ring_dip_E",
+   "pair_mismatch_mm": 9.49,
+   "pair_sum_range_mm": [
+    -9.49,
+    0.0
+   ],
+   "linear_model_error_mm": 5.85
+  },
+  {
+   "id": 12,
+   "joint": "middle_mcp_abd",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    -8.0,
+    -340.0
+   ],
+   "drum_col_row": [
+    1,
+    5
+   ],
+   "lower_groove_line": "middle_mcp_abd_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -1.0,
+     "extensor_arm_mm": -1.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 1.0,
+     "extensor_arm_mm": 1.0
+    },
+    {
+     "joint": "middle_mcp_abd",
+     "arm_mm": 2.2,
+     "extensor_arm_mm": 2.2
+    }
+   ],
+   "flexor": "middle_mcp_abd_F",
+   "extensor": "middle_mcp_abd_E",
+   "pair_mismatch_mm": 1.82,
+   "pair_sum_range_mm": [
+    -1.82,
+    0.67
+   ],
+   "linear_model_error_mm": 0.98
+  },
+  {
+   "id": 13,
+   "joint": "middle_mcp_flex",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    8.0,
+    -200.0
+   ],
+   "drum_col_row": [
+    2,
+    0
+   ],
+   "lower_groove_line": "middle_mcp_flex_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -3.0,
+     "extensor_arm_mm": -3.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 3.0,
+     "extensor_arm_mm": 3.0
+    },
+    {
+     "joint": "middle_mcp_flex",
+     "arm_mm": 7.847,
+     "extensor_arm_mm": 7.847
+    }
+   ],
+   "flexor": "middle_mcp_flex_F",
+   "extensor": "middle_mcp_flex_E",
+   "pair_mismatch_mm": 4.78,
+   "pair_sum_range_mm": [
+    -4.78,
+    0.02
+   ],
+   "linear_model_error_mm": 3.09
+  },
+  {
+   "id": 14,
+   "joint": "index_pip",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    8.0,
+    -228.0
+   ],
+   "drum_col_row": [
+    2,
+    1
+   ],
+   "lower_groove_line": "index_pip_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -3.0,
+     "extensor_arm_mm": -3.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 3.0,
+     "extensor_arm_mm": 3.0
+    },
+    {
+     "joint": "index_mcp_abd",
+     "arm_mm": 2.533,
+     "extensor_arm_mm": 3.247
+    },
+    {
+     "joint": "index_mcp_flex",
+     "arm_mm": 7.449,
+     "extensor_arm_mm": 7.327
+    },
+    {
+     "joint": "index_pip",
+     "arm_mm": 4.45,
+     "extensor_arm_mm": 4.45
+    }
+   ],
+   "flexor": "index_pip_F",
+   "extensor": "index_pip_E",
+   "pair_mismatch_mm": 5.99,
+   "pair_sum_range_mm": [
+    -5.99,
+    0.02
+   ],
+   "linear_model_error_mm": 3.36
+  },
+  {
+   "id": 15,
+   "joint": "index_mcp_flex",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    8.0,
+    -256.0
+   ],
+   "drum_col_row": [
+    2,
+    2
+   ],
+   "lower_groove_line": "index_mcp_flex_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -3.0,
+     "extensor_arm_mm": -3.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 3.0,
+     "extensor_arm_mm": 3.0
+    },
+    {
+     "joint": "index_mcp_abd",
+     "arm_mm": -0.29,
+     "extensor_arm_mm": 0.298
+    },
+    {
+     "joint": "index_mcp_flex",
+     "arm_mm": 7.899,
+     "extensor_arm_mm": 7.899
+    }
+   ],
+   "flexor": "index_mcp_flex_F",
+   "extensor": "index_mcp_flex_E",
+   "pair_mismatch_mm": 4.72,
+   "pair_sum_range_mm": [
+    -4.72,
+    0.04
+   ],
+   "linear_model_error_mm": 2.75
+  },
+  {
+   "id": 16,
+   "joint": "middle_dip",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    8.0,
+    -284.0
+   ],
+   "drum_col_row": [
+    2,
+    3
+   ],
+   "lower_groove_line": "middle_dip_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -1.0,
+     "extensor_arm_mm": -1.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 1.0,
+     "extensor_arm_mm": 1.0
+    },
+    {
+     "joint": "middle_mcp_abd",
+     "arm_mm": -2.819,
+     "extensor_arm_mm": -2.912
+    },
+    {
+     "joint": "middle_mcp_flex",
+     "arm_mm": 7.381,
+     "extensor_arm_mm": 7.381
+    },
+    {
+     "joint": "middle_pip",
+     "arm_mm": 2.4,
+     "extensor_arm_mm": 2.4
+    },
+    {
+     "joint": "middle_dip",
+     "arm_mm": 3.95,
+     "extensor_arm_mm": 3.95
+    }
+   ],
+   "flexor": "middle_dip_F",
+   "extensor": "middle_dip_E",
+   "pair_mismatch_mm": 9.43,
+   "pair_sum_range_mm": [
+    -9.43,
+    0.0
+   ],
+   "linear_model_error_mm": 6.38
+  },
+  {
+   "id": 17,
+   "joint": "index_mcp_abd",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    8.0,
+    -312.0
+   ],
+   "drum_col_row": [
+    2,
+    4
+   ],
+   "lower_groove_line": "index_mcp_abd_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -1.0,
+     "extensor_arm_mm": -1.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 1.0,
+     "extensor_arm_mm": 1.0
+    },
+    {
+     "joint": "index_mcp_abd",
+     "arm_mm": 2.629,
+     "extensor_arm_mm": 1.716
+    }
+   ],
+   "flexor": "index_mcp_abd_F",
+   "extensor": "index_mcp_abd_E",
+   "pair_mismatch_mm": 1.91,
+   "pair_sum_range_mm": [
+    -1.91,
+    0.94
+   ],
+   "linear_model_error_mm": 0.97
+  },
+  {
+   "id": 18,
+   "joint": "index_dip",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    8.0,
+    -340.0
+   ],
+   "drum_col_row": [
+    2,
+    5
+   ],
+   "lower_groove_line": "index_dip_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -1.0,
+     "extensor_arm_mm": -1.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 1.0,
+     "extensor_arm_mm": 1.0
+    },
+    {
+     "joint": "index_mcp_abd",
+     "arm_mm": -3.083,
+     "extensor_arm_mm": -2.627
+    },
+    {
+     "joint": "index_mcp_flex",
+     "arm_mm": 7.328,
+     "extensor_arm_mm": 7.449
+    },
+    {
+     "joint": "index_pip",
+     "arm_mm": 2.4,
+     "extensor_arm_mm": 2.4
+    },
+    {
+     "joint": "index_dip",
+     "arm_mm": 3.7,
+     "extensor_arm_mm": 3.7
+    }
+   ],
+   "flexor": "index_dip_F",
+   "extensor": "index_dip_E",
+   "pair_mismatch_mm": 9.08,
+   "pair_sum_range_mm": [
+    -9.08,
+    0.0
+   ],
+   "linear_model_error_mm": 5.81
+  },
+  {
+   "id": 19,
+   "joint": "wrist_flex",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    24.0,
+    -200.0
+   ],
+   "drum_col_row": [
+    3,
+    0
+   ],
+   "lower_groove_line": "wrist_flex_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -1.0,
+     "extensor_arm_mm": -1.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 8.0,
+     "extensor_arm_mm": 8.0
+    }
+   ],
+   "flexor": "wrist_flex_F",
+   "extensor": "wrist_flex_E",
+   "pair_mismatch_mm": 0.41,
+   "pair_sum_range_mm": [
+    -0.41,
+    0.0
+   ],
+   "linear_model_error_mm": 0.21
+  },
+  {
+   "id": 20,
+   "joint": "thumb_mcp",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    24.0,
+    -228.0
+   ],
+   "drum_col_row": [
+    3,
+    1
+   ],
+   "lower_groove_line": "thumb_mcp_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -3.0,
+     "extensor_arm_mm": -3.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 3.0,
+     "extensor_arm_mm": -0.039
+    },
+    {
+     "joint": "thumb_cmc_abd",
+     "arm_mm": 2.815,
+     "extensor_arm_mm": 2.936
+    },
+    {
+     "joint": "thumb_cmc_flex",
+     "arm_mm": 7.399,
+     "extensor_arm_mm": 7.399
+    },
+    {
+     "joint": "thumb_mcp",
+     "arm_mm": 5.2,
+     "extensor_arm_mm": 5.2
+    }
+   ],
+   "flexor": "thumb_mcp_F",
+   "extensor": "thumb_mcp_E",
+   "pair_mismatch_mm": 7.81,
+   "pair_sum_range_mm": [
+    -7.81,
+    2.45
+   ],
+   "linear_model_error_mm": 3.06
+  },
+  {
+   "id": 21,
+   "joint": "thumb_ip",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    24.0,
+    -256.0
+   ],
+   "drum_col_row": [
+    3,
+    2
+   ],
+   "lower_groove_line": "thumb_ip_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -3.0,
+     "extensor_arm_mm": -3.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 3.0,
+     "extensor_arm_mm": 5.526
+    },
+    {
+     "joint": "thumb_cmc_abd",
+     "arm_mm": -2.815,
+     "extensor_arm_mm": -2.936
+    },
+    {
+     "joint": "thumb_cmc_flex",
+     "arm_mm": 7.399,
+     "extensor_arm_mm": 7.399
+    },
+    {
+     "joint": "thumb_mcp",
+     "arm_mm": 2.4,
+     "extensor_arm_mm": 2.4
+    },
+    {
+     "joint": "thumb_ip",
+     "arm_mm": 4.2,
+     "extensor_arm_mm": 4.2
+    }
+   ],
+   "flexor": "thumb_ip_F",
+   "extensor": "thumb_ip_E",
+   "pair_mismatch_mm": 8.45,
+   "pair_sum_range_mm": [
+    -8.45,
+    2.31
+   ],
+   "linear_model_error_mm": 4.23
+  },
+  {
+   "id": 22,
+   "joint": "thumb_cmc_flex",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    24.0,
+    -284.0
+   ],
+   "drum_col_row": [
+    3,
+    3
+   ],
+   "lower_groove_line": "thumb_cmc_flex_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -1.0,
+     "extensor_arm_mm": -1.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": 1.0,
+     "extensor_arm_mm": 2.743
+    },
+    {
+     "joint": "thumb_cmc_abd",
+     "arm_mm": 0.0,
+     "extensor_arm_mm": 0.0
+    },
+    {
+     "joint": "thumb_cmc_flex",
+     "arm_mm": 7.903,
+     "extensor_arm_mm": 7.903
+    }
+   ],
+   "flexor": "thumb_cmc_flex_F",
+   "extensor": "thumb_cmc_flex_E",
+   "pair_mismatch_mm": 5.93,
+   "pair_sum_range_mm": [
+    -5.93,
+    1.13
+   ],
+   "linear_model_error_mm": 2.83
+  },
+  {
+   "id": 23,
+   "joint": "thumb_cmc_abd",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    24.0,
+    -312.0
+   ],
+   "drum_col_row": [
+    3,
+    4
+   ],
+   "lower_groove_line": "thumb_cmc_abd_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": -1.0,
+     "extensor_arm_mm": -1.0
+    },
+    {
+     "joint": "wrist_flex",
+     "arm_mm": -3.47,
+     "extensor_arm_mm": -0.131
+    },
+    {
+     "joint": "thumb_cmc_abd",
+     "arm_mm": 2.2,
+     "extensor_arm_mm": 2.2
+    }
+   ],
+   "flexor": "thumb_cmc_abd_F",
+   "extensor": "thumb_cmc_abd_E",
+   "pair_mismatch_mm": 7.62,
+   "pair_sum_range_mm": [
+    -3.13,
+    7.62
+   ],
+   "linear_model_error_mm": 4.03
+  },
+  {
+   "id": 24,
+   "joint": "wrist_dev",
+   "motor": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "drum_radius_mm": 4.0,
+   "counts_per_rev": 4200,
+   "slot": [
+    24.0,
+    -340.0
+   ],
+   "drum_col_row": [
+    3,
+    5
+   ],
+   "lower_groove_line": "wrist_dev_F",
+   "path": [
+    {
+     "joint": "wrist_dev",
+     "arm_mm": 8.0,
+     "extensor_arm_mm": 8.0
+    }
+   ],
+   "flexor": "wrist_dev_F",
+   "extensor": "wrist_dev_E",
+   "pair_mismatch_mm": 0.0,
+   "pair_sum_range_mm": [
+    -0.0,
+    0.0
+   ],
+   "linear_model_error_mm": 0.0
+  }
+ ],
+ "extensor_spring": {
+  "music_wire_d_mm": 0.3,
+  "od_mm": 2.5,
+  "free_length_mm": 25.0,
+  "coils_total": 16,
+  "rate_N_per_mm": 0.537,
+  "solid_length_mm": 4.8,
+  "travel_mm": 20.2,
+  "pair_sum_min_mm": -9.7,
+  "pair_sum_max_mm": 7.62,
+  "preload_mm": 11.5,
+  "max_compression_mm": 19.12,
+  "preload_N": 6.17,
+  "max_force_N": 10.26,
+  "socket_depth_mm": 30.0,
+  "ok": true
+ },
  "parts": [
-  "capstan_drum",
+  "carpal",
   "cross_mcp",
-  "cross_wrist",
+  "drum_lower",
+  "drum_upper",
+  "fit_coupon",
   "forearm_frame",
   "forearm_mount",
+  "hw_bearing_682zz",
+  "hw_bearing_683zz",
+  "hw_handctl_pcb",
+  "hw_n20_motor",
+  "hw_pin_2x12",
+  "hw_pin_2x5",
+  "hw_pin_3x8",
   "index_dp",
   "index_mp",
   "index_pp",
@@ -1940,23 +2413,12 @@
   "ring_mc",
   "ring_mp",
   "ring_pp",
-  "servo_bank",
   "thumb_base",
   "thumb_dp",
   "thumb_mc",
   "thumb_pp"
  ],
  "hinge_geometry": {
-  "thumb": [
-   [
-    7.0,
-    7.1
-   ],
-   [
-    7.0,
-    6.1
-   ]
-  ],
   "index": [
    [
     8.6,
@@ -1997,6 +2459,16 @@
     5.1
    ]
   ],
+  "thumb": [
+   [
+    7.0,
+    7.1
+   ],
+   [
+    7.0,
+    6.1
+   ]
+  ],
   "ring_cmc": [
    5.5,
    5.6
@@ -2005,5 +2477,1607 @@
    5.5,
    5.6
   ]
+ },
+ "tendon_joints": {
+  "index_pip": {
+   "h": 4.45,
+   "h_pass": 2.4,
+   "d_p": 9.0,
+   "d_c_pass": 3.92,
+   "delta0_pass_deg": 133.6,
+   "qmax": 105,
+   "slot": 8.4,
+   "shoulder": 8.6
+  },
+  "index_dip": {
+   "h": 3.7,
+   "h_pass": 2.4,
+   "d_p": 6.2,
+   "d_c_pass": 3.0,
+   "delta0_pass_deg": 120.2,
+   "qmax": 80,
+   "slot": 5.6,
+   "shoulder": 6.3
+  },
+  "middle_pip": {
+   "h": 4.7,
+   "h_pass": 2.4,
+   "d_p": 9.3,
+   "d_c_pass": 3.92,
+   "delta0_pass_deg": 134.1,
+   "qmax": 105,
+   "slot": 8.7,
+   "shoulder": 9.0
+  },
+  "middle_dip": {
+   "h": 3.95,
+   "h_pass": 2.4,
+   "d_p": 6.5,
+   "d_c_pass": 3.0,
+   "delta0_pass_deg": 121.1,
+   "qmax": 80,
+   "slot": 5.9,
+   "shoulder": 6.5
+  },
+  "ring_pip": {
+   "h": 4.2,
+   "h_pass": 2.4,
+   "d_p": 8.7,
+   "d_c_pass": 3.92,
+   "delta0_pass_deg": 133.1,
+   "qmax": 105,
+   "slot": 8.1,
+   "shoulder": 8.3
+  },
+  "ring_dip": {
+   "h": 3.7,
+   "h_pass": 2.4,
+   "d_p": 6.2,
+   "d_c_pass": 3.0,
+   "delta0_pass_deg": 120.2,
+   "qmax": 80,
+   "slot": 5.6,
+   "shoulder": 6.0
+  },
+  "little_pip": {
+   "h": 3.7,
+   "h_pass": 2.4,
+   "d_p": 7.9,
+   "d_c_pass": 3.92,
+   "delta0_pass_deg": 131.6,
+   "qmax": 105,
+   "slot": 7.3,
+   "shoulder": 7.4
+  },
+  "little_dip": {
+   "h": 3.2,
+   "h_pass": 2.4,
+   "d_p": 5.7,
+   "d_c_pass": 3.0,
+   "delta0_pass_deg": 118.5,
+   "qmax": 80,
+   "slot": 5.1,
+   "shoulder": 5.5
+  },
+  "thumb_mcp": {
+   "h": 5.2,
+   "h_pass": 2.4,
+   "d_p": 7.7,
+   "d_c_pass": 3.0,
+   "delta0_pass_deg": 124.0,
+   "qmax": 60,
+   "slot": 7.1,
+   "shoulder": 7.0
+  },
+  "thumb_ip": {
+   "h": 4.2,
+   "h_pass": 2.4,
+   "d_p": 6.7,
+   "d_c_pass": 3.0,
+   "delta0_pass_deg": 121.6,
+   "qmax": 80,
+   "slot": 6.1,
+   "shoulder": 7.0
+  },
+  "ring_cmc": {
+   "h": 3.7,
+   "d_p": 6.2,
+   "d_c": 3.0,
+   "delta0_deg": 98.2,
+   "qmax": 15,
+   "slot": 5.6,
+   "shoulder": 5.5
+  },
+  "little_cmc": {
+   "h": 3.7,
+   "d_p": 6.2,
+   "d_c": 3.0,
+   "delta0_deg": 98.2,
+   "qmax": 25,
+   "slot": 5.6,
+   "shoulder": 5.5
+  },
+  "wrist_flex": {
+   "h": 8.0,
+   "d_p": 12.0,
+   "d_c": 0.0,
+   "delta0_deg": 180.0,
+   "plane": "yz",
+   "qmax": 80,
+   "slot": 0.0,
+   "shoulder": 0.0
+  },
+  "wrist_dev": {
+   "h": 8.0,
+   "d_p": 10.0,
+   "d_c": 0.0,
+   "delta0_deg": 180.0,
+   "plane": "yx",
+   "qmax": 30,
+   "slot": 0.0,
+   "shoulder": 0.0
+  }
+ },
+ "coupled_limits": {
+  "note": "Knuckle (MCP) abduction range shrinks as the knuckle flexes, as in the human hand where the collateral ligaments tighten in flexion: |abd - rest| <= range * max(floor, 1 - flex / flex_zero). Enforced by the controller; the tendon routing is verified only inside this envelope.",
+  "fingers": {
+   "range_deg": 20.0,
+   "flex_zero_deg": 100.0,
+   "floor": 0.3
+  },
+  "thumb": {
+   "range_deg": null
+  }
+ },
+ "wrist": {
+  "deviation_axis_y": -48.0,
+  "flexion_axis_y": 0.0,
+  "column": {
+   "x": {
+    "in": 1.0,
+    "out": 3.0
+   },
+   "z": [
+    11.0,
+    9.0,
+    7.0,
+    5.0,
+    3.0,
+    1.0,
+    -1.0,
+    -3.0,
+    -5.0,
+    -7.0,
+    -9.0,
+    -11.0
+   ]
+  },
+  "slots": {
+   "thumb_cmc_abd_F": {
+    "kind": "Fin",
+    "pos": 0,
+    "col": [
+     1.0,
+     11.0
+    ],
+    "rib": [
+     11.0,
+     -1.0
+    ],
+    "sock": [
+     19.8,
+     -1.8
+    ]
+   },
+   "thumb_cmc_flex_F": {
+    "kind": "Fin",
+    "pos": 1,
+    "col": [
+     1.0,
+     9.0
+    ],
+    "rib": [
+     9.0,
+     -1.0
+    ],
+    "sock": [
+     16.2,
+     -1.8
+    ]
+   },
+   "index_dip_F": {
+    "kind": "Fin",
+    "pos": 2,
+    "col": [
+     1.0,
+     7.0
+    ],
+    "rib": [
+     7.0,
+     -1.0
+    ],
+    "sock": [
+     12.6,
+     -1.8
+    ]
+   },
+   "index_mcp_abd_F": {
+    "kind": "Fin",
+    "pos": 3,
+    "col": [
+     1.0,
+     5.0
+    ],
+    "rib": [
+     5.0,
+     -1.0
+    ],
+    "sock": [
+     9.0,
+     -1.8
+    ]
+   },
+   "middle_dip_F": {
+    "kind": "Fin",
+    "pos": 4,
+    "col": [
+     1.0,
+     3.0
+    ],
+    "rib": [
+     3.0,
+     -1.0
+    ],
+    "sock": [
+     5.4,
+     -1.8
+    ]
+   },
+   "middle_mcp_abd_F": {
+    "kind": "Fin",
+    "pos": 5,
+    "col": [
+     1.0,
+     1.0
+    ],
+    "rib": [
+     1.0,
+     -1.0
+    ],
+    "sock": [
+     1.8,
+     -1.8
+    ]
+   },
+   "ring_dip_F": {
+    "kind": "Fin",
+    "pos": 6,
+    "col": [
+     1.0,
+     -1.0
+    ],
+    "rib": [
+     -1.0,
+     -1.0
+    ],
+    "sock": [
+     -1.8,
+     -1.8
+    ]
+   },
+   "ring_cmc_F": {
+    "kind": "Fin",
+    "pos": 7,
+    "col": [
+     1.0,
+     -3.0
+    ],
+    "rib": [
+     -3.0,
+     -1.0
+    ],
+    "sock": [
+     -5.4,
+     -1.8
+    ]
+   },
+   "ring_pip_F": {
+    "kind": "Fin",
+    "pos": 8,
+    "col": [
+     1.0,
+     -5.0
+    ],
+    "rib": [
+     -5.0,
+     -1.0
+    ],
+    "sock": [
+     -9.0,
+     -1.8
+    ]
+   },
+   "little_mcp_flex_F": {
+    "kind": "Fin",
+    "pos": 9,
+    "col": [
+     1.0,
+     -7.0
+    ],
+    "rib": [
+     -7.0,
+     -1.0
+    ],
+    "sock": [
+     -12.6,
+     -1.8
+    ]
+   },
+   "little_mcp_abd_F": {
+    "kind": "Fin",
+    "pos": 10,
+    "col": [
+     1.0,
+     -9.0
+    ],
+    "rib": [
+     -9.0,
+     -1.0
+    ],
+    "sock": [
+     -16.2,
+     -1.8
+    ]
+   },
+   "thumb_ip_F": {
+    "kind": "Fout",
+    "pos": 0,
+    "col": [
+     3.0,
+     11.0
+    ],
+    "rib": [
+     11.0,
+     -3.0
+    ],
+    "sock": [
+     19.8,
+     -5.4
+    ]
+   },
+   "thumb_mcp_F": {
+    "kind": "Fout",
+    "pos": 1,
+    "col": [
+     3.0,
+     9.0
+    ],
+    "rib": [
+     9.0,
+     -3.0
+    ],
+    "sock": [
+     16.2,
+     -5.4
+    ]
+   },
+   "index_mcp_flex_F": {
+    "kind": "Fout",
+    "pos": 2,
+    "col": [
+     3.0,
+     7.0
+    ],
+    "rib": [
+     7.0,
+     -3.0
+    ],
+    "sock": [
+     12.6,
+     -5.4
+    ]
+   },
+   "index_pip_F": {
+    "kind": "Fout",
+    "pos": 3,
+    "col": [
+     3.0,
+     5.0
+    ],
+    "rib": [
+     5.0,
+     -3.0
+    ],
+    "sock": [
+     9.0,
+     -5.4
+    ]
+   },
+   "middle_mcp_flex_F": {
+    "kind": "Fout",
+    "pos": 4,
+    "col": [
+     3.0,
+     3.0
+    ],
+    "rib": [
+     3.0,
+     -3.0
+    ],
+    "sock": [
+     5.4,
+     -5.4
+    ]
+   },
+   "middle_pip_F": {
+    "kind": "Fout",
+    "pos": 5,
+    "col": [
+     3.0,
+     1.0
+    ],
+    "rib": [
+     1.0,
+     -3.0
+    ],
+    "sock": [
+     1.8,
+     -5.4
+    ]
+   },
+   "ring_mcp_flex_F": {
+    "kind": "Fout",
+    "pos": 6,
+    "col": [
+     3.0,
+     -1.0
+    ],
+    "rib": [
+     -1.0,
+     -3.0
+    ],
+    "sock": [
+     -1.8,
+     -5.4
+    ]
+   },
+   "ring_mcp_abd_F": {
+    "kind": "Fout",
+    "pos": 7,
+    "col": [
+     3.0,
+     -3.0
+    ],
+    "rib": [
+     -3.0,
+     -3.0
+    ],
+    "sock": [
+     -5.4,
+     -5.4
+    ]
+   },
+   "little_dip_F": {
+    "kind": "Fout",
+    "pos": 8,
+    "col": [
+     3.0,
+     -5.0
+    ],
+    "rib": [
+     -5.0,
+     -3.0
+    ],
+    "sock": [
+     -9.0,
+     -5.4
+    ]
+   },
+   "little_cmc_F": {
+    "kind": "Fout",
+    "pos": 9,
+    "col": [
+     3.0,
+     -7.0
+    ],
+    "rib": [
+     -7.0,
+     -3.0
+    ],
+    "sock": [
+     -12.6,
+     -5.4
+    ]
+   },
+   "little_pip_F": {
+    "kind": "Fout",
+    "pos": 10,
+    "col": [
+     3.0,
+     -9.0
+    ],
+    "rib": [
+     -9.0,
+     -3.0
+    ],
+    "sock": [
+     -16.2,
+     -5.4
+    ]
+   },
+   "thumb_cmc_flex_E": {
+    "kind": "Ein",
+    "pos": 1,
+    "col": [
+     -1.0,
+     9.0
+    ],
+    "rib": [
+     9.0,
+     1.0
+    ],
+    "sock": [
+     16.2,
+     1.8
+    ]
+   },
+   "thumb_cmc_abd_E": {
+    "kind": "Ein",
+    "pos": 2,
+    "col": [
+     -1.0,
+     7.0
+    ],
+    "rib": [
+     7.0,
+     1.0
+    ],
+    "sock": [
+     12.6,
+     1.8
+    ]
+   },
+   "index_mcp_abd_E": {
+    "kind": "Ein",
+    "pos": 3,
+    "col": [
+     -1.0,
+     5.0
+    ],
+    "rib": [
+     5.0,
+     1.0
+    ],
+    "sock": [
+     9.0,
+     1.8
+    ]
+   },
+   "index_dip_E": {
+    "kind": "Ein",
+    "pos": 4,
+    "col": [
+     -1.0,
+     3.0
+    ],
+    "rib": [
+     3.0,
+     1.0
+    ],
+    "sock": [
+     5.4,
+     1.8
+    ]
+   },
+   "middle_mcp_abd_E": {
+    "kind": "Ein",
+    "pos": 5,
+    "col": [
+     -1.0,
+     1.0
+    ],
+    "rib": [
+     1.0,
+     1.0
+    ],
+    "sock": [
+     1.8,
+     1.8
+    ]
+   },
+   "middle_dip_E": {
+    "kind": "Ein",
+    "pos": 6,
+    "col": [
+     -1.0,
+     -1.0
+    ],
+    "rib": [
+     -1.0,
+     1.0
+    ],
+    "sock": [
+     -1.8,
+     1.8
+    ]
+   },
+   "ring_dip_E": {
+    "kind": "Ein",
+    "pos": 7,
+    "col": [
+     -1.0,
+     -3.0
+    ],
+    "rib": [
+     -3.0,
+     1.0
+    ],
+    "sock": [
+     -5.4,
+     1.8
+    ]
+   },
+   "ring_cmc_E": {
+    "kind": "Ein",
+    "pos": 8,
+    "col": [
+     -1.0,
+     -5.0
+    ],
+    "rib": [
+     -5.0,
+     1.0
+    ],
+    "sock": [
+     -9.0,
+     1.8
+    ]
+   },
+   "ring_pip_E": {
+    "kind": "Ein",
+    "pos": 9,
+    "col": [
+     -1.0,
+     -7.0
+    ],
+    "rib": [
+     -7.0,
+     1.0
+    ],
+    "sock": [
+     -12.6,
+     1.8
+    ]
+   },
+   "little_mcp_abd_E": {
+    "kind": "Ein",
+    "pos": 10,
+    "col": [
+     -1.0,
+     -9.0
+    ],
+    "rib": [
+     -9.0,
+     1.0
+    ],
+    "sock": [
+     -16.2,
+     1.8
+    ]
+   },
+   "little_mcp_flex_E": {
+    "kind": "Ein",
+    "pos": 11,
+    "col": [
+     -1.0,
+     -11.0
+    ],
+    "rib": [
+     -11.0,
+     1.0
+    ],
+    "sock": [
+     -19.8,
+     1.8
+    ]
+   },
+   "thumb_mcp_E": {
+    "kind": "Eout",
+    "pos": 0,
+    "col": [
+     -3.0,
+     11.0
+    ],
+    "rib": [
+     11.0,
+     3.0
+    ],
+    "sock": [
+     19.8,
+     5.4
+    ]
+   },
+   "thumb_ip_E": {
+    "kind": "Eout",
+    "pos": 1,
+    "col": [
+     -3.0,
+     9.0
+    ],
+    "rib": [
+     9.0,
+     3.0
+    ],
+    "sock": [
+     16.2,
+     5.4
+    ]
+   },
+   "index_pip_E": {
+    "kind": "Eout",
+    "pos": 2,
+    "col": [
+     -3.0,
+     7.0
+    ],
+    "rib": [
+     7.0,
+     3.0
+    ],
+    "sock": [
+     12.6,
+     5.4
+    ]
+   },
+   "index_mcp_flex_E": {
+    "kind": "Eout",
+    "pos": 3,
+    "col": [
+     -3.0,
+     5.0
+    ],
+    "rib": [
+     5.0,
+     3.0
+    ],
+    "sock": [
+     9.0,
+     5.4
+    ]
+   },
+   "middle_pip_E": {
+    "kind": "Eout",
+    "pos": 4,
+    "col": [
+     -3.0,
+     3.0
+    ],
+    "rib": [
+     3.0,
+     3.0
+    ],
+    "sock": [
+     5.4,
+     5.4
+    ]
+   },
+   "middle_mcp_flex_E": {
+    "kind": "Eout",
+    "pos": 5,
+    "col": [
+     -3.0,
+     1.0
+    ],
+    "rib": [
+     1.0,
+     3.0
+    ],
+    "sock": [
+     1.8,
+     5.4
+    ]
+   },
+   "ring_mcp_abd_E": {
+    "kind": "Eout",
+    "pos": 6,
+    "col": [
+     -3.0,
+     -1.0
+    ],
+    "rib": [
+     -1.0,
+     3.0
+    ],
+    "sock": [
+     -1.8,
+     5.4
+    ]
+   },
+   "ring_mcp_flex_E": {
+    "kind": "Eout",
+    "pos": 7,
+    "col": [
+     -3.0,
+     -3.0
+    ],
+    "rib": [
+     -3.0,
+     3.0
+    ],
+    "sock": [
+     -5.4,
+     5.4
+    ]
+   },
+   "little_dip_E": {
+    "kind": "Eout",
+    "pos": 8,
+    "col": [
+     -3.0,
+     -5.0
+    ],
+    "rib": [
+     -5.0,
+     3.0
+    ],
+    "sock": [
+     -9.0,
+     5.4
+    ]
+   },
+   "little_cmc_E": {
+    "kind": "Eout",
+    "pos": 9,
+    "col": [
+     -3.0,
+     -7.0
+    ],
+    "rib": [
+     -7.0,
+     3.0
+    ],
+    "sock": [
+     -12.6,
+     5.4
+    ]
+   },
+   "little_pip_E": {
+    "kind": "Eout",
+    "pos": 10,
+    "col": [
+     -3.0,
+     -9.0
+    ],
+    "rib": [
+     -9.0,
+     3.0
+    ],
+    "sock": [
+     -16.2,
+     5.4
+    ]
+   }
+  },
+  "socket_scale": 1.8,
+  "spring_socket_depth": 30.0
+ },
+ "hardware": {
+  "bearing_hand": {
+   "name": "682ZZ",
+   "d": 2.0,
+   "D": 5.0,
+   "B": 2.3
+  },
+  "bearing_wrist": {
+   "name": "683ZZ",
+   "d": 3.0,
+   "D": 7.0,
+   "B": 3.0
+  },
+  "motor": {
+   "name": "Waveshare DCGM-N20-12V-EN-200RPM",
+   "w": 12.0,
+   "h": 10.0,
+   "len": 34.5,
+   "shaft_r": 1.5,
+   "shaft_len": 9.5,
+   "boss_r": 2.0,
+   "screw_dx": 4.5
+  },
+  "drum_radius_mm": 4.0,
+  "pcb": {
+   "w": 70.0,
+   "l": 160.0,
+   "t": 1.6,
+   "y_front": -186.0,
+   "holes": [
+    [
+     4,
+     4
+    ],
+    [
+     156,
+     4
+    ],
+    [
+     4,
+     66
+    ],
+    [
+     156,
+     66
+    ]
+   ],
+   "max_h": 12.0
+  },
+  "z_pcb_top": -54.5,
+  "motor_slots": [
+   [
+    -24.0,
+    -200.0
+   ],
+   [
+    -24.0,
+    -228.0
+   ],
+   [
+    -24.0,
+    -256.0
+   ],
+   [
+    -24.0,
+    -284.0
+   ],
+   [
+    -24.0,
+    -312.0
+   ],
+   [
+    -24.0,
+    -340.0
+   ],
+   [
+    -8.0,
+    -200.0
+   ],
+   [
+    -8.0,
+    -228.0
+   ],
+   [
+    -8.0,
+    -256.0
+   ],
+   [
+    -8.0,
+    -284.0
+   ],
+   [
+    -8.0,
+    -312.0
+   ],
+   [
+    -8.0,
+    -340.0
+   ],
+   [
+    8.0,
+    -200.0
+   ],
+   [
+    8.0,
+    -228.0
+   ],
+   [
+    8.0,
+    -256.0
+   ],
+   [
+    8.0,
+    -284.0
+   ],
+   [
+    8.0,
+    -312.0
+   ],
+   [
+    8.0,
+    -340.0
+   ],
+   [
+    24.0,
+    -200.0
+   ],
+   [
+    24.0,
+    -228.0
+   ],
+   [
+    24.0,
+    -256.0
+   ],
+   [
+    24.0,
+    -284.0
+   ],
+   [
+    24.0,
+    -312.0
+   ],
+   [
+    24.0,
+    -340.0
+   ]
+  ],
+  "drum_heights": {
+   "zF": 0.19999999999999996,
+   "zE": 5.3,
+   "lower": {
+    "bot": -1.6,
+    "f1": -1.0,
+    "g": 1.4,
+    "top": 3.4
+   },
+   "upper": {
+    "bot": 3.5,
+    "f1": 4.1,
+    "g": 6.5,
+    "top": 8.299999999999999
+   }
+  },
+  "actuator_layout": {
+   "wrist_flex": {
+    "col": 3,
+    "row": 0,
+    "slot": 18,
+    "R": {
+     "role": "F",
+     "tray": 0,
+     "sub": 0,
+     "target": [
+      -23.4,
+      -9.0
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      23.4,
+      9.0
+     ],
+     "level": 3,
+     "dx": 1.6
+    }
+   },
+   "thumb_mcp": {
+    "col": 3,
+    "row": 1,
+    "slot": 19,
+    "R": {
+     "role": "F",
+     "tray": 0,
+     "sub": 1,
+     "target": [
+      16.2,
+      -5.4
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      19.8,
+      5.4
+     ],
+     "level": 4,
+     "dx": 1.6
+    }
+   },
+   "thumb_ip": {
+    "col": 3,
+    "row": 2,
+    "slot": 20,
+    "R": {
+     "role": "F",
+     "tray": 0,
+     "sub": 2,
+     "target": [
+      19.8,
+      -5.4
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      16.2,
+      5.4
+     ],
+     "level": 5,
+     "dx": 1.6
+    }
+   },
+   "thumb_cmc_flex": {
+    "col": 3,
+    "row": 3,
+    "slot": 21,
+    "R": {
+     "role": "F",
+     "tray": 1,
+     "sub": 0,
+     "target": [
+      16.2,
+      -1.8
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      16.2,
+      1.8
+     ],
+     "level": 0,
+     "dx": -1.6
+    }
+   },
+   "thumb_cmc_abd": {
+    "col": 3,
+    "row": 4,
+    "slot": 22,
+    "R": {
+     "role": "F",
+     "tray": 1,
+     "sub": 1,
+     "target": [
+      19.8,
+      -1.8
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      12.6,
+      1.8
+     ],
+     "level": 1,
+     "dx": -1.6
+    }
+   },
+   "wrist_dev": {
+    "col": 3,
+    "row": 5,
+    "slot": 23,
+    "R": {
+     "role": "F",
+     "tray": 1,
+     "sub": 2,
+     "target": [
+      27.0,
+      15.0
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      27.0,
+      19.4
+     ],
+     "level": 2,
+     "dx": -1.6
+    }
+   },
+   "middle_mcp_flex": {
+    "col": 2,
+    "row": 0,
+    "slot": 12,
+    "R": {
+     "role": "F",
+     "tray": 0,
+     "sub": 0,
+     "target": [
+      5.4,
+      -5.4
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      1.8,
+      5.4
+     ],
+     "level": 3,
+     "dx": 1.6
+    }
+   },
+   "index_pip": {
+    "col": 2,
+    "row": 1,
+    "slot": 13,
+    "R": {
+     "role": "F",
+     "tray": 0,
+     "sub": 1,
+     "target": [
+      9.0,
+      -5.4
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      12.6,
+      5.4
+     ],
+     "level": 4,
+     "dx": 1.6
+    }
+   },
+   "index_mcp_flex": {
+    "col": 2,
+    "row": 2,
+    "slot": 14,
+    "R": {
+     "role": "F",
+     "tray": 0,
+     "sub": 2,
+     "target": [
+      12.6,
+      -5.4
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      9.0,
+      5.4
+     ],
+     "level": 5,
+     "dx": 1.6
+    }
+   },
+   "middle_dip": {
+    "col": 2,
+    "row": 3,
+    "slot": 15,
+    "R": {
+     "role": "F",
+     "tray": 1,
+     "sub": 0,
+     "target": [
+      5.4,
+      -1.8
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      -1.8,
+      1.8
+     ],
+     "level": 0,
+     "dx": -1.6
+    }
+   },
+   "index_mcp_abd": {
+    "col": 2,
+    "row": 4,
+    "slot": 16,
+    "R": {
+     "role": "F",
+     "tray": 1,
+     "sub": 1,
+     "target": [
+      9.0,
+      -1.8
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      9.0,
+      1.8
+     ],
+     "level": 1,
+     "dx": -1.6
+    }
+   },
+   "index_dip": {
+    "col": 2,
+    "row": 5,
+    "slot": 17,
+    "R": {
+     "role": "F",
+     "tray": 1,
+     "sub": 2,
+     "target": [
+      12.6,
+      -1.8
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      5.4,
+      1.8
+     ],
+     "level": 2,
+     "dx": -1.6
+    }
+   },
+   "ring_mcp_abd": {
+    "col": 1,
+    "row": 0,
+    "slot": 6,
+    "R": {
+     "role": "F",
+     "tray": 0,
+     "sub": 0,
+     "target": [
+      -5.4,
+      -5.4
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      -1.8,
+      5.4
+     ],
+     "level": 3,
+     "dx": 1.6
+    }
+   },
+   "ring_mcp_flex": {
+    "col": 1,
+    "row": 1,
+    "slot": 7,
+    "R": {
+     "role": "F",
+     "tray": 0,
+     "sub": 1,
+     "target": [
+      -1.8,
+      -5.4
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      -5.4,
+      5.4
+     ],
+     "level": 4,
+     "dx": 1.6
+    }
+   },
+   "middle_pip": {
+    "col": 1,
+    "row": 2,
+    "slot": 8,
+    "R": {
+     "role": "F",
+     "tray": 0,
+     "sub": 2,
+     "target": [
+      1.8,
+      -5.4
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      5.4,
+      5.4
+     ],
+     "level": 5,
+     "dx": 1.6
+    }
+   },
+   "ring_cmc": {
+    "col": 1,
+    "row": 3,
+    "slot": 9,
+    "R": {
+     "role": "F",
+     "tray": 1,
+     "sub": 0,
+     "target": [
+      -5.4,
+      -1.8
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      -9.0,
+      1.8
+     ],
+     "level": 0,
+     "dx": -1.6
+    }
+   },
+   "ring_dip": {
+    "col": 1,
+    "row": 4,
+    "slot": 10,
+    "R": {
+     "role": "F",
+     "tray": 1,
+     "sub": 1,
+     "target": [
+      -1.8,
+      -1.8
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      -5.4,
+      1.8
+     ],
+     "level": 1,
+     "dx": -1.6
+    }
+   },
+   "middle_mcp_abd": {
+    "col": 1,
+    "row": 5,
+    "slot": 11,
+    "R": {
+     "role": "F",
+     "tray": 1,
+     "sub": 2,
+     "target": [
+      1.8,
+      -1.8
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      1.8,
+      1.8
+     ],
+     "level": 2,
+     "dx": -1.6
+    }
+   },
+   "little_pip": {
+    "col": 0,
+    "row": 0,
+    "slot": 0,
+    "R": {
+     "role": "F",
+     "tray": 0,
+     "sub": 0,
+     "target": [
+      -16.2,
+      -5.4
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      -16.2,
+      5.4
+     ],
+     "level": 3,
+     "dx": 1.6
+    }
+   },
+   "little_cmc": {
+    "col": 0,
+    "row": 1,
+    "slot": 1,
+    "R": {
+     "role": "F",
+     "tray": 0,
+     "sub": 1,
+     "target": [
+      -12.6,
+      -5.4
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      -12.6,
+      5.4
+     ],
+     "level": 4,
+     "dx": 1.6
+    }
+   },
+   "little_dip": {
+    "col": 0,
+    "row": 2,
+    "slot": 2,
+    "R": {
+     "role": "F",
+     "tray": 0,
+     "sub": 2,
+     "target": [
+      -9.0,
+      -5.4
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      -9.0,
+      5.4
+     ],
+     "level": 5,
+     "dx": 1.6
+    }
+   },
+   "little_mcp_abd": {
+    "col": 0,
+    "row": 3,
+    "slot": 3,
+    "R": {
+     "role": "F",
+     "tray": 1,
+     "sub": 0,
+     "target": [
+      -16.2,
+      -1.8
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      -16.2,
+      1.8
+     ],
+     "level": 0,
+     "dx": -1.6
+    }
+   },
+   "little_mcp_flex": {
+    "col": 0,
+    "row": 4,
+    "slot": 4,
+    "R": {
+     "role": "F",
+     "tray": 1,
+     "sub": 1,
+     "target": [
+      -12.6,
+      -1.8
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      -19.8,
+      1.8
+     ],
+     "level": 1,
+     "dx": -1.6
+    }
+   },
+   "ring_pip": {
+    "col": 0,
+    "row": 5,
+    "slot": 5,
+    "R": {
+     "role": "F",
+     "tray": 1,
+     "sub": 2,
+     "target": [
+      -9.0,
+      -1.8
+     ]
+    },
+    "L": {
+     "role": "E",
+     "target": [
+      -12.6,
+      1.8
+     ],
+     "level": 2,
+     "dx": -1.6
+    }
+   }
+  }
  }
 }

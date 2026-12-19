@@ -1,0 +1,1106 @@
+[
+ {
+  "n": 1,
+  "title": "Print and check fits",
+  "items": [
+   {
+    "part": "fit_coupon",
+    "comp": null
+   }
+  ],
+  "note": "Print cad/ops/fit_coupon. A 682ZZ should press into one of the four pockets by thumb pressure and a 2 mm pin should press into one of the bores; set BRG_FIT / PRESS in cad/generate.py from the one that fits."
+ },
+ {
+  "n": 2,
+  "title": "Motor deck: press 24 N20 motors into the deck and screw them (2 x M1.6 x 4 each)",
+  "items": [
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_01",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_02",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_03",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_04",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_05",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_06",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_07",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_08",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_09",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_10",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_11",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_12",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_13",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_14",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_15",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_16",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_17",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_18",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_19",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_20",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_21",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_22",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_23",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   },
+   {
+    "part": "hw_n20_motor",
+    "comp": "motor_24",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 30
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 3,
+  "title": "Drums: lower half on each D shaft, flexor tied and wound; upper half on the hub, extensor tied",
+  "items": [
+   {
+    "part": "drum_lower",
+    "comp": "drumL_01",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_02",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_03",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_04",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_05",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_06",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_07",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_08",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_09",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_10",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_11",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_12",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_13",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_14",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_15",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_16",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_17",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_18",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_19",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_20",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_21",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_22",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_23",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_lower",
+    "comp": "drumL_24",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 20
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_01",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_02",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_03",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_04",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_05",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_06",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_07",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_08",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_09",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_10",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_11",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_12",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_13",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_14",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_15",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_16",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_17",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_18",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_19",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_20",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_21",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_22",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_23",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   },
+   {
+    "part": "drum_upper",
+    "comp": "drumU_24",
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "dist": 28
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 4,
+  "title": "Controller: HandCtl PCB on four M3 posts, motor cables to J1-J24",
+  "items": [
+   {
+    "part": "hw_handctl_pcb",
+    "comp": "pcb",
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "dist": 40
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 5,
+  "title": "Forearm mount: extensor springs into the spring sockets, mount bolted to the frame end plate (4 x M3 x 12 into heat-set inserts)",
+  "items": [
+   {
+    "part": "forearm_mount",
+    "comp": "forearm",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 40
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 6,
+  "title": "Deviation hinge: 683ZZ into the two forearm tines; carpal lugs between the tines; 3 x 8 half pins pressed through each bearing into the carpal lugs",
+  "items": [
+   {
+    "part": "carpal",
+    "comp": "carpal",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 30
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 7,
+  "title": "Flexion hinge: 683ZZ into the two carpal tines; palm lugs between them; 3 x 8 half pins pressed through each bearing into the palm lugs",
+  "items": [
+   {
+    "part": "palm",
+    "comp": "palm",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 40
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 8,
+  "title": "Ring and little metacarpals: 682ZZ into the palm clevis ears, tongue in, 2 x 12 pin",
+  "items": [
+   {
+    "part": "ring_mc",
+    "comp": "ring_mc",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   },
+   {
+    "part": "little_mc",
+    "comp": "little_mc",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 9,
+  "title": "Index finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over the cross (two 2 x 5 half pins), then middle and distal phalanges (2 x 12 pins)",
+  "items": [
+   {
+    "part": "cross_mcp",
+    "comp": "index_cross",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 15
+   },
+   {
+    "part": "index_pp",
+    "comp": "index_pp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   },
+   {
+    "part": "index_mp",
+    "comp": "index_mp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   },
+   {
+    "part": "index_dp",
+    "comp": "index_dp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 10,
+  "title": "Middle finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over the cross (two 2 x 5 half pins), then middle and distal phalanges (2 x 12 pins)",
+  "items": [
+   {
+    "part": "cross_mcp",
+    "comp": "middle_cross",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 15
+   },
+   {
+    "part": "middle_pp",
+    "comp": "middle_pp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   },
+   {
+    "part": "middle_mp",
+    "comp": "middle_mp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   },
+   {
+    "part": "middle_dp",
+    "comp": "middle_dp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 11,
+  "title": "Ring finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over the cross (two 2 x 5 half pins), then middle and distal phalanges (2 x 12 pins)",
+  "items": [
+   {
+    "part": "cross_mcp",
+    "comp": "ring_cross",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 15
+   },
+   {
+    "part": "ring_pp",
+    "comp": "ring_pp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   },
+   {
+    "part": "ring_mp",
+    "comp": "ring_mp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   },
+   {
+    "part": "ring_dp",
+    "comp": "ring_dp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 12,
+  "title": "Little finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over the cross (two 2 x 5 half pins), then middle and distal phalanges (2 x 12 pins)",
+  "items": [
+   {
+    "part": "cross_mcp",
+    "comp": "little_cross",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 15
+   },
+   {
+    "part": "little_pp",
+    "comp": "little_pp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   },
+   {
+    "part": "little_mp",
+    "comp": "little_mp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   },
+   {
+    "part": "little_dp",
+    "comp": "little_dp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 13,
+  "title": "Thumb: base post into the palm socket (M3 set screw), cross, metacarpal, phalanges",
+  "items": [
+   {
+    "part": "thumb_base",
+    "comp": "thumb_base",
+    "dir": [
+     0,
+     -1,
+     0
+    ],
+    "dist": 30
+   },
+   {
+    "part": "cross_mcp",
+    "comp": "thumb_cross",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 15
+   },
+   {
+    "part": "thumb_mc",
+    "comp": "thumb_mc",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   },
+   {
+    "part": "thumb_pp",
+    "comp": "thumb_pp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   },
+   {
+    "part": "thumb_dp",
+    "comp": "thumb_dp",
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "dist": 25
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 14,
+  "title": "Tendons: thread each from its anchor pocket back through the link channels, palm fan, flexion ribbon, carpal and wrist column to its mount socket (ring / little through their short CMC sheath); crimp at the anchor; forearm sheath over the line from the socket to the drum stop",
+  "items": [
+   {
+    "routes": "tendons"
+   },
+   {
+    "routes": "sheaths"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "n": 15,
+  "title": "Pretension: with the hand homed straight, turn each upper drum half until the extensor spring is compressed 11.5 mm (it then never goes slack: the worst loop shortening is 9.7 mm, the worst lengthening takes it to 19.1 mm of its 20.2 mm travel), tighten its two M2 clamp screws",
+  "items": [],
+  "note": ""
+ }
+]

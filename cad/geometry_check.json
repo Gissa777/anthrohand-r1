@@ -1,0 +1,124 @@
+{
+ "walls": {
+  "palm": {
+   "n_thin": 0,
+   "worst": []
+  },
+  "carpal": {
+   "n_thin": 0,
+   "worst": []
+  },
+  "forearm_mount": {
+   "n_thin": 0,
+   "worst": []
+  }
+ },
+ "breakout": {
+  "palm": {
+   "n_open": 3,
+   "worst": [
+    [
+     0.167,
+     "Ch_little_mcp_abd_F_15",
+     [
+      -25.5,
+      23.5,
+      -10.1
+     ]
+    ],
+    [
+     0.167,
+     "Ch_thumb_ip_F_3",
+     [
+      11.1,
+      5.9,
+      -3.1
+     ]
+    ],
+    [
+     0.083,
+     "Ch_thumb_cmc_flex_F_3",
+     [
+      9.1,
+      6.0,
+      -1.1
+     ]
+    ]
+   ],
+   "exits_mm": [
+    [
+     1.1,
+     "thumb_ip_F"
+    ],
+    [
+     0.8,
+     "thumb_mcp_F"
+    ]
+   ]
+  },
+  "carpal": {
+   "n_open": 2,
+   "worst": [
+    [
+     0.083,
+     "Ch_thumb_ip_E_16",
+     [
+      14.8,
+      30.0,
+      19.7
+     ]
+    ],
+    [
+     0.083,
+     "Ch_wrist_flex_E_21",
+     [
+      -17.5,
+      32.0,
+      8.0
+     ]
+    ]
+   ],
+   "exits_mm": []
+  },
+  "forearm_mount": {
+   "n_open": 0,
+   "worst": [],
+   "exits_mm": []
+  }
+ },
+ "sweep": {
+  "carpal~forearm": {
+   "overlap_points": 0,
+   "at": null,
+   "approx_mm3": 0.0
+  },
+  "palm~carpal": {
+   "overlap_points": 0,
+   "at": null,
+   "approx_mm3": 0.0
+  },
+  "thumb_base~carpal": {
+   "overlap_points": 0,
+   "at": null,
+   "approx_mm3": 0.0
+  },
+  "palm~forearm": {
+   "overlap_points": 0,
+   "at": null,
+   "approx_mm3": 0.0
+  },
+  "thumb_base~forearm": {
+   "overlap_points": 0,
+   "at": null,
+   "approx_mm3": 0.0
+  }
+ },
+ "sweep_thumb": {
+  "thumb_base~palm": {
+   "overlap_points": 0,
+   "at": null,
+   "approx_mm3": 0.0
+  }
+ },
+ "spans": []
+}
