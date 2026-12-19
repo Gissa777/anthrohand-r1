@@ -117,6 +117,7 @@ Chudware's `ecad_autoroute` was run again on 2026-12-19 (Chudware 86b1e1c81):
 | F.Cu, B.Cu (In1 = GND plane, In2 = VM + 3V3) | 0.25 mm | 241 | 293 |
 | F.Cu, B.Cu | 0.20 mm | 245 | 271 |
 | F.Cu, In2.Cu, B.Cu | 0.25 mm | 283 | 230 |
+| F.Cu, In2.Cu, B.Cu, /VM skipped (Chudware b554fb5a1, with #431 and #433 fixed) | 0.25 mm | 286 / 307 | 226; no DRC removals, all failures congested |
 
 - **Every run drops /VM.** The router overlaps a VM stitch track with another net, then removes all 102 VM pad connections (Chudware #436).
 - **Other router limits:** Chudware #431 (wrong "blocked" verdict; `skip_nets` ignores pour nets) and #433 (no neck-down of wide tracks at 0.65 mm pads).
