@@ -11,9 +11,9 @@ The board is built to [../CONTRACT.md](../CONTRACT.md): 160 × 70 mm, 4 layers, 
 | Schematic (`gen_schematic.py` → `handctl.kicad_sch`) | Done. 291 parts. KiCad ERC: **0 violations**. Chudware ERC: 0 errors. Chudware lint: clean. |
 | Placement, stackup and planes (`gen_layout.py`, then Chudware) | Done. KiCad DRC: 0 courtyard overlaps. All parts inside the 160 × 70 outline (USB-C and XT30 mouths overhang the edge on purpose). The 24 JST ZH motor connectors were swapped in, placed and rotated in Chudware (`ecad_update_from_sch`, `apply_ascii_edits`). The bottom row is at 0°, the top row at 180°. |
 | Routing | **Not done.** Read [Routing](#routing) before ordering. |
-| BOM and CPL, JLCPCB format (Chudware `ecad_export` → `fab/handctl-bom.csv`, `fab/handctl-cpl.csv`) | Done. 287 placed parts, an LCSC number on every line. The BOM has 74 lines, because Chudware groups parts by value (Chudware #423). |
+| BOM and CPL, JLCPCB format (Chudware `ecad_export` → `fab/handctl-bom.csv`, `fab/handctl-cpl.csv`) | Done. 287 placed parts, an LCSC number on every line. 49 BOM lines, one per LCSC part. |
 | Gerbers and drill | **Not exported on purpose.** An unrouted board must not be ordered. |
-| `handctl.step` | Chudware `ecad_to_3d(engine="native")` builds the drilled board plus one envelope box per component (288 bodies). KiCad's own models are not installed here (Chudware #424). |
+| `handctl.step` | Chudware `ecad_to_3d` builds the drilled board plus one envelope box per component (288 bodies). KiCad's own 3D models are not installed here, so it falls back to its native build. |
 
 Regenerate everything with:
 
@@ -26,7 +26,8 @@ Then, in Chudware:
 - `ecad_update_from_sch(pcb, sch, net_names="kicad")` builds the footprints and net bindings from the schematic, with KiCad's `/NET` names, so schematic parity is clean.
 - `ecad_run_drc` checks the board.
 - `ecad_export(kind="bom"|"cpl", opts={"format":"jlcpcb"}, path="fab/")` writes the assembly files.
-- `ecad_to_3d(engine="native")` writes `handctl.step`.
+- `ecad_fill_zones` refills the pours after any part moves.
+- `ecad_to_3d` writes `handctl.step`.
 
 `gen_layout.py` sets the stackup, the outline, the design rules and the zones, and places every part.
 
@@ -137,7 +138,7 @@ Re-export the BOM and CPL with Chudware if any part moved.
 
 - **unconnected_items 499:** expected, because the board is unrouted.
 - **silkscreen warnings (overlap, over copper, edge):** cosmetic. JLC clips silk from exposed copper. Passive references are hidden on purpose, since the CPL carries them.
-- **footprint_symbol_field_mismatch 24:** the J_M footprints that Chudware re-added lack the `LCSC` field (Chudware #422). The BOM still carries C495631, because it reads the field from the schematic.
+- **footprint_symbol_field_mismatch 24:** the J_M footprints that Chudware re-added lack a real KiCad `LCSC` property. Chudware stores the value only in its own `Chudware.Fields` property (Chudware #422, reopened). The BOM still carries C495631, because it reads the field from the schematic.
 - **net_conflict:** 0, now that the board is synced with `net_names="kicad"`.
 - **isolated_copper 1:** a VM pour sliver on In2 at the bottom-left of the channel band. It disappears once the GND/VM fanout vias exist.
 
