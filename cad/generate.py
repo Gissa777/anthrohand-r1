@@ -1208,8 +1208,25 @@ FRONT = {"A": 24.0, "B": 24.0, "C": 22.0, "lead": 4.0}
 STOP_Y = (6.5, 11.0)              # drum sheath stop: socket mouth / sheath end, from the drum centre
 Y_A0 = Y_BACK - FRONT["lead"] - FRONT["C"] - FRONT["B"] - FRONT["A"]
 ROWS = [Y_A0 - STOP_Y[1] - ROW_PITCH * i for i in range(6)]
-PCB = {"w": 70.0, "l": 160.0, "t": 1.6, "y_front": ROWS[0] + 14.0, "holes": ((4, 4), (156, 4), (4, 66), (156, 66)),
+PCB = {"w": 70.0, "l": 160.0, "t": 1.6, "y_front": None, "holes": ((4, 4), (156, 4), (4, 66), (156, 66)),
        "max_h": 12.0}
+PCB_POST_R = 3.2
+COMB_R = SH_R + 0.2      # comb hole / slot end radius: 2.0 mm sheath, 0.2 mm clearance
+
+
+def _pcb_y_front():
+    """Board position along the arm: the nearest to the first motor row at which every mounting post
+    (x = +-31, under the outer motor columns) keeps 1 mm from every motor's encoder board."""
+    clear = MOTOR["h"] / 2 + 1.0 + PCB_POST_R + 1.0
+    base = ROWS[0] + 14.0
+    for k in range(400):
+        for yf in (base + 0.5 * k, base - 0.5 * k):
+            if all(abs(yf - hx - r) >= clear for hx, _ in PCB["holes"] for r in ROWS):
+                return yf
+    raise ValueError("no PCB position clears the motors")
+
+
+PCB["y_front"] = _pcb_y_front()
 
 
 def motor_slots():
@@ -2129,7 +2146,7 @@ def build_forearm_frame(sheath_pts):
     for k, (hx_, hy_) in enumerate(PCB["holes"]):
         x = -PCB["w"] / 2 + hy_
         y = PCB["y_front"] - hx_
-        p.cyl("PcbPost%d" % (k + 1), (x, y, (z_pcb_top + zt - t) / 2), "+z", 3.2, zt - t - z_pcb_top + 0.01)
+        p.cyl("PcbPost%d" % (k + 1), (x, y, (z_pcb_top + zt - t + 0.5) / 2), "+z", PCB_POST_R, zt - t + 0.5 - z_pcb_top)
         p.box("PostRib%d" % (k + 1), (min(x, math.copysign(DECK["x"] - 1, x)), max(x, math.copysign(DECK["x"] - 1, x))),
               (y - 1.2, y + 1.2), (z_pcb_top, zt - t))
     dz = drum_z()
@@ -2174,8 +2191,27 @@ def build_forearm_frame(sheath_pts):
                     SH_CH_R)
             channel(p, "Line%s%02d" % (side, b["slot"]), add(f["mouth"], [0, -0.6, 0]), add(f["mouth"], [0, 2.0, 0]))
     for i, yc in enumerate(combs):
-        for name, q in comb_q[i].items():
-            p.cyl("Comb%dHole_%s" % (i + 1, name), (q[0], yc, q[2]), "+y", SH_R + 0.3, 3.2, "cut")
+        # sheaths stacked in one column (2.2 mm pitch) share a slot; separate holes would merge
+        cols = {}
+        for name, q in sorted(comb_q[i].items()):
+            cols.setdefault(round(q[0], 2), []).append((q[2], name))
+        for x, zs in sorted(cols.items()):
+            zs.sort()
+            runs, run = [], [zs[0]]
+            for z in zs[1:]:
+                if z[0] - run[-1][0] < 2 * COMB_R + 0.8:
+                    run.append(z)
+                else:
+                    runs.append(run)
+                    run = [z]
+            runs.append(run)
+            for run in runs:
+                tag = run[0][1] if len(run) == 1 else "%s_to_%s" % (run[0][1], run[-1][1])
+                for z, name in (run if len(run) == 1 else (run[0], run[-1])):
+                    p.cyl("Comb%dHole_%s" % (i + 1, name), (x, yc, z), "+y", COMB_R, 3.2, "cut")
+                if len(run) > 1:
+                    p.box("Comb%dSlot_%s" % (i + 1, tag), (x - COMB_R + 0.1, x + COMB_R - 0.1), (yc - 1.6, yc + 1.6),
+                          (run[0][0], run[-1][0]), "cut")
     for name, pts in sorted(sheath_pts.items()):
         q = pts[-1]
         p.cyl("EndHole_%s" % name, (q[0], y_end - END_T / 2, q[2]), "+y", SH_R + 0.25, END_T + 2, "cut")
