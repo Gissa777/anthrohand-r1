@@ -533,7 +533,7 @@ def _samples(f):
     return pts
 
 
-CUT_PRUNE = {"palm": ("ThumbBaseSeat",)}   # slab cuts whose rods may miss the part (or only graze it)
+CUT_PRUNE = {"palm": ("ThumbBaseSeat",), "forearm_mount": ("CarpalLugClear",)}   # slab cuts whose rods may miss the part (or only graze it)
 
 
 def prune_empty_cuts(name, prefixes, n=60000, frac=0.005):
@@ -1123,7 +1123,8 @@ KYM = (KY1 + KY2) / 2
 WRIST_SOCK = {"F": (-23.4, -9.0), "E": (23.4, 9.0)}   # outside the socket grid
 SPRING_R = 1.4          # extensor spring socket (2.5 OD spring)
 FLANGE = {"x": 26.0, "z": 21.0, "t": 4.0}
-DEV_SOCK = {"F": (27.0, 15.0), "E": (27.0, 19.4)}   # both radial, above the grid
+DEV_SOCK = {"F": (27.0, 14.4), "E": (27.0, 18.4)}   # both radial, above the grid; E keeps 1.2 mm under the top face
+M3_BOLT = (FLANGE["x"] - 4.0, FLANGE["z"] - 4.0)   # mount-to-frame bolt pattern (mount holes = frame inserts)
 WSLOT = {}       # "joint_role" -> wrist slot geometry
 FA = {}          # actuator joint -> forearm drum slot and line slots
 HAND_SHEATHS = []
@@ -1594,7 +1595,7 @@ def build_forearm_mount():
     cut_funnels(p)
     for sx in (-1, 1):
         for sz in (-1, 1):
-            p.cyl("M3Hole_%d_%d" % (sx, sz), (sx * (bx - 4.0), Y_BACK + 6.0, sz * (FLANGE["z"] - 4.0)), "+y", 1.7,
+            p.cyl("M3Hole_%d_%d" % (sx, sz), (sx * M3_BOLT[0], Y_BACK + 6.0, sz * M3_BOLT[1]), "+y", 1.7,
                   13.0, "cut")
     PARTS[p.name] = p
     return p
@@ -1622,6 +1623,7 @@ PALM_STOPS = {}       # key -> (stop, sheath direction): palm sheath stops (ring
 PALM_STOP_X = {"ring": -8.5, "little": -24.0}
 
 
+FUNNEL_RUN = 0.1 / 0.7    # the 45-degree lip runs on to r CH_R - 0.1, crossing the bore wall instead of meeting it tangent
 FUNNELS = {}          # part -> list of (label, face point, inward unit vector)
 
 
@@ -1633,7 +1635,7 @@ def cut_funnels(p):
     """45-degree countersink at every guide hole where a free tendon span starts (the span swings with
     the joint; the lip keeps the bend off a sharp edge)."""
     for label, face, u in FUNNELS.get(p.name, []):
-        p.cone("Funnel_" + label, add(face, u, -0.3), add(face, u, 0.7), 1.3, CH_R, "cut")
+        p.cone("Funnel_" + label, add(face, u, -0.3), add(face, u, 0.7 + FUNNEL_RUN), 1.3, CH_R - 0.1, "cut")
 
 
 def bare(part, label, pts):
@@ -2081,7 +2083,7 @@ def extend_thumb_guides():
     for key, (start, entry) in sorted(THUMB_EXT.items()):
         if start[1] < entry[1] - 0.2:
             channel(p, "RadialGuide_" + key, add(start, [0, -0.5, 0]), add(entry, [0, 1.0, 0]))
-        p.cone("Funnel_" + key, add(start, [0, -0.3, 0]), add(start, [0, 0.7, 0]), 1.3, CH_R, "cut")
+        p.cone("Funnel_" + key, add(start, [0, -0.3, 0]), add(start, [0, 0.7 + FUNNEL_RUN, 0]), 1.3, CH_R - 0.1, "cut")
 
 
 def tendon_chains(name, joint, role, chains):
@@ -2138,8 +2140,18 @@ def build_forearm_frame(sheath_pts):
         p.box("StopL%02d" % b["slot"], (x - DRUM_R - 2.4, x - DRUM_R + 2.4), (y + STOP_Y[0], y + STOP_Y[1]),
               (zt - 0.1, dz["zE"] + 2.6))
     combs = comb_stations()
+    comb_q = []      # per comb station: the sheath points it holds (those above the deck)
+    for yc in combs:
+        qs = {}
+        for name, pts in sorted(sheath_pts.items()):
+            q = min(pts, key=lambda v: abs(v[1] - yc))
+            if abs(q[1] - yc) < 1.01 and q[2] - SH_R - 0.3 > zt + 0.8:
+                qs[name] = q
+        comb_q.append(qs)
     for i, yc in enumerate(combs):
-        p.box("Comb%d" % (i + 1), (-DECK["x"] + 2.4, DECK["x"] - 2.4), (yc - 1.5, yc + 1.5), (zt - 0.1, 20.0))
+        # tall enough to hold its highest sheath with 1.5 mm of material over the hole
+        top = max([20.0] + [q[2] + SH_R + 0.3 + 1.5 for q in comb_q[i].values()])
+        p.box("Comb%d" % (i + 1), (-DECK["x"] + 2.4, DECK["x"] - 2.4), (yc - 1.5, yc + 1.5), (zt - 0.1, top))
     # hardware seated on the frame: motors under the deck (shaft up through it), split drums on the
     # shafts, the controller under the motors
     dzz = drum_z()
@@ -2162,16 +2174,14 @@ def build_forearm_frame(sheath_pts):
                     SH_CH_R)
             channel(p, "Line%s%02d" % (side, b["slot"]), add(f["mouth"], [0, -0.6, 0]), add(f["mouth"], [0, 2.0, 0]))
     for i, yc in enumerate(combs):
-        for name, pts in sorted(sheath_pts.items()):
-            q = min(pts, key=lambda v: abs(v[1] - yc))
-            if abs(q[1] - yc) < 1.01:
-                p.cyl("Comb%dHole_%s" % (i + 1, name), (q[0], yc, q[2]), "+y", SH_R + 0.3, 3.2, "cut")
+        for name, q in comb_q[i].items():
+            p.cyl("Comb%dHole_%s" % (i + 1, name), (q[0], yc, q[2]), "+y", SH_R + 0.3, 3.2, "cut")
     for name, pts in sorted(sheath_pts.items()):
         q = pts[-1]
         p.cyl("EndHole_%s" % name, (q[0], y_end - END_T / 2, q[2]), "+y", SH_R + 0.25, END_T + 2, "cut")
     for sx in (-1, 1):
         for sz in (-1, 1):
-            p.cyl("M3Insert_%d_%d" % (sx, sz), (sx * (FLANGE["x"] - 4.0), y_end - 2.7, sz * (FLANGE["z"] - 4.0)), "+y",
+            p.cyl("M3Insert_%d_%d" % (sx, sz), (sx * M3_BOLT[0], y_end - 2.7, sz * M3_BOLT[1]), "+y",
                   2.0, 5.4, "cut")
     for k, (hx_, hy_) in enumerate(PCB["holes"]):
         x = -PCB["w"] / 2 + hy_
