@@ -513,7 +513,9 @@ def build_digit(d):
     yc = a + 2.0
     uloop = u_loop(yc, h0)
     for z, tag in ((-1, "Flexor"), (1, "Extensor")):
-        channel(p, "Own%s" % tag, (0, a - 1, z * h0), (0, yc, z * h0))
+        # ext: overlap the first loop segment instead of meeting its end face flush (a zero-thickness
+        # edge that no mesh export accepts)
+        channel(p, "Own%s" % tag, (0, a - 1, z * h0), (0, yc, z * h0), ext=0.3)
     for i in range(len(uloop) - 1):
         channel(p, "OwnLoop%02d" % (i + 1), (0,) + uloop[i], (0,) + uloop[i + 1], ext=0.15)
     p.box("LoopCrimpPocket", (-W / 2 - 0.6, 0), (yc + h0 - 1.15, yc + h0 + 1.15), (-1.6, 1.6), "cut")
