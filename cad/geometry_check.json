@@ -15,60 +15,42 @@
  },
  "breakout": {
   "palm": {
-   "n_open": 3,
-   "worst": [
+   "n_open": 0,
+   "worst": [],
+   "exits_mm": [
     [
-     0.167,
-     "Ch_little_mcp_abd_F_15",
-     [
-      -25.5,
-      23.5,
-      -10.1
-     ]
+     0.9,
+     "little_pip_F"
     ],
     [
-     0.167,
-     "Ch_thumb_ip_F_3",
-     [
-      11.1,
-      5.9,
-      -3.1
-     ]
+     0.7,
+     "ring_mcp_abd_F"
     ],
     [
-     0.083,
-     "Ch_thumb_cmc_flex_F_3",
-     [
-      9.1,
-      6.0,
-      -1.1
-     ]
+     0.7,
+     "ring_dip_E"
+    ],
+    [
+     0.7,
+     "little_pip_E"
+    ],
+    [
+     0.7,
+     "little_mcp_flex_F"
+    ],
+    [
+     0.7,
+     "little_mcp_abd_F"
+    ],
+    [
+     0.7,
+     "little_mcp_abd_E"
     ]
-   ],
-   "exits_mm": []
+   ]
   },
   "carpal": {
-   "n_open": 2,
-   "worst": [
-    [
-     0.083,
-     "Ch_thumb_ip_E_16",
-     [
-      14.8,
-      30.0,
-      19.7
-     ]
-    ],
-    [
-     0.083,
-     "Ch_wrist_flex_E_21",
-     [
-      -17.5,
-      32.0,
-      8.0
-     ]
-    ]
-   ],
+   "n_open": 0,
+   "worst": [],
    "exits_mm": []
   },
   "forearm_mount": {

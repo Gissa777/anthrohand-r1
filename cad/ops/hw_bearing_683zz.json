@@ -1,1 +1,1 @@
-[{"op":"add_feature","feature":{"type":"cylinder","name":"Outer","params":{"radius":3.5,"height":3},"at":[0,0,0]}},{"op":"add_feature","feature":{"type":"cylinder","name":"Bore","params":{"radius":1.5,"height":4},"at":[0,0,0],"mode":"cut"}}]
+[{"op":"add_feature","feature":{"type":"cylinder","name":"Outer","params":{"radius":3.5,"height":3},"at":[0,0,0],"redundant":"keep"}},{"op":"add_feature","feature":{"type":"cylinder","name":"Bore","params":{"radius":1.5,"height":4},"at":[0,0,0],"mode":"cut"}}]

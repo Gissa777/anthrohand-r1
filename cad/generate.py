@@ -163,6 +163,7 @@ ABD_ANCHOR = (2.2, 2.3)   # abduction tendon holes through the cross: (x, z) in 
 LINE_R = 0.2          # tendon radius for routing/clearance
 CH_R = 0.6            # tendon channel radius (1.2 mm prints ~1.0-1.1 in FDM; ream with a 1.0 drill)
 SH_R = 1.0            # sheath outer radius (2 mm PTFE)
+GUIDE_R = CH_R + 0.1  # head guide bore: a channel tube ends inside it without its wall running tangent
 SH_CH_R = 1.2         # sheath channel radius (2.4 mm)
 SH_BOSS_R = 2.1       # tunnel wall around a sheath channel
 POCKET_R = 1.1        # crimp-sleeve pocket radius at each tendon anchor
@@ -293,6 +294,32 @@ class Part:
         self._f("cylinder", label, {"radius": round(r, 4), "height": round(h + 2 * ext, 4)},
                 add(p0, u, -ext), u, mode, centered=False)
 
+    def pipe(self, label, ents, r, mode="boss"):
+        """Circle of radius r swept along a 3D path of lines and tangent arcs (smooth_path entities):
+        a sketch3d path, a datum plane square to the path at its start, the circle on it, the sweep.
+        Refs name earlier ops as "@<name>"; dump() turns them into batch indices."""
+        es = []
+        for i, e in enumerate(ents):
+            if e[0] == "line":
+                es.append({"id": "e%d" % (i + 1), "type": "line", "construction": False, "p1": e[1], "p2": e[2]})
+            else:
+                es.append({"id": "e%d" % (i + 1), "type": "arc", "construction": False, "p1": e[1], "pm": e[2],
+                           "p2": e[3]})
+        t0 = r3(norm(sub(ents[0][2], ents[0][1])), 6)
+        self.ops.append({"op": "add_feature", "feature": {"type": "sketch3d", "name": label + "_Path",
+                                                          "params": {"entities": es, "constraints": []}}})
+        self.ops.append({"op": "add_feature", "feature": {"type": "plane", "name": label + "_Plane",
+                         "params": {"method": "point_normal", "origin": list(ents[0][1]), "normal": t0}}})
+        self.ops.append({"op": "add_feature", "feature": {"type": "sketch", "name": label + "_Profile",
+                         "params": {"entities": [{"id": "e1", "type": "circle", "construction": False,
+                                                  "center": [0.0, 0.0], "radius": round(r, 4)}],
+                                    "constraints": []},
+                         "refs": {"plane": "@" + label + "_Plane"}}})
+        self.ops.append({"op": "add_feature", "feature": {"type": "sweep", "name": label,
+                         "params": {"mode": mode, "merge": True},
+                         "refs": {"profile": [{"kind": "region", "sketch": "@" + label + "_Profile"}],
+                                  "path": "@" + label + "_Path"}}})
+
     # --- bearing seats -----------------------------------------------------------
     def bearing_pocket(self, label, face_c, outward, brg):
         """Pocket for a bearing whose inner face is flush with face_c, opening toward the joint;
@@ -392,8 +419,189 @@ class Part:
 
     def dump(self):
         os.makedirs(os.path.join(ROOT, "cad", "ops"), exist_ok=True)
+        self.ops, self.pruned = prune_buried(self.ops)
+        for o in self.ops:          # a boss that only touches the body stays as a no-op instead of failing
+            f = o.get("feature")
+            if f and f["type"] in ("box", "cylinder", "sphere", "cone", "torus") and f.get("mode", "boss") != "cut":
+                f["redundant"] = "keep"
+        idx = {}
+        for i, o in enumerate(self.ops):
+            n = o.get("feature", {}).get("name")
+            if n and n.endswith(("_Path", "_Plane", "_Profile")):
+                assert n not in idx, "duplicate ref target " + n
+                idx[n] = "$%d" % i
+
+        def res(x):
+            if isinstance(x, dict):
+                return {k: res(v) for k, v in x.items()}
+            if isinstance(x, list):
+                return [res(v) for v in x]
+            if isinstance(x, str) and x.startswith("@"):
+                return idx[x[1:]]
+            return x
+        self.ops = [res(o) for o in self.ops]
         with open(os.path.join(ROOT, "cad", "ops", self.name + ".json"), "w") as f:
             f.write(compact(self.ops))
+
+
+# ------------------------------------------------------------------ buried bosses
+# A boss that lies wholly inside material laid down before it (and in no earlier cut) adds nothing to the
+# part. Chudware refuses such a boss, and with it missing, later bosses that only touched it start
+# detached bodies, so the recipe leaves them out. Removing them does not change the part.
+INSET = 0.02           # a sample counts as inside a primitive only this far inside its surface
+
+
+def _ax(f):
+    a = f.get("axis", "+z")
+    return AX_VEC[a] if isinstance(a, str) else norm(a)
+
+
+def _inside(f, q, m):
+    """q inside primitive f by at least m (m < 0 grows it)."""
+    t, p, c = f["type"], f["params"], f["at"]
+    d = sub(q, c)
+    if t == "box":
+        return all(abs(di) <= h / 2 - m for di, h in zip(d, (p["length"], p["width"], p["height"])))
+    if t == "sphere":
+        return dot(d, d) <= (p["radius"] - m) ** 2
+    a = _ax(f)
+    s = dot(d, a)
+    r = math.sqrt(max(dot(d, d) - s * s, 0.0))
+    if t == "torus":
+        return (r - p["major_r"]) ** 2 + s * s <= (p["minor_r"] - m) ** 2
+    h = p["height"]
+    lo, hi = (-h / 2, h / 2) if f.get("centered", True) and t == "cylinder" else (0.0, h)
+    if not (lo + m <= s <= hi - m):
+        return False
+    rad = p["radius"] if t == "cylinder" else p["r1"] + (p["r2"] - p["r1"]) * (s / h)
+    return r <= rad - m
+
+
+def _bbox(f):
+    t, p, c = f["type"], f["params"], f["at"]
+    if t == "box":
+        h = [p["length"] / 2, p["width"] / 2, p["height"] / 2]
+        return [c[i] - h[i] for i in range(3)], [c[i] + h[i] for i in range(3)]
+    if t == "sphere":
+        return [x - p["radius"] for x in c], [x + p["radius"] for x in c]
+    a = _ax(f)
+    if t == "torus":
+        e = p["major_r"] + p["minor_r"]
+        return [x - e for x in c], [x + e for x in c]
+    h = p["height"]
+    r = p["radius"] if t == "cylinder" else max(p["r1"], p["r2"])
+    s0, s1 = (-h / 2, h / 2) if f.get("centered", True) and t == "cylinder" else (0.0, h)
+    e0, e1 = add(c, a, s0), add(c, a, s1)
+    pad = [r * math.sqrt(max(1 - ai * ai, 0)) for ai in a]
+    return [min(e0[i], e1[i]) - pad[i] for i in range(3)], [max(e0[i], e1[i]) + pad[i] for i in range(3)]
+
+
+def _cyl_samples(f):
+    """Points over the whole surface and along the axis of a cylinder boss."""
+    p, c, a = f["params"], f["at"], _ax(f)
+    h, r = p["height"], p["radius"]
+    s0 = -h / 2 if f.get("centered", True) else 0.0
+    u = norm(cross(a, [1, 0, 0] if abs(a[0]) < 0.9 else [0, 1, 0]))
+    v = cross(a, u)
+    nl = max(2, int(h / 0.25) + 1)
+    pts = []
+    for i in range(nl):
+        q0 = add(c, a, s0 + h * i / (nl - 1))
+        pts.append(q0)
+        for k in range(24):
+            ang = 2 * math.pi * k / 24
+            w = [math.cos(ang) * u[j] + math.sin(ang) * v[j] for j in range(3)]
+            pts.append(add(q0, w, r))
+            if i in (0, nl - 1):
+                pts.append(add(q0, w, r / 2))
+    return pts
+
+
+def _samples(f):
+    if f["type"] == "cylinder":
+        return _cyl_samples(f)
+    c, r = f["at"], f["params"]["radius"]
+    pts = [list(c)]
+    for i in range(1, 12):
+        th = math.pi * i / 12
+        for k in range(24):
+            ph = 2 * math.pi * k / 24
+            d = [math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th)]
+            pts.append(add(c, d, r))
+            pts.append(add(c, d, r / 2))
+    pts += [add(c, [0, 0, 1], r), add(c, [0, 0, -1], r)]
+    return pts
+
+
+CUT_PRUNE = {"palm": ("ThumbBaseSeat",)}   # slab cuts whose rods may miss the part (or only graze it)
+
+
+def prune_empty_cuts(name, prefixes, n=60000, frac=0.005):
+    """Drop cuts (named with one of prefixes) that remove less than frac of their own volume from the
+    part as built before them (CSG point sampling over the written recipe), and renumber the $N refs."""
+    import check_geometry as C
+    import numpy as np
+    path = os.path.join(ROOT, "cad", "ops", name + ".json")
+    ops = json.load(open(path))
+    S = C.Solid(name)
+    rng = np.random.default_rng(1)
+    drop = set()
+    fi = 0
+    for i, o in enumerate(ops):
+        f = o["feature"]
+        if f["type"] in ("sketch3d", "plane", "sketch"):
+            continue
+        if f.get("mode") == "cut" and f["name"].startswith(prefixes):
+            g = S.feats[fi]
+            lo, hi = C.prim_bbox(g)
+            P = rng.uniform(lo, hi, (n, 3))
+            P = P[C.prim_mask(g, P)]
+            pre = C.Solid.__new__(C.Solid)
+            pre.feats, pre.boxes, pre.lo, pre.hi = S.feats[:fi], S.boxes[:fi], S.lo, S.hi
+            if pre.inside(P).sum() < frac * len(P):
+                drop.add(i)
+        fi += 1
+    if not drop:
+        return []
+    new_idx, k = {}, 0
+    for i in range(len(ops)):
+        if i not in drop:
+            new_idx[i] = k
+            k += 1
+
+    def res(x):
+        if isinstance(x, dict):
+            return {a: res(b) for a, b in x.items()}
+        if isinstance(x, list):
+            return [res(b) for b in x]
+        if isinstance(x, str) and x.startswith("$") and x[1:].isdigit():
+            return "$%d" % new_idx[int(x[1:])]
+        return x
+    kept = [res(o) for i, o in enumerate(ops) if i not in drop]
+    with open(path, "w") as f:
+        f.write(compact(kept))
+    return [ops[i]["feature"]["name"] for i in sorted(drop)]
+
+
+def prune_buried(ops):
+    kept, pruned, seen = [], [], []
+    for o in ops:
+        f = o.get("feature")
+        if f and f["type"] in ("cylinder", "sphere") and f.get("mode", "boss") == "boss" and \
+                f["name"].startswith(("ChBoss", "ChJoint")):
+            lo, hi = _bbox(f)
+            near = [(g, g.get("mode", "boss") == "cut") for g, (glo, ghi) in seen
+                    if all(glo[i] <= hi[i] and ghi[i] >= lo[i] for i in range(3))]
+            bosses = [g for g, cut in near if not cut]
+            cuts = [g for g, cut in near if cut]
+            if bosses and all(any(_inside(g, q, INSET) for g in bosses) and
+                              not any(_inside(g, q, -INSET) for g in cuts) for q in _samples(f)):
+                pruned.append(f["name"])
+                continue
+        if f and f["type"] in ("box", "cylinder", "sphere", "cone", "torus"):
+            seen.append((f, _bbox(f)))
+        kept.append(o)
+    return kept, pruned
 
 
 PARTS, HINGES = {}, {}
@@ -422,6 +630,123 @@ def hinge_route(h, a, s, qmax):
 def channel(part, label, p0, p1, r=CH_R, ext=0.0):
     part.rod(label, p0, p1, r, "cut", ext)
     CHANNELS.setdefault(part.name, []).append({"label": label, "p0": r3(p0), "p1": r3(p1), "r": r})
+
+
+BEND_R = 3.0          # channel centreline fillet radius at every bend: tendon friction, and a clean sweep
+BEND_R_MIN = 1.9      # never tighter: the 1.5 mm channel wall would fold on itself at the inside of the bend
+PATH_TOL = 0.1        # route points within this of the simplified path are dropped first
+_SMOOTH = {}
+
+
+def _dp(pts, tol):
+    """Douglas-Peucker: keep the end points and every point farther than tol from the simplified path."""
+    if len(pts) < 3:
+        return [list(p) for p in pts]
+    a, b = pts[0], pts[-1]
+    ab = sub(b, a)
+    L2 = max(dot(ab, ab), 1e-12)
+    best, k = -1.0, 0
+    for i in range(1, len(pts) - 1):
+        t = min(max(dot(sub(pts[i], a), ab) / L2, 0.0), 1.0)
+        e = dist(pts[i], add(a, ab, t))
+        if e > best:
+            best, k = e, i
+    if best <= tol:
+        return [list(a), list(b)]
+    return _dp(pts[:k + 1], tol)[:-1] + _dp(pts[k:], tol)
+
+
+def smooth_path(pts):
+    """A tendon route as sweepable path: lines joined by tangent arcs (radius BEND_R, at least BEND_R_MIN,
+    each arc using at most 45 % of either neighbouring line). A corner that cannot take BEND_R_MIN is
+    dropped (its neighbours join straight) and the path is filleted again. Returns entities
+    ("line", p1, p2) and ("arc", p1, pm, p2); the first and last entity are lines."""
+    q = _dp(pts, PATH_TOL)
+    while True:
+        ents, cur, bad = [], q[0], None
+        for i in range(1, len(q) - 1):
+            a, b, c = q[i - 1], q[i], q[i + 1]
+            u, v = norm(sub(b, a)), norm(sub(c, b))
+            th = math.acos(max(-1.0, min(1.0, dot(u, v))))
+            if th < math.radians(1.0):
+                bad = i
+                break
+            lim = 0.45 * min(dist(a, b), dist(b, c))
+            r = min(BEND_R, lim / math.tan(th / 2))
+            if r < BEND_R_MIN:
+                bad = i
+                break
+            t = r * math.tan(th / 2)
+            p1, p2 = add(b, u, -t), add(b, v, t)
+            w = norm(sub(v, u))
+            ctr = add(b, w, r / math.cos(th / 2))
+            ents.append(("line", cur, p1))
+            ents.append(("arc", p1, add(ctr, w, -r), p2))
+            cur = p2
+        if bad is None:
+            ents.append(("line", cur, q[-1]))
+            return [tuple([e[0]] + [r3(p, 5) for p in e[1:]]) for e in ents]
+        q = q[:bad] + q[bad + 1:]
+
+
+def path_samples(ents, step=0.5):
+    """Dense polyline along smooth_path entities (arcs on their circumcircle)."""
+    out = [list(ents[0][1])]
+    for e in ents:
+        if e[0] == "line":
+            out.append(list(e[2]))
+            continue
+        p1, pm, p2 = e[1], e[2], e[3]
+        # circumcentre of the three points
+        a, b = sub(p1, pm), sub(p2, pm)
+        axb = cross(a, b)
+        den = 2 * dot(axb, axb)
+        ca, cb = cross(b, axb), cross(axb, a)
+        ctr = [pm[k] + (dot(a, a) * ca[k] + dot(b, b) * cb[k]) / den for k in range(3)]
+        r = dist(ctr, p1)
+        e1, e2 = norm(sub(p1, ctr)), norm(sub(p2, ctr))
+        ang = math.acos(max(-1.0, min(1.0, dot(e1, e2))))
+        n = max(2, int(math.ceil(r * ang / step)))
+        perp = norm(sub(e2, [dot(e1, e2) * x for x in e1]))
+        for k in range(1, n + 1):
+            phi = ang * k / n
+            out.append([ctr[j] + r * (math.cos(phi) * e1[j] + math.sin(phi) * perp[j]) for j in range(3)])
+    return out
+
+
+def bare_chains(part):
+    """BARE segments of a part regrouped into one point list per tendon."""
+    chains = {}
+    for label, a_, b_ in BARE.get(part, []):
+        k = label.rsplit("_", 1)[0]
+        if k not in chains:
+            chains[k] = [list(a_)]
+        chains[k].append(list(b_))
+    return chains
+
+
+def channel_path(part, key, pts):
+    if (part, key) not in _SMOOTH:
+        _SMOOTH[(part, key)] = smooth_path(pts)
+    return _SMOOTH[(part, key)]
+
+
+def channel_pipe(part, key, pts, r=CH_R, ext=0.3):
+    """Bore of a bare tendon channel: one swept tube along the smoothed route, run ext past both ends."""
+    ents = list(channel_path(part.name, key, pts))
+    f, l = ents[0], ents[-1]
+    ents[0] = ("line", r3(add(f[1], norm(sub(f[2], f[1])), -ext), 5), f[2])
+    ents[-1] = ("line", l[1], r3(add(l[2], norm(sub(l[2], l[1])), ext), 5))
+    part.pipe("Ch_" + key, ents, r, "cut")
+    dense = path_samples(ents)
+    for i in range(len(dense) - 1):
+        CHANNELS.setdefault(part.name, []).append({"label": "Ch_%s_%d" % (key, i + 1), "p0": r3(dense[i]),
+                                                   "p1": r3(dense[i + 1]), "r": r})
+
+
+def channel_wall(part, key, pts, r):
+    """Wall round a bare tendon channel: one swept tube along the same smoothed route as its bore."""
+    part.pipe("ChWall_" + key, channel_path(part.name, key, pts), r, "boss")
 
 
 def pocket(part, label, p, zdir, t):
@@ -631,11 +956,11 @@ def head_guides(p, comp, mx, my, h0, tag):
     for k, xo in xs.items():
         for z, role in ((zp, "F"), (zd, "E")):
             xr = xo if role == "F" else -xo
-            channel(p, "%sGuide%s%d" % (tag, role, k + 1), (mx + xr, yb - 0.5, z), (mx + xr, yf + 0.5, z))
+            channel(p, "%sGuide%s%d" % (tag, role, k + 1), (mx + xr, yb - 0.5, z), (mx + xr, yf + 0.5, z), GUIDE_R)
             pts[(k, role)] = [(comp, (mx + xr, yb, z)), (comp, (mx + xr, yf, z))]
     ax, az = ABD_ANCHOR
     for s, role in ((-1, "F"), (1, "E")):
-        channel(p, "%sAbdGuide%s" % (tag, role), (mx + s * ax, yb - 0.5, az), (mx + s * ax, yf + 0.5, az))
+        channel(p, "%sAbdGuide%s" % (tag, role), (mx + s * ax, yb - 0.5, az), (mx + s * ax, yf + 0.5, az), GUIDE_R)
         pts[("abd", role)] = [(comp, (mx + s * ax, yb, az)), (comp, (mx + s * ax, yf, az))]
     return pts, (yb, zp, zd)
 
@@ -761,6 +1086,7 @@ G_FAR, G_NEAR = 8.0, 1.0                    # carpal throat behind / palm nose i
 PLATE_T = 4.0
 LUG_R = 8.8                                 # pulley lug radius (groove at WRIST_R)
 WRIST_R = 8.0
+GROOVE_R = 0.6        # pulley groove section: bottom at WRIST_R - LINE_R, open 0.2 mm past the rim (8.8)
 DEV_LUG_C = (13.4, 18.0)                    # carpal deviation lugs |z|: press pins, pulley grooves (top)
 DEV_LUG_F = (18.5, 22.0)                    # forearm deviation tines |z|: 683ZZ
 # Both wrist pulleys sit on the ulnar lug: the radial side of the wrist is where the thumb lines cross
@@ -1201,10 +1527,9 @@ def build_carpal():
         y0w, y1w = min(v[0][1] for v in TH_RADIAL.values()) - 2.0, max(v[1][1] for v in TH_RADIAL.values())
         p.box("ThumbWing", (NOSE_X - 0.2, max(xs) + 2.0), (min(y0w, KY2 - 10.0), y1w), zr)
     # bosses round the bare channels of the lines that leave the column for their own guides
-    for label, a_, b_ in BARE.get("carpal", []):
-        k = label.rsplit("_", 1)[0]
+    for k, pts in bare_chains("carpal").items():
         if k in CARPAL_PATH:
-            p.rod("ChBoss_" + label, a_, b_, CH_R + 1.0, "boss", 0.4)
+            channel_wall(p, k, pts, CH_R + 1.0)
     # ---- cuts
     p.cyl("DevPinBore", (0, 0, 0), "+z", BRGW["d"] / 2 - PRESS, 2 * DEV_LUG_C[1] + 2.0, "cut")
     for s, tag in ((1, "Top"), (-1, "Bot")):    # half pin: through the forearm tine bearing into the lug
@@ -1217,12 +1542,12 @@ def build_carpal():
     for s in (1, -1):
         x0, x1 = sorted((s * (LUGP(s)[0] - 0.5), s * (LUGP(s)[1] + 0.5)))
         p.cyl("PalmLugClear%s" % ("R" if s > 0 else "L"), ((x0 + x1) / 2, FY, 0), "+x", LUG_R + 0.5, x1 - x0, "cut")
-    for label, a_, b_ in BARE.get("carpal", []):
-        channel(p, "Ch_" + label, a_, b_, CH_R, 0.05)
+    for k, pts in bare_chains("carpal").items():
+        channel_pipe(p, k, pts)
     cut_funnels(p)
     # deviation pulley grooves and the two loop-end crimp pockets
     for role, zg in (("F", DEV_GROOVES[0]), ("E", DEV_GROOVES[1])):
-        p.torus("DevGroove" + role, (0, 0, zg), "+z", WRIST_R - LINE_R + 0.5, 0.5, "cut")
+        p.torus("DevGroove" + role, (0, 0, zg), "+z", WRIST_R - LINE_R + GROOVE_R, GROOVE_R, "cut")
         sx = 1 if role == "F" else -1
         channel(p, "DevTerm" + role, (-sx * 0.4, WRIST_R, zg), (sx * 2.6, WRIST_R, zg))
         p.box("DevCrimpPocket" + role, tuple(sorted((sx * 2.4, sx * 5.6))), (WRIST_R - 1.15, WRIST_R + 1.15),
@@ -1264,8 +1589,8 @@ def build_forearm_mount():
             p.place("hw_spring", "spring_" + key, (sx, Y_SOCK - SPRING_SHOWN / 2, sz), "+y", 40.0)
     for k, (sx, sz) in (("wrist_flex_E", WRIST_SOCK["E"]), ("wrist_dev_E", DEV_SOCK["E"])):
         p.place("hw_spring", "spring_" + k, (sx, Y_SOCK - SPRING_SHOWN / 2, sz), "+y", 40.0)
-    for label, a_, b_ in BARE.get("forearm_mount", []):
-        channel(p, "Ch_" + label, a_, b_, CH_R, 0.05)
+    for k, pts in bare_chains("forearm_mount").items():
+        channel_pipe(p, k, pts)
     cut_funnels(p)
     for sx in (-1, 1):
         for sz in (-1, 1):
@@ -1354,8 +1679,8 @@ def build_palm():
     x, y, z, cb, w = thumb_mount()
     p.rod("ThumbBoss", add(cb, w, 10.6), add(cb, w, 27.0), 6.5)
     # bosses round every bare channel and palm sheath stop (merge into the body where they run inside it)
-    for i, (label, a_, b_) in enumerate(BARE.get("palm", [])):
-        p.rod("ChBoss_" + label, a_, b_, CH_R + 0.9, "boss", 0.4)
+    for k, pts in bare_chains("palm").items():
+        channel_wall(p, k, pts, CH_R + 0.9)
     for key, (stop, u) in sorted(PALM_STOPS.items()):
         p.rod("StopBoss_" + key, add(stop, u, -2.0), add(stop, u, 6.5), SH_BOSS_R)
     # round over the nose face's palmar and dorsal edges (r 1.2): the ribbon bends over them at the
@@ -1381,8 +1706,8 @@ def build_palm():
         for sx, tg in ((-1, "L"), (1, "R")):
             p.bearing_pocket("CMC_%s_Bearing%s" % (d, tg), (bx + sx * half, by, 0), [sx, 0, 0], BRG)
     p.rod("ThumbSocket", add(cb, w, THUMB_SOCK[0]), add(cb, w, THUMB_SOCK[1]), 3.5, "cut")
-    for label, a_, b_ in BARE.get("palm", []):
-        channel(p, "Ch_" + label, a_, b_, CH_R, 0.05)
+    for k, pts in bare_chains("palm").items():
+        channel_pipe(p, k, pts)
     cut_funnels(p)
     for key, (stop, u) in sorted(PALM_STOPS.items()):
         channel(p, "Stop_" + key, stop, add(stop, u, 7.0), SH_CH_R)
@@ -1392,13 +1717,14 @@ def build_palm():
         head_guides(p, "palm", mx, my, h0, d.capitalize())
     for role, tag in (("F", "Flexor"), ("E", "Extensor")):
         xw = WGX[role]
-        p.torus("WristPulleyGroove" + tag, (xw, 0, 0), "+x", WRIST_R - LINE_R + 0.5, 0.5, "cut")
+        p.torus("WristPulleyGroove" + tag, (xw, 0, 0), "+x", WRIST_R - LINE_R + GROOVE_R, GROOVE_R, "cut")
         # each wrist tendon arrives at the front of its pulley and runs on into its lug arm to a crimp
         # pocket that opens to the nearer lug face (flexor: outer, extensor: inner)
         zdir = -WZS[role]
         channel(p, "WristTerm" + tag, (xw, WRIST_R, -zdir * 0.4), (xw, WRIST_R, zdir * 2.6))
         x_face = -(LUGP(-1)[1] + 0.6) if role == "F" else -(LUGP(-1)[0] - 0.6)
-        p.box("WristCrimpPocket" + tag, tuple(sorted((xw, x_face))), (WRIST_R - 1.15, WRIST_R + 1.15),
+        x_in = xw - 0.3 * (1 if x_face > xw else -1)    # not on the groove torus's mid-plane
+        p.box("WristCrimpPocket" + tag, tuple(sorted((x_in, x_face))), (WRIST_R - 1.15, WRIST_R + 1.15),
               tuple(sorted((zdir * 2.4, zdir * 5.6))), "cut")
     a_, b_ = thumb_set_screw()
     p.rod("ThumbSetScrew", a_, b_, 1.25, "cut")
@@ -2373,6 +2699,10 @@ def main():
     build_fit_coupon()
     for p in PARTS.values():
         p.dump()
+    for name, pre in CUT_PRUNE.items():
+        gone = prune_empty_cuts(name, pre)
+        if gone:
+            print("%s: cuts that remove nothing left out: %s" % (name, ", ".join(gone)))
     spec["actuators"] = analyse(spec)
     spec["extensor_spring"] = spring_spec(spec)
     print("extensor spring:", spec["extensor_spring"])
@@ -2425,7 +2755,8 @@ def main():
             a_["id"], a_["joint"], own["arm_mm"], own["extensor_arm_mm"], a_["pair_sum_range_mm"][0],
             a_["pair_sum_range_mm"][1], a_["linear_model_error_mm"], len(a_["path"])))
     for n, p in sorted(PARTS.items()):
-        print("%-18s %3d ops %6d bytes" % (n, len(p.ops), len(compact(p.ops))))
+        print("%-18s %3d ops %6d bytes  %d buried bosses left out" % (n, len(p.ops), len(compact(p.ops)),
+                                                                    len(getattr(p, "pruned", []))))
 
 
 if __name__ == "__main__":

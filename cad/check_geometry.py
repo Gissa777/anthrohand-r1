@@ -39,8 +39,41 @@ def axis_of(f):
     return unit(AX[a] if isinstance(a, str) else a)
 
 
+def tube_of(ops, i):
+    """A sweep op of generate.Part.pipe as a tube: the sampled path and the profile radius."""
+    f = ops[i]["feature"]
+    path = ops[int(f["refs"]["path"][1:])]["feature"]
+    prof = ops[int(f["refs"]["profile"][0]["sketch"][1:])]["feature"]
+    ents = []
+    for e in path["params"]["entities"]:
+        ents.append(("line", e["p1"], e["p2"]) if e["type"] == "line" else ("arc", e["p1"], e["pm"], e["p2"]))
+    pts = np.array(G.path_samples(ents, 0.25), float)
+    mode = "cut" if f["params"].get("mode") == "cut" else "boss"
+    return {"type": "tube", "name": f["name"], "pts": pts, "r": prof["params"]["entities"][0]["radius"],
+            "mode": mode, "params": {}}
+
+
+def tube_mask(f, P):
+    pts, r = f["pts"], f["r"]
+    m = np.zeros(len(P), bool)
+    for k in range(len(pts) - 1):
+        a, b = pts[k], pts[k + 1]
+        ab = b - a
+        L2 = ab @ ab
+        if L2 < 1e-12:
+            continue
+        t = (P - a) @ ab / L2
+        inner = (t >= (0 if k == 0 else -1e9)) & (t <= (1 if k == len(pts) - 2 else 1e9))
+        tc = np.clip(t, 0, 1)
+        d = P - (a + np.outer(tc, ab))
+        m |= inner & (np.sum(d * d, axis=1) <= r * r)
+    return m
+
+
 def prim_mask(f, P):
     t, p = f["type"], f["params"]
+    if t == "tube":
+        return tube_mask(f, P)
     at = np.asarray(f["at"], float)
     if t == "box":
         h = np.array([p["length"], p["width"], p["height"]]) / 2
@@ -71,6 +104,8 @@ def prim_mask(f, P):
 
 def prim_bbox(f):
     t, p = f["type"], f["params"]
+    if t == "tube":
+        return f["pts"].min(axis=0) - f["r"], f["pts"].max(axis=0) + f["r"]
     at = np.asarray(f["at"], float)
     if t == "box":
         h = np.array([p["length"], p["width"], p["height"]]) / 2
@@ -96,7 +131,15 @@ class Solid:
     def __init__(self, name):
         ops = json.load(open(os.path.join(HERE, "ops", name + ".json")))
         self.name = name
-        self.feats = [o["feature"] for o in ops if o.get("op") == "add_feature"]
+        self.feats = []
+        for i, o in enumerate(ops):
+            if o.get("op") != "add_feature":
+                continue
+            t = o["feature"]["type"]
+            if t == "sweep":
+                self.feats.append(tube_of(ops, i))
+            elif t not in ("sketch3d", "plane", "sketch"):
+                self.feats.append(o["feature"])
         self.boxes = [prim_bbox(f) for f in self.feats]
         bos = [b for f, b in zip(self.feats, self.boxes) if f.get("mode", "boss") == "boss"]
         self.lo = np.min([b[0] for b in bos], axis=0)
