@@ -168,6 +168,9 @@ SH_CH_R = 1.2         # sheath channel radius (2.4 mm)
 SH_BOSS_R = 2.1       # tunnel wall around a sheath channel
 POCKET_R = 1.1        # crimp-sleeve pocket radius at each tendon anchor
 SHEATH_PITCH = 3.4    # centre spacing of sheath channels
+# sideways shift of a metacarpal's sheath entry rows: ring and little sit 13 mm apart and their rows reach
+# toward each other at the same height, so part them (4.5 mm between neighbouring tunnel centres, 4.2 needed)
+ROW_SHIFT = {"ring": 0.4, "little": -0.4}
 GUIDE_PITCH = 2.4     # centre spacing of tendon channels inside a link
 H_PASS = 2.4          # moment arm of tendons passing through a hinge to the next joint (small = little coupling)
 
@@ -996,11 +999,11 @@ def build_metacarpal(d):
         role = key[1]
         if k == "abd":
             # outboard end of its row, outside the shaft: at z=2.3 the entry was buried in the shaft
-            entry = (hx * 0.18 + (-2 if role == "F" else 2) * SHEATH_PITCH, a + 9.0, -8.2 if role == "F" else 8.2)
+            entry = (hx * 0.18 + ROW_SHIFT.get(d, 0.0) + (-2 if role == "F" else 2) * SHEATH_PITCH, a + 9.0, -8.2 if role == "F" else 8.2)
         else:
             # the E row is mirrored in the head guides (head_guides: xr = -xo); mirror its entries too,
             # or the three E sheaths cross through each other on their way up the bone
-            entry = (hx * 0.18 + (k if role == "F" else -k) * SHEATH_PITCH, a + 9.0, -8.2 if role == "F" else 8.2)
+            entry = (hx * 0.18 + ROW_SHIFT.get(d, 0.0) + (k if role == "F" else -k) * SHEATH_PITCH, a + 9.0, -8.2 if role == "F" else 8.2)
         # run the boss 1 mm into the head block: ending on its back face leaves a grazing end disc
         p.rod("Tunnel%s%s" % (k, role), entry, add(stop, norm(sub(stop, entry)), 1.0), SH_BOSS_R, "boss", 0.0)
         stops[key] = (entry, stop)
@@ -2263,8 +2266,9 @@ def build_drums():
     p.cyl("Groove", (0, 0, (lo["f1"] + lo["g"]) / 2 - z0), "+z", DRUM_R - LINE_R, lo["g"] - lo["f1"] + 0.02)
     p.cyl("ClampFlange", (0, 0, (lo["g"] + lo["top"]) / 2 - z0), "+z", DRUM_R + 2.0, lo["top"] - lo["g"])
     p.cyl("HubPost", (0, 0, (lo["top"] + up["top"]) / 2 - z0), "+z", 2.5, up["top"] - lo["top"])
-    p.cyl("ShaftBore", (0, 0, 3.0), "+z", MOTOR["shaft_r"] + 0.05, 6.0, "cut")
-    p.box("ShaftFlat", (MOTOR["shaft_r"] - 0.5, MOTOR["shaft_r"] + 1.0), (-2, 2), (0, 6.0), "boss")
+    bore_d = 6.5      # blind bore: the shaft reaches 6.1 mm into the drum (6.0 left it bottoming out); 0.4 mm spare
+    p.cyl("ShaftBore", (0, 0, bore_d / 2), "+z", MOTOR["shaft_r"] + 0.05, bore_d, "cut")
+    p.box("ShaftFlat", (MOTOR["shaft_r"] - 0.5, MOTOR["shaft_r"] + 0.5), (-1.3, 1.3), (0, bore_d), "boss")   # inside the r2.5 hub post
     p.cyl("ShaftBoreAgain", (0, 0, 3.0), "+z", 0.01, 0.01, "boss")
     p.ops.pop()
     p.cyl("TendonHole", (0, 0, (lo["f1"] + lo["g"]) / 2 - z0), "+x", 0.5, 2 * DRUM_R + 1, "cut")
@@ -2315,6 +2319,7 @@ def build_hardware():
     p.box("EncoderPcb", (-m["w"] / 2 - 0.5, m["w"] / 2 + 0.5), (-m["h"] / 2 - 1.0, m["h"] / 2 + 1.0), (-m["len"], -24.0))
     p.cyl("Boss", (0, 0, 0.5), "+z", m["boss_r"], 1.0)
     p.cyl("Shaft", (0, 0, m["shaft_len"] / 2), "+z", m["shaft_r"], m["shaft_len"])
+    p.box("ShaftFlat", (m["shaft_r"] - 0.5, m["shaft_r"] + 0.5), (-2, 2), (1.5, m["shaft_len"] + 0.5), "cut")   # 2.5 mm D
     PARTS[p.name] = p
     p = Part("hw_spring")                     # extensor series spring, at its preloaded length
     p.cyl("Coil", (0, 0, 0), "+z", SPRING["od"] / 2, SPRING_SHOWN)
@@ -2630,7 +2635,9 @@ def hardware_placements(spec):
     for c in spec["components"]:
         for h in PARTS[c["part"]].hw:
             z = h["axis"]
-            x = norm(cross(z, [0, 0, 1])) if abs(z[2]) < 0.9 else norm(cross(z, [1, 0, 0]))
+            # mesh +x: horizontal for a sideways seat; world +x for a vertical one (the PCB, the motors and
+            # their screw pair are modelled with +x across the deck; cross(z, x) rolled them 90 degrees)
+            x = norm(cross(z, [0, 0, 1])) if abs(z[2]) < 0.9 else norm(cross([0, 1, 0], z))
             y = cross(z, x)
             T = [[x[0], y[0], z[0], h["at"][0]], [x[1], y[1], z[1], h["at"][1]],
                  [x[2], y[2], z[2], h["at"][2]], [0, 0, 0, 1]]
