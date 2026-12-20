@@ -533,7 +533,8 @@ def _samples(f):
     return pts
 
 
-CUT_PRUNE = {"palm": ("ThumbBaseSeat",), "forearm_mount": ("CarpalLugClear",)}   # slab cuts whose rods may miss the part (or only graze it)
+CUT_PRUNE = {"palm": ("",), "carpal": ("",), "forearm_mount": ("",), "forearm_frame": ("",),
+             "ring_mc": ("",), "little_mc": ("",), "thumb_base": ("",)}   # every primitive cut is checked: drop those that remove nothing
 
 
 def prune_empty_cuts(name, prefixes, n=60000, frac=0.005):
@@ -994,10 +995,14 @@ def build_metacarpal(d):
         k = key[0]
         role = key[1]
         if k == "abd":
-            entry = (hx * 0.18 + (-1.6 if role == "F" else 1.6), a + 9.0, 2.3)
+            # outboard end of its row, outside the shaft: at z=2.3 the entry was buried in the shaft
+            entry = (hx * 0.18 + (-2 if role == "F" else 2) * SHEATH_PITCH, a + 9.0, -8.2 if role == "F" else 8.2)
         else:
-            entry = (hx * 0.18 + k * 2.6, a + 9.0, -8.2 if role == "F" else 8.2)
-        p.rod("Tunnel%s%s" % (k, role), entry, stop, SH_BOSS_R, "boss", 0.0)
+            # the E row is mirrored in the head guides (head_guides: xr = -xo); mirror its entries too,
+            # or the three E sheaths cross through each other on their way up the bone
+            entry = (hx * 0.18 + (k if role == "F" else -k) * SHEATH_PITCH, a + 9.0, -8.2 if role == "F" else 8.2)
+        # run the boss 1 mm into the head block: ending on its back face leaves a grazing end disc
+        p.rod("Tunnel%s%s" % (k, role), entry, add(stop, norm(sub(stop, entry)), 1.0), SH_BOSS_R, "boss", 0.0)
         stops[key] = (entry, stop)
     for key, (entry, stop) in stops.items():
         channel(p, "Sheath%s%s" % key, add(entry, norm(sub(entry, stop)), 1.0), stop, SH_CH_R)

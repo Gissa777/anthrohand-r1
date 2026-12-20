@@ -19,16 +19,12 @@
    "worst": [],
    "exits_mm": [
     [
-     0.9,
-     "little_pip_F"
+     1.0,
+     "little_mcp_abd_E"
     ],
     [
      0.7,
-     "ring_mcp_abd_F"
-    ],
-    [
-     0.7,
-     "ring_dip_E"
+     "ring_mcp_abd_E"
     ],
     [
      0.7,
@@ -40,11 +36,7 @@
     ],
     [
      0.7,
-     "little_mcp_abd_F"
-    ],
-    [
-     0.7,
-     "little_mcp_abd_E"
+     "little_dip_E"
     ]
    ]
   },
