@@ -8,820 +8,231 @@
     "comp": null
    }
   ],
+  "hardware": [],
   "note": "Print cad/ops/fit_coupon. A 682ZZ should press into one of the four pockets by thumb pressure and a 2 mm pin should press into one of the bores; set BRG_FIT / PRESS in cad/generate.py from the one that fits."
  },
  {
   "n": 2,
-  "title": "Motor deck: press 24 N20 motors into the deck and screw them (2 x M1.6 x 4 each)",
+  "title": "Forearm frame: heat-set inserts (4 x M3 in the end plate, 4 x M3 in the PCB posts)",
   "items": [
    {
-    "part": "hw_n20_motor",
-    "comp": "motor_01",
+    "part": "forearm_frame",
+    "comp": "forearm_frame",
     "dir": [
      0,
      0,
      -1
     ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_02",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_03",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_04",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_05",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_06",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_07",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_08",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_09",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_10",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_11",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_12",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_13",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_14",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_15",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_16",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_17",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_18",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_19",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_20",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_21",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_22",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_23",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
-   },
-   {
-    "part": "hw_n20_motor",
-    "comp": "motor_24",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 30
+    "dist": 60
    }
   ],
+  "hardware": [],
   "note": ""
  },
  {
   "n": 3,
-  "title": "Drums: lower half on each D shaft, flexor tied and wound; upper half on the hub, extensor tied",
-  "items": [
-   {
-    "part": "drum_lower",
-    "comp": "drumL_01",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_02",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_03",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_04",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_05",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_06",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_07",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_08",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_09",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_10",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_11",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_12",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_13",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_14",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_15",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_16",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_17",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_18",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_19",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_20",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_21",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_22",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_23",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_lower",
-    "comp": "drumL_24",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 20
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_01",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_02",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_03",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_04",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_05",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_06",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_07",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_08",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_09",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_10",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_11",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_12",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_13",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_14",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_15",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_16",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_17",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_18",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_19",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_20",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_21",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_22",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_23",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   },
-   {
-    "part": "drum_upper",
-    "comp": "drumU_24",
-    "dir": [
-     0,
-     0,
-     1
-    ],
-    "dist": 28
-   }
+  "title": "Motor deck: 24 N20 motors up into the deck from below, 2 x M1.6 x 4 each",
+  "items": [],
+  "hardware": [
+   "forearm_frame/motor_01",
+   "forearm_frame/motor_02",
+   "forearm_frame/motor_03",
+   "forearm_frame/motor_04",
+   "forearm_frame/motor_05",
+   "forearm_frame/motor_06",
+   "forearm_frame/motor_07",
+   "forearm_frame/motor_08",
+   "forearm_frame/motor_09",
+   "forearm_frame/motor_10",
+   "forearm_frame/motor_11",
+   "forearm_frame/motor_12",
+   "forearm_frame/motor_13",
+   "forearm_frame/motor_14",
+   "forearm_frame/motor_15",
+   "forearm_frame/motor_16",
+   "forearm_frame/motor_17",
+   "forearm_frame/motor_18",
+   "forearm_frame/motor_19",
+   "forearm_frame/motor_20",
+   "forearm_frame/motor_21",
+   "forearm_frame/motor_22",
+   "forearm_frame/motor_23",
+   "forearm_frame/motor_24"
   ],
   "note": ""
  },
  {
   "n": 4,
-  "title": "Controller: HandCtl PCB on four M3 posts, motor cables to J1-J24",
-  "items": [
-   {
-    "part": "hw_handctl_pcb",
-    "comp": "pcb",
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "dist": 40
-   }
+  "title": "Drums: lower half on each D shaft (flexor tied in its groove), upper half on the hub (extensor tied), clamp screws loose",
+  "items": [],
+  "hardware": [
+   "forearm_frame/drumL_01",
+   "forearm_frame/drumL_02",
+   "forearm_frame/drumL_03",
+   "forearm_frame/drumL_04",
+   "forearm_frame/drumL_05",
+   "forearm_frame/drumL_06",
+   "forearm_frame/drumL_07",
+   "forearm_frame/drumL_08",
+   "forearm_frame/drumL_09",
+   "forearm_frame/drumL_10",
+   "forearm_frame/drumL_11",
+   "forearm_frame/drumL_12",
+   "forearm_frame/drumL_13",
+   "forearm_frame/drumL_14",
+   "forearm_frame/drumL_15",
+   "forearm_frame/drumL_16",
+   "forearm_frame/drumL_17",
+   "forearm_frame/drumL_18",
+   "forearm_frame/drumL_19",
+   "forearm_frame/drumL_20",
+   "forearm_frame/drumL_21",
+   "forearm_frame/drumL_22",
+   "forearm_frame/drumL_23",
+   "forearm_frame/drumL_24",
+   "forearm_frame/drumU_01",
+   "forearm_frame/drumU_02",
+   "forearm_frame/drumU_03",
+   "forearm_frame/drumU_04",
+   "forearm_frame/drumU_05",
+   "forearm_frame/drumU_06",
+   "forearm_frame/drumU_07",
+   "forearm_frame/drumU_08",
+   "forearm_frame/drumU_09",
+   "forearm_frame/drumU_10",
+   "forearm_frame/drumU_11",
+   "forearm_frame/drumU_12",
+   "forearm_frame/drumU_13",
+   "forearm_frame/drumU_14",
+   "forearm_frame/drumU_15",
+   "forearm_frame/drumU_16",
+   "forearm_frame/drumU_17",
+   "forearm_frame/drumU_18",
+   "forearm_frame/drumU_19",
+   "forearm_frame/drumU_20",
+   "forearm_frame/drumU_21",
+   "forearm_frame/drumU_22",
+   "forearm_frame/drumU_23",
+   "forearm_frame/drumU_24"
   ],
   "note": ""
  },
  {
   "n": 5,
-  "title": "Forearm mount: extensor springs into the spring sockets, mount bolted to the frame end plate (4 x M3 x 12 into heat-set inserts)",
+  "title": "Controller: HandCtl PCB onto the four posts from below (4 x M3 x 6), motor cables to J1-J24",
+  "items": [],
+  "hardware": [
+   "forearm_frame/pcb"
+  ],
+  "note": ""
+ },
+ {
+  "n": 6,
+  "title": "Forearm mount: 683ZZ into the two deviation tines, extensor springs into the spring sockets; mount onto the frame end plate (4 x M3 x 12)",
   "items": [
    {
     "part": "forearm_mount",
     "comp": "forearm",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
-    "dist": 40
+    "dist": 50
    }
+  ],
+  "hardware": [
+   "forearm/DevBearingTop",
+   "forearm/DevBearingBot",
+   "forearm/spring_index_dip_E",
+   "forearm/spring_index_mcp_abd_E",
+   "forearm/spring_index_mcp_flex_E",
+   "forearm/spring_index_pip_E",
+   "forearm/spring_little_cmc_E",
+   "forearm/spring_little_dip_E",
+   "forearm/spring_little_mcp_abd_E",
+   "forearm/spring_little_mcp_flex_E",
+   "forearm/spring_little_pip_E",
+   "forearm/spring_middle_dip_E",
+   "forearm/spring_middle_mcp_abd_E",
+   "forearm/spring_middle_mcp_flex_E",
+   "forearm/spring_middle_pip_E",
+   "forearm/spring_ring_cmc_E",
+   "forearm/spring_ring_dip_E",
+   "forearm/spring_ring_mcp_abd_E",
+   "forearm/spring_ring_mcp_flex_E",
+   "forearm/spring_ring_pip_E",
+   "forearm/spring_thumb_cmc_abd_E",
+   "forearm/spring_thumb_cmc_flex_E",
+   "forearm/spring_thumb_ip_E",
+   "forearm/spring_thumb_mcp_E",
+   "forearm/spring_wrist_flex_E",
+   "forearm/spring_wrist_dev_E"
   ],
   "note": ""
  },
  {
-  "n": 6,
-  "title": "Deviation hinge: 683ZZ into the two forearm tines; carpal lugs between the tines; 3 x 8 half pins pressed through each bearing into the carpal lugs",
+  "n": 7,
+  "title": "Deviation hinge: 683ZZ into the two carpal flexion tines; carpal lugs between the forearm tines; 3 x 8 half pins pressed through each tine bearing into the carpal lugs",
   "items": [
    {
     "part": "carpal",
     "comp": "carpal",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
-    "dist": 30
+    "dist": 35
    }
+  ],
+  "hardware": [
+   "carpal/DevHalfPinTop",
+   "carpal/DevHalfPinBot",
+   "carpal/FlexBearingR",
+   "carpal/FlexBearingL"
   ],
   "note": ""
  },
  {
-  "n": 7,
-  "title": "Flexion hinge: 683ZZ into the two carpal tines; palm lugs between them; 3 x 8 half pins pressed through each bearing into the palm lugs",
+  "n": 8,
+  "title": "Flexion hinge: palm lugs between the carpal tines; 3 x 8 half pins pressed through each tine bearing into the palm lugs; 682ZZ into the palm clevis ears and knuckle heads",
   "items": [
    {
     "part": "palm",
     "comp": "palm",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
-    "dist": 40
+    "dist": 45
    }
+  ],
+  "hardware": [
+   "palm/FlexHalfPinR",
+   "palm/FlexHalfPinL",
+   "palm/AbdBearingDorsal",
+   "palm/AbdBearingPalmar",
+   "palm/AbdBearingDorsal",
+   "palm/AbdBearingPalmar",
+   "palm/CMC_ring_BearingL",
+   "palm/CMC_ring_BearingR",
+   "palm/CMC_little_BearingL",
+   "palm/CMC_little_BearingR"
   ],
   "note": ""
  },
  {
-  "n": 8,
-  "title": "Ring and little metacarpals: 682ZZ into the palm clevis ears, tongue in, 2 x 12 pin",
+  "n": 9,
+  "title": "Ring and little metacarpals: tongue into the palm clevis, 2 x 12 pin",
   "items": [
    {
     "part": "ring_mc",
     "comp": "ring_mc",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
@@ -831,24 +242,32 @@
     "comp": "little_mc",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
    }
   ],
+  "hardware": [
+   "ring_mc/TonguePin",
+   "ring_mc/AbdBearingDorsal",
+   "ring_mc/AbdBearingPalmar",
+   "little_mc/TonguePin",
+   "little_mc/AbdBearingDorsal",
+   "little_mc/AbdBearingPalmar"
+  ],
   "note": ""
  },
  {
-  "n": 9,
-  "title": "Index finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over the cross (two 2 x 5 half pins), then middle and distal phalanges (2 x 12 pins)",
+  "n": 10,
+  "title": "Index finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over the cross (two 2 x 5 half pins), then middle and distal phalanges (682ZZ, 2 x 12 pins)",
   "items": [
    {
     "part": "cross_mcp",
     "comp": "index_cross",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 15
@@ -858,7 +277,7 @@
     "comp": "index_pp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
@@ -868,7 +287,7 @@
     "comp": "index_mp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
@@ -878,24 +297,37 @@
     "comp": "index_dp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
    }
   ],
+  "hardware": [
+   "index_cross/AbdPin",
+   "index_cross/FlexHalfPinL",
+   "index_cross/FlexHalfPinR",
+   "index_pp/FlexBearingL",
+   "index_pp/FlexBearingR",
+   "index_pp/HingeBearingL",
+   "index_pp/HingeBearingR",
+   "index_mp/TonguePin",
+   "index_mp/HingeBearingL",
+   "index_mp/HingeBearingR",
+   "index_dp/TonguePin"
+  ],
   "note": ""
  },
  {
-  "n": 10,
-  "title": "Middle finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over the cross (two 2 x 5 half pins), then middle and distal phalanges (2 x 12 pins)",
+  "n": 11,
+  "title": "Middle finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over the cross (two 2 x 5 half pins), then middle and distal phalanges (682ZZ, 2 x 12 pins)",
   "items": [
    {
     "part": "cross_mcp",
     "comp": "middle_cross",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 15
@@ -905,7 +337,7 @@
     "comp": "middle_pp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
@@ -915,7 +347,7 @@
     "comp": "middle_mp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
@@ -925,24 +357,37 @@
     "comp": "middle_dp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
    }
   ],
+  "hardware": [
+   "middle_cross/AbdPin",
+   "middle_cross/FlexHalfPinL",
+   "middle_cross/FlexHalfPinR",
+   "middle_pp/FlexBearingL",
+   "middle_pp/FlexBearingR",
+   "middle_pp/HingeBearingL",
+   "middle_pp/HingeBearingR",
+   "middle_mp/TonguePin",
+   "middle_mp/HingeBearingL",
+   "middle_mp/HingeBearingR",
+   "middle_dp/TonguePin"
+  ],
   "note": ""
  },
  {
-  "n": 11,
-  "title": "Ring finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over the cross (two 2 x 5 half pins), then middle and distal phalanges (2 x 12 pins)",
+  "n": 12,
+  "title": "Ring finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over the cross (two 2 x 5 half pins), then middle and distal phalanges (682ZZ, 2 x 12 pins)",
   "items": [
    {
     "part": "cross_mcp",
     "comp": "ring_cross",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 15
@@ -952,7 +397,7 @@
     "comp": "ring_pp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
@@ -962,7 +407,7 @@
     "comp": "ring_mp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
@@ -972,24 +417,37 @@
     "comp": "ring_dp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
    }
   ],
+  "hardware": [
+   "ring_cross/AbdPin",
+   "ring_cross/FlexHalfPinL",
+   "ring_cross/FlexHalfPinR",
+   "ring_pp/FlexBearingL",
+   "ring_pp/FlexBearingR",
+   "ring_pp/HingeBearingL",
+   "ring_pp/HingeBearingR",
+   "ring_mp/TonguePin",
+   "ring_mp/HingeBearingL",
+   "ring_mp/HingeBearingR",
+   "ring_dp/TonguePin"
+  ],
   "note": ""
  },
  {
-  "n": 12,
-  "title": "Little finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over the cross (two 2 x 5 half pins), then middle and distal phalanges (2 x 12 pins)",
+  "n": 13,
+  "title": "Little finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over the cross (two 2 x 5 half pins), then middle and distal phalanges (682ZZ, 2 x 12 pins)",
   "items": [
    {
     "part": "cross_mcp",
     "comp": "little_cross",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 15
@@ -999,7 +457,7 @@
     "comp": "little_pp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
@@ -1009,7 +467,7 @@
     "comp": "little_mp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
@@ -1019,25 +477,38 @@
     "comp": "little_dp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
    }
   ],
+  "hardware": [
+   "little_cross/AbdPin",
+   "little_cross/FlexHalfPinL",
+   "little_cross/FlexHalfPinR",
+   "little_pp/FlexBearingL",
+   "little_pp/FlexBearingR",
+   "little_pp/HingeBearingL",
+   "little_pp/HingeBearingR",
+   "little_mp/TonguePin",
+   "little_mp/HingeBearingL",
+   "little_mp/HingeBearingR",
+   "little_dp/TonguePin"
+  ],
   "note": ""
  },
  {
-  "n": 13,
-  "title": "Thumb: base post into the palm socket (M3 set screw), cross, metacarpal, phalanges",
+  "n": 14,
+  "title": "Thumb: base post into the palm socket (M2.5 set screw from the back of the palm), cross, metacarpal, phalanges",
   "items": [
    {
     "part": "thumb_base",
     "comp": "thumb_base",
     "dir": [
-     0,
-     -1,
-     0
+     -0.691622,
+     -0.066828,
+     -0.719161
     ],
     "dist": 30
    },
@@ -1046,7 +517,7 @@
     "comp": "thumb_cross",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 15
@@ -1056,7 +527,7 @@
     "comp": "thumb_mc",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
@@ -1066,7 +537,7 @@
     "comp": "thumb_pp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
@@ -1076,16 +547,31 @@
     "comp": "thumb_dp",
     "dir": [
      0,
-     1,
+     -1,
      0
     ],
     "dist": 25
    }
   ],
+  "hardware": [
+   "thumb_base/AbdBearingDorsal",
+   "thumb_base/AbdBearingPalmar",
+   "thumb_cross/AbdPin",
+   "thumb_cross/FlexHalfPinL",
+   "thumb_cross/FlexHalfPinR",
+   "thumb_mc/FlexBearingL",
+   "thumb_mc/FlexBearingR",
+   "thumb_mc/HingeBearingL",
+   "thumb_mc/HingeBearingR",
+   "thumb_pp/TonguePin",
+   "thumb_pp/HingeBearingL",
+   "thumb_pp/HingeBearingR",
+   "thumb_dp/TonguePin"
+  ],
   "note": ""
  },
  {
-  "n": 14,
+  "n": 15,
   "title": "Tendons: thread each from its anchor pocket back through the link channels, palm fan, flexion ribbon, carpal and wrist column to its mount socket (ring / little through their short CMC sheath); crimp at the anchor; forearm sheath over the line from the socket to the drum stop",
   "items": [
    {
@@ -1095,12 +581,14 @@
     "routes": "sheaths"
    }
   ],
+  "hardware": [],
   "note": ""
  },
  {
-  "n": 15,
+  "n": 16,
   "title": "Pretension: with the hand homed straight, turn each upper drum half until the extensor spring is compressed 11.5 mm (it then never goes slack: the worst loop shortening is 9.7 mm, the worst lengthening takes it to 19.1 mm of its 20.2 mm travel), tighten its two M2 clamp screws",
   "items": [],
+  "hardware": [],
   "note": ""
  }
 ]

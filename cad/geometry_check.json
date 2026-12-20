@@ -45,16 +45,7 @@
      ]
     ]
    ],
-   "exits_mm": [
-    [
-     1.1,
-     "thumb_ip_F"
-    ],
-    [
-     0.8,
-     "thumb_mcp_F"
-    ]
-   ]
+   "exits_mm": []
   },
   "carpal": {
    "n_open": 2,
