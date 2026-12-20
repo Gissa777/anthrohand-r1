@@ -1705,8 +1705,17 @@ def build_palm():
     # bosses round every bare channel and palm sheath stop (merge into the body where they run inside it)
     for k, pts in bare_chains("palm").items():
         channel_wall(p, k, pts, CH_R + 0.9)
+    # one pad per side holds every ring/little sheath stop on that side. Separate r 2.1 bosses at
+    # 3.3 mm pitch overlap almost parallel, and the kernel fails on their long, near-tangent seams
+    # (non-manifold edges, then an invalid solid). Separate per-digit pads would leave a 0.6 mm slit.
+    pads = {}
     for key, (stop, u) in sorted(PALM_STOPS.items()):
-        p.rod("StopBoss_" + key, add(stop, u, -2.0), add(stop, u, 6.5), SH_BOSS_R)
+        for pt in (add(stop, u, -2.0), add(stop, u, 6.5)):
+            pads.setdefault(key[-1], []).append(pt)
+    for role, pts in sorted(pads.items()):
+        lo = [min(q[i] for q in pts) - SH_BOSS_R for i in range(3)]
+        hi = [max(q[i] for q in pts) + SH_BOSS_R for i in range(3)]
+        p.box("StopPad" + role, (lo[0], hi[0]), (lo[1], hi[1]), (lo[2], hi[2]))
     # round over the nose face's palmar and dorsal edges (r 1.2): the ribbon bends over them at the
     # flexion limits
     ze, rr = RIB_Z + 0.2, 1.2
