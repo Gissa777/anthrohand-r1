@@ -1,0 +1,25 @@
+{
+ "step_mm": 0.5,
+ "gestures": {
+  "claw": [],
+  "dip_only": [],
+  "fist": [],
+  "hook": [],
+  "open": [],
+  "oppose_index": [],
+  "oppose_little": [],
+  "oppose_middle": [],
+  "oppose_ring": [],
+  "peace": [],
+  "point": [],
+  "relaxed": [],
+  "spread": [],
+  "tabletop": [],
+  "thumbs_up": [],
+  "wrist_extend": [],
+  "wrist_flex": [],
+  "wrist_wave_a": [],
+  "wrist_wave_b": []
+ },
+ "clear": true
+}

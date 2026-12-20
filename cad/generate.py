@@ -49,6 +49,18 @@ def sub(a, b):
 def dist(a, b):
     return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))
 
+def trim_end(pts, length):
+    """The polyline pts shortened by `length` along its own path at the far end (dropping any
+    points it passes), so the last segment keeps the path's direction."""
+    pts = [list(p) for p in pts]
+    while len(pts) > 2 and dist(pts[-2], pts[-1]) <= length:
+        length -= dist(pts[-2], pts[-1])
+        pts.pop()
+    d = dist(pts[-2], pts[-1])
+    if length >= d:
+        raise ValueError("trim_end: path shorter than the trim")
+    return pts[:-1] + [add(pts[-1], sub(pts[-2], pts[-1]), length / d)]
+
 def ident():
     return [[1.0 if i == j else 0.0 for j in range(4)] for i in range(4)]
 
@@ -220,9 +232,21 @@ def compact(obj):
     return re.sub(r"(?<=[\[:,])(-?\d+)\.0(?=[,\]}])", r"\1", json.dumps(obj, separators=(",", ":")))
 
 # ------------------------------------------------------------------ op builder
+AX_VEC = {"+x": [1, 0, 0], "-x": [-1, 0, 0], "+y": [0, 1, 0], "-y": [0, -1, 0], "+z": [0, 0, 1], "-z": [0, 0, -1]}
+
+
 class Part:
     def __init__(self, name):
         self.name, self.ops = name, []
+        self.hw = []          # hardware seated in this part: {"part", "label", "at", "axis", "dist"}
+
+    def place(self, hw, label, at, axis, dist=8.0, move=None):
+        """Record a hardware item (bearing, pin, motor...) seated in this part, at `at` with its mesh +z
+        along `axis`; it is installed by moving along `move` (default +axis; dist = exploded travel)."""
+        ax = AX_VEC[axis] if isinstance(axis, str) else norm(axis)
+        mv = ax if move is None else (AX_VEC[move] if isinstance(move, str) else norm(move))
+        self.hw.append({"part": hw, "label": label, "at": r3(at), "axis": r3(ax, 6), "move": r3(mv, 6),
+                        "dist": dist})
 
     def _f(self, typ, label, params, at, axis=None, mode="boss", centered=True):
         f = {"type": typ, "name": label, "params": params, "at": r3(at)}
@@ -275,6 +299,7 @@ class Part:
         the pocket runs `outward` (unit vector) into the material."""
         depth = brg["B"] + POCKET_EXTRA
         self.cyl(label, add(face_c, outward, depth / 2 - 0.001), outward, brg["D"] / 2 + BRG_FIT / 2, depth, "cut")
+        self.place("hw_bearing_" + brg["name"].lower(), label, add(face_c, outward, brg["B"] / 2), outward)
 
     # --- reusable joint halves -------------------------------------------------
     def fork_child(self, u):
@@ -353,6 +378,7 @@ class Part:
         x_face = side * (half_w + 0.6)
         self.box("LoopCrimpPocket", tuple(sorted((own_x, x_face))), (h - 1.15, h + 1.15), (-1.6, 1.6), "cut")
         self.cyl("TonguePinBore", (0, 0, 0), "+x", PIN - PRESS, 2 * half_w + 2, "cut")
+        self.place("hw_pin_2x12", "TonguePin", (0, 0, 0), "+x", 16.0)
 
     def clevis(self, px, py, w, b):
         self.cyl("ClevisEars", (px, py, 0), "+x", b, w)
@@ -566,9 +592,11 @@ def build_cross(name, u, anchor):
         cc["xyz".index(ax)] = s * (c + h / 2 - 0.001)
         p.cyl("RaceBoss" + tag, cc, "+" + ax, r, h)
     p.cyl("AbdPinBore", (0, 0, 0), "+z", u["pin"] - PRESS, 2 * c + 2, "cut")
+    p.place("hw_pin_2x12", "AbdPin", (0, 0, 0), "+z", 16.0)
     stop = u["pin"] + 0.3
     for s, tag in ((-1, "L"), (1, "R")):
         p.cyl("FlexPinBore" + tag, (s * (stop + (c + 1 - stop) / 2), 0, 0), "+x", u["pin"] - PRESS, c + 1 - stop, "cut")
+        p.place("hw_pin_2x5", "FlexHalfPin" + tag, (s * (stop + 2.5), 0, 0), [-s, 0, 0], 10.0)
         p.cyl("AbdTendon" + tag, (s * anchor[0], -0.3, anchor[1]), "+y", CH_R, 2 * c + 0.6, "cut")
     # the abduction pair is one line: in through one hole, across the front face, out through the other;
     # a crimp sleeve in the pocket at the middle of the front face locks it to the cross
@@ -697,7 +725,9 @@ def build_thumb_base():
     c0 = (0, -face - 4.0, 0)
     p.rod("MountPost", c0, add(c0, wl, THUMB_SOCK[1] - 0.4), 3.4)
     # guide block behind the head: the tendons arrive bare along the thumb axis from the wrist
-    p.box("GuideBlock", (-6.2, 6.2), (-face - 8.0, -face + 0.2), (zp - 1.6, zd + 1.6))
+    # +-5.4 wide: the channels at x = +-3.4 keep 1.4 mm walls, and the far palmar corner stays clear of
+    # the palm's carpal block (at +-6.2 it cut 0.1 mm into it)
+    p.box("GuideBlock", (-5.4, 5.4), (-face - 8.0, -face + 0.2), (zp - 1.6, zd + 1.6))
     p.fork_parent_cut(UJ, 0, 0)
     pts, _ = head_guides(p, "thumb_base", 0, 0, h0, "Cmc")
     yb = -face - 8.0
@@ -1175,6 +1205,8 @@ def build_carpal():
             p.rod("ChBoss_" + label, a_, b_, CH_R + 1.0, "boss", 0.4)
     # ---- cuts
     p.cyl("DevPinBore", (0, 0, 0), "+z", BRGW["d"] / 2 - PRESS, 2 * DEV_LUG_C[1] + 2.0, "cut")
+    for s, tag in ((1, "Top"), (-1, "Bot")):    # half pin: through the forearm tine bearing into the lug
+        p.place("hw_pin_3x8", "DevHalfPin" + tag, (0, 0, s * (DEV_LUG_F[1] - 4.0)), [0, 0, -s], 12.0)
     for s, tag in ((1, "R"), (-1, "L")):
         p.bearing_pocket("FlexBearing" + tag, (s * LUGC(s)[0], FY, 0), [s, 0, 0], BRGW)
         p.cyl("FlexPinSkin" + tag, (s * (LUGC(s)[0] + LUGC(s)[1]) / 2, FY, 0), "+x", BRGW["d"] / 2 + SKIN,
@@ -1223,6 +1255,13 @@ def build_forearm_mount():
         z0, z1 = sorted((s * (DEV_LUG_C[0] - 0.5), s * (DEV_LUG_C[1] + 0.5)))
         p.cyl("CarpalLugClear" + tag, (0, YD, (z0 + z1) / 2), "+z", LUG_R + 0.5, z1 - z0, "cut")
     mount_sockets(p)
+    # extensor springs, seated against the front end of their sockets, shown at the preload length
+    for key in sorted(WSLOT):
+        if key.endswith("_E"):
+            sx, sz = WSLOT[key]["sock"]
+            p.place("hw_spring", "spring_" + key, (sx, Y_SOCK - SPRING_SHOWN / 2, sz), "+y", 40.0)
+    for k, (sx, sz) in (("wrist_flex_E", WRIST_SOCK["E"]), ("wrist_dev_E", DEV_SOCK["E"])):
+        p.place("hw_spring", "spring_" + k, (sx, Y_SOCK - SPRING_SHOWN / 2, sz), "+y", 40.0)
     for label, a_, b_ in BARE.get("forearm_mount", []):
         channel(p, "Ch_" + label, a_, b_, CH_R, 0.05)
     cut_funnels(p)
@@ -1328,6 +1367,7 @@ def build_palm():
     for s, tag in ((1, "R"), (-1, "L")):
         p.cyl("FlexPinBore" + tag, (s * sum(LUGP(s)) / 2, 0, 0), "+x", BRGW["d"] / 2 - PRESS,
               LUGP(s)[1] - LUGP(s)[0] + 1.2, "cut")
+        p.place("hw_pin_3x8", "FlexHalfPin" + tag, (s * (LUGC(s)[1] - 4.0), 0, 0), [-s, 0, 0], 12.0)
     for d in ("index", "middle"):
         p.fork_parent_cut(UJ, *MCP[d])
     for d in ("ring", "little"):
@@ -1524,7 +1564,12 @@ def plan_routes(finger_routes, thumb_routes, mc_data, thumb_pts):
         else:
             palm_pts = fan[key]
             chain = w + [("palm", q) for q in palm_pts[1:]]
-            bare("palm", key, [w[-2][1]] + palm_pts)
+            pb = palm_pts
+            if key.startswith("thumb_"):
+                # the thumb guide block is on the thumb base: end the palm channel 1.5 mm short of its
+                # entry (a short free span), so the palm's channel bosses stay out of the block
+                pb = trim_end(palm_pts, 1.5)
+            bare("palm", key, [w[-2][1]] + pb)
         bare("forearm_mount", key, [q for c, q in chain if c == "forearm"])
         bare("carpal", key, [q for c, q in chain if c == "carpal"])
         g = WSLOT[key]
@@ -1767,6 +1812,15 @@ def build_forearm_frame(sheath_pts):
     combs = comb_stations()
     for i, yc in enumerate(combs):
         p.box("Comb%d" % (i + 1), (-DECK["x"] + 2.4, DECK["x"] - 2.4), (yc - 1.5, yc + 1.5), (zt - 0.1, 20.0))
+    # hardware seated on the frame: motors under the deck (shaft up through it), split drums on the
+    # shafts, the controller under the motors
+    dzz = drum_z()
+    for b in stop_blocks():
+        x, y = b["drum"]
+        p.place("hw_n20_motor", "motor_%02d" % b["slot"], (x, y, zt - t), "+z", 40.0)
+        p.place("drum_lower", "drumL_%02d" % b["slot"], (x, y, dzz["lower"]["bot"]), "+z", 20.0, "-z")
+        p.place("drum_upper", "drumU_%02d" % b["slot"], (x, y, dzz["upper"]["bot"]), "+z", 30.0, "-z")
+    p.place("hw_handctl_pcb", "pcb", (0, PCB["y_front"], z_pcb_top - PCB["t"]), "+z", 45.0)
     # ---- cuts
     for b in stop_blocks():
         x, y = b["drum"]
@@ -1873,6 +1927,10 @@ def build_hardware():
     p.box("EncoderPcb", (-m["w"] / 2 - 0.5, m["w"] / 2 + 0.5), (-m["h"] / 2 - 1.0, m["h"] / 2 + 1.0), (-m["len"], -24.0))
     p.cyl("Boss", (0, 0, 0.5), "+z", m["boss_r"], 1.0)
     p.cyl("Shaft", (0, 0, m["shaft_len"] / 2), "+z", m["shaft_r"], m["shaft_len"])
+    PARTS[p.name] = p
+    p = Part("hw_spring")                     # extensor series spring, at its preloaded length
+    p.cyl("Coil", (0, 0, 0), "+z", SPRING["od"] / 2, SPRING_SHOWN)
+    p.cyl("Bore", (0, 0, 0), "+z", SPRING["od"] / 2 - SPRING["wire_d"], SPRING_SHOWN + 1, "cut")
     PARTS[p.name] = p
     p = Part("hw_handctl_pcb")
     p.box("Board", (-PCB["w"] / 2, PCB["w"] / 2), (-PCB["l"], 0), (0, PCB["t"]))
@@ -2177,50 +2235,76 @@ def analyse(spec):
 
 
 # ------------------------------------------------------------------ assembly sequence
+def hardware_placements(spec):
+    """Every hardware item, per component that uses the part it is seated in: id, mesh part, component,
+    4x4 transform in the component frame (mesh +z along the seat axis), install direction, travel."""
+    out = []
+    for c in spec["components"]:
+        for h in PARTS[c["part"]].hw:
+            z = h["axis"]
+            x = norm(cross(z, [0, 0, 1])) if abs(z[2]) < 0.9 else norm(cross(z, [1, 0, 0]))
+            y = cross(z, x)
+            T = [[x[0], y[0], z[0], h["at"][0]], [x[1], y[1], z[1], h["at"][1]],
+                 [x[2], y[2], z[2], h["at"][2]], [0, 0, 0, 1]]
+            out.append({"id": "%s/%s" % (c["id"], h["label"]), "part": h["part"], "comp": c["id"],
+                        "T": [[round(v, 6) for v in row] for row in T], "dir": r3(h["move"], 6),
+                        "dist": h["dist"]})
+    return out
+
+
 def assembly_plan(spec):
     """Ordered build steps, each with the parts it installs, the hardware, and the insertion direction
     (component-local) the animation uses. Directions are along the pin / bearing axes, so a step that
     animates cleanly is one that can actually be done by hand in that order."""
     steps = []
 
-    def step(title, items, note=""):
-        steps.append({"n": len(steps) + 1, "title": title, "items": items, "note": note})
+    def step(title, items, note="", hw=()):
+        steps.append({"n": len(steps) + 1, "title": title, "items": items, "hardware": list(hw), "note": note})
+
+    hwp = spec.get("hardware_placements", [])
+
+    def hw_of(comps, prefix=None):
+        return [h["id"] for h in hwp if h["comp"] in comps and (prefix is None or h["id"].split("/")[1].startswith(prefix))]
+
+    def comp(cid, d, dist):
+        return {"part": COMP[cid]["part"], "comp": cid, "dir": d, "dist": dist}
 
     step("Print and check fits", [{"part": "fit_coupon", "comp": None}],
          "Print cad/ops/fit_coupon. A 682ZZ should press into one of the four pockets by thumb pressure and a "
          "2 mm pin should press into one of the bores; set BRG_FIT / PRESS in cad/generate.py from the one that fits.")
-    step("Motor deck: press 24 N20 motors into the deck and screw them (2 x M1.6 x 4 each)",
-         [{"part": "hw_n20_motor", "comp": "motor_%02d" % (i + 1), "dir": [0, 0, -1], "dist": 30} for i in range(24)])
-    step("Drums: lower half on each D shaft, flexor tied and wound; upper half on the hub, extensor tied",
-         [{"part": "drum_lower", "comp": "drumL_%02d" % (i + 1), "dir": [0, 0, 1], "dist": 20} for i in range(24)] +
-         [{"part": "drum_upper", "comp": "drumU_%02d" % (i + 1), "dir": [0, 0, 1], "dist": 28} for i in range(24)])
-    step("Controller: HandCtl PCB on four M3 posts, motor cables to J1-J24",
-         [{"part": "hw_handctl_pcb", "comp": "pcb", "dir": [0, 0, -1], "dist": 40}])
-    step("Forearm mount: extensor springs into the spring sockets, mount bolted to the frame end plate "
-         "(4 x M3 x 12 into heat-set inserts)",
-         [{"part": "forearm_mount", "comp": "forearm", "dir": [0, 1, 0], "dist": 40}])
-    step("Deviation hinge: 683ZZ into the two forearm tines; carpal lugs between the tines; 3 x 8 half pins "
-         "pressed through each bearing into the carpal lugs",
-         [{"part": "carpal", "comp": "carpal", "dir": [0, 1, 0], "dist": 30}])
-    step("Flexion hinge: 683ZZ into the two carpal tines; palm lugs between them; 3 x 8 half pins pressed "
-         "through each bearing into the palm lugs",
-         [{"part": "palm", "comp": "palm", "dir": [0, 1, 0], "dist": 40}])
-    step("Ring and little metacarpals: 682ZZ into the palm clevis ears, tongue in, 2 x 12 pin",
-         [{"part": "ring_mc", "comp": "ring_mc", "dir": [0, 1, 0], "dist": 25},
-          {"part": "little_mc", "comp": "little_mc", "dir": [0, 1, 0], "dist": 25}])
+    step("Forearm frame: heat-set inserts (4 x M3 in the end plate, 4 x M3 in the PCB posts)",
+         [comp("forearm_frame", [0, 0, -1], 60)])
+    step("Motor deck: 24 N20 motors up into the deck from below, 2 x M1.6 x 4 each",
+         [], hw=hw_of(["forearm_frame"], "motor_"))
+    step("Drums: lower half on each D shaft (flexor tied in its groove), upper half on the hub "
+         "(extensor tied), clamp screws loose",
+         [], hw=hw_of(["forearm_frame"], "drumL_") + hw_of(["forearm_frame"], "drumU_"))
+    step("Controller: HandCtl PCB onto the four posts from below (4 x M3 x 6), motor cables to J1-J24",
+         [], hw=hw_of(["forearm_frame"], "pcb"))
+    step("Forearm mount: 683ZZ into the two deviation tines, extensor springs into the spring sockets; "
+         "mount onto the frame end plate (4 x M3 x 12)",
+         [comp("forearm", [0, -1, 0], 50)], hw=hw_of(["forearm"]))
+    step("Deviation hinge: 683ZZ into the two carpal flexion tines; carpal lugs between the forearm tines; "
+         "3 x 8 half pins pressed through each tine bearing into the carpal lugs",
+         [comp("carpal", [0, -1, 0], 35)], hw=hw_of(["carpal"]))
+    step("Flexion hinge: palm lugs between the carpal tines; 3 x 8 half pins pressed through each tine "
+         "bearing into the palm lugs; 682ZZ into the palm clevis ears and knuckle heads",
+         [comp("palm", [0, -1, 0], 45)], hw=hw_of(["palm"]))
+    step("Ring and little metacarpals: tongue into the palm clevis, 2 x 12 pin",
+         [comp("ring_mc", [0, -1, 0], 25), comp("little_mc", [0, -1, 0], 25)],
+         hw=hw_of(["ring_mc", "little_mc"]))
     for d in FINGERS:
+        cs = [d + "_cross", d + "_pp", d + "_mp", d + "_dp"]
         step("%s finger: knuckle cross (2 x 12 pin vertical, bearings in the head ears), proximal phalanx over "
-             "the cross (two 2 x 5 half pins), then middle and distal phalanges (2 x 12 pins)" % d.capitalize(),
-             [{"part": "cross_mcp", "comp": d + "_cross", "dir": [0, 1, 0], "dist": 15},
-              {"part": d + "_pp", "comp": d + "_pp", "dir": [0, 1, 0], "dist": 25},
-              {"part": d + "_mp", "comp": d + "_mp", "dir": [0, 1, 0], "dist": 25},
-              {"part": d + "_dp", "comp": d + "_dp", "dir": [0, 1, 0], "dist": 25}])
-    step("Thumb: base post into the palm socket (M3 set screw), cross, metacarpal, phalanges",
-         [{"part": "thumb_base", "comp": "thumb_base", "dir": [0, -1, 0], "dist": 30},
-          {"part": "cross_mcp", "comp": "thumb_cross", "dir": [0, 1, 0], "dist": 15},
-          {"part": "thumb_mc", "comp": "thumb_mc", "dir": [0, 1, 0], "dist": 25},
-          {"part": "thumb_pp", "comp": "thumb_pp", "dir": [0, 1, 0], "dist": 25},
-          {"part": "thumb_dp", "comp": "thumb_dp", "dir": [0, 1, 0], "dist": 25}])
+             "the cross (two 2 x 5 half pins), then middle and distal phalanges (682ZZ, 2 x 12 pins)" % d.capitalize(),
+             [comp(c, [0, -1, 0], 15 if c.endswith("cross") else 25) for c in cs], hw=hw_of(cs))
+    x_, y_, z_, cb_, w_ = thumb_mount()
+    wl = [dot(w_, x_), dot(w_, y_), dot(w_, z_)]
+    cs = ["thumb_cross", "thumb_mc", "thumb_pp", "thumb_dp"]
+    step("Thumb: base post into the palm socket (M2.5 set screw from the back of the palm), cross, "
+         "metacarpal, phalanges",
+         [comp("thumb_base", r3(wl, 6), 30)] + [comp(c, [0, -1, 0], 15 if c.endswith("cross") else 25) for c in cs],
+         hw=hw_of(["thumb_base"] + cs))
     step("Tendons: thread each from its anchor pocket back through the link channels, palm fan, flexion "
          "ribbon, carpal and wrist column to its mount socket (ring / little through their short CMC sheath); "
          "crimp at the anchor; forearm sheath over the line from the socket to the drum stop",
@@ -2234,6 +2318,7 @@ def assembly_plan(spec):
 
 
 SPRING = {"wire_d": 0.3, "od": 2.5, "free_l": 25.0, "coils_total": 16, "coils_active": 14, "G": 79000.0}
+SPRING_SHOWN = 13.5     # length drawn in the assembly: free 25 mm less the 11.5 mm preload
 
 
 def spring_spec(spec):
@@ -2298,6 +2383,7 @@ def main():
     spec["hardware"] = {"bearing_hand": BRG, "bearing_wrist": BRGW, "motor": MOTOR, "drum_radius_mm": DRUM_R,
                         "pcb": PCB, "z_pcb_top": round(z_pcb, 3), "motor_slots": motor_slots(),
                         "drum_heights": drum_z(), "actuator_layout": FA}
+    spec["hardware_placements"] = hardware_placements(spec)
     os.makedirs(os.path.join(ROOT, "design"), exist_ok=True)
     with open(os.path.join(ROOT, "design", "hand_spec.json"), "w") as f:
         json.dump(spec, f, indent=1)
@@ -2315,8 +2401,17 @@ def main():
               "sheath_r": SH_R}
     with open(os.path.join(ROOT, "cad", "routes.json"), "w") as f:
         json.dump(routes, f, indent=1)
+    plan = assembly_plan(spec)
     with open(os.path.join(ROOT, "cad", "assembly.json"), "w") as f:
-        json.dump(assembly_plan(spec), f, indent=1)
+        json.dump(plan, f, indent=1)
+    # compact copies for the web viewer (docs/)
+    view = {"tendons": [{"name": t["name"], "joint": t["joint"], "role": t["role"], "chains": t["chains"]}
+                        for t in TENDONS],
+            "sheaths": [{"name": s["name"], "kind": s["kind"], "points": s["points"]} for s in SHEATHS]}
+    with open(os.path.join(ROOT, "docs", "routes_view.json"), "w") as f:
+        json.dump(view, f, separators=(",", ":"))
+    with open(os.path.join(ROOT, "docs", "assembly.json"), "w") as f:
+        json.dump(plan, f, separators=(",", ":"))
     print("parts:", len(PARTS), "components:", len(spec["components"]), "dof:", spec["dof"],
           "tendons:", len(TENDONS), "sheaths:", len(SHEATHS))
     print("forearm length (wrist flexion axis to frame back): %.0f mm" % -(ROWS[-1] - 14.0))
