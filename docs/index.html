@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANTHROHAND-R1 — anatomical robot hand, live kinematics</title>
+<title>ANTHROHAND-R1 R6 integration: tendon-driven robot hand, kinematics and assembly</title>
 <style>
   :root {
     --bg: #f3f1ec; --panel: #fbfaf7; --ink: #1d1f23; --muted: #6a6d75; --line: #dcd8cf;
@@ -16,27 +16,30 @@
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body { background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
-         display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
+         display: grid; grid-template-columns: minmax(0, 1fr) 370px; }
   #stage { position: relative; min-height: 100vh; }
   canvas { display: block; width: 100%; height: 100%; }
-  #title { position: absolute; left: 20px; top: 16px; pointer-events: none; }
+  #title { position: absolute; left: 20px; top: 16px; pointer-events: none; max-width: 70%; }
   #title h1 { margin: 0; font-size: 20px; letter-spacing: .02em; }
   #title p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
-  #status { position: absolute; left: 20px; bottom: 16px; color: var(--muted); font-size: 12px;
+  #caption { position: absolute; left: 20px; right: 20px; bottom: 40px; font-size: 15px; max-width: 760px;
+             text-wrap: pretty; pointer-events: none; }
+  #caption b { color: var(--accent); font-variant-numeric: tabular-nums; }
+  #status { position: absolute; left: 20px; bottom: 14px; color: var(--muted); font-size: 12px;
             font-variant-numeric: tabular-nums; }
   aside { background: var(--panel); border-left: 1px solid var(--line); height: 100vh; overflow-y: auto;
           padding: 16px 16px 40px; }
   h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
        margin: 18px 0 8px; font-weight: 600; }
   h2:first-child { margin-top: 0; }
-  h2 small { text-transform: none; letter-spacing: 0; font-weight: 400; }
   .row { display: flex; flex-wrap: wrap; gap: 6px; }
   button { font: inherit; color: var(--ink); background: var(--chip); border: 1px solid var(--line);
            border-radius: 6px; padding: 5px 10px; cursor: pointer; }
   button:hover { border-color: var(--accent); }
   button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-  label.check { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  label.check { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; }
   details { border-top: 1px solid var(--line); padding: 6px 0; }
   details:last-of-type { border-bottom: 1px solid var(--line); }
   summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
@@ -48,7 +51,14 @@
   td, th { text-align: left; padding: 3px 0; border-bottom: 1px solid var(--line); }
   td:last-child, th:last-child { text-align: right; }
   .note { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+  ol#steps { margin: 0; padding-left: 22px; font-size: 13px; }
+  ol#steps li { margin: 3px 0; cursor: pointer; color: var(--muted); }
+  ol#steps li.done { color: var(--ink); }
+  ol#steps li.now { color: var(--accent); font-weight: 600; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 5px; }
   a { color: var(--accent); }
+  [hidden] { display: none !important; }
   @media (max-width: 820px) {
     body { grid-template-columns: 1fr; grid-template-rows: 62vh auto; }
     #stage { min-height: 62vh; } aside { height: auto; border-left: 0; border-top: 1px solid var(--line); }
@@ -64,32 +74,53 @@
 <body>
 <div id="stage">
   <div id="title">
-    <h1>ANTHROHAND-R1</h1>
-    <p>Left hand · 24 joints, 24 tendon-drive servos · geometry exported from the CAD parts · drag to orbit</p>
+    <h1>ANTHROHAND-R1 · R6 integration</h1>
+    <p id="subtitle">Left hand · 24 joints · 24 N20 gearmotors on split capstan drums · 48 routed tendons · drag to orbit</p>
   </div>
+  <div id="caption"></div>
   <div id="status">loading…</div>
 </div>
 <aside>
-  <h2>Gestures</h2>
-  <div class="row" id="gestures"></div>
-  <label class="check"><input type="checkbox" id="demo" checked> Play the demo sequence</label>
-  <label class="check"><input type="checkbox" id="bay" checked> Show the forearm actuator bay</label>
-  <h2>Grip by motor current <small>(simulated)</small></h2>
-  <label class="joint"><span>strength</span><input type="range" id="strength" min="5" max="100" value="30" aria-label="grip strength"><output id="strengthOut"></output></label>
-  <label class="joint"><span>object size</span><input type="range" id="objsize" min="20" max="90" value="55" aria-label="object size"><output id="objOut"></output></label>
-  <div class="row"><button id="gripBtn">Grip</button><button id="releaseBtn">Release</button></div>
-  <p class="note" id="gripNote">Fingers close until they meet the object, then each servo holds its current ceiling.
-    The encoders report where every joint stopped.</p>
-  <h2>Joints (degrees)</h2>
-  <div id="joints"></div>
-  <h2>Actuators: drum angle and current</h2>
-  <details><summary>24 servos, one per joint</summary>
-  <table id="acts"><tr><th>#  joint</th><th>drum</th><th>mA</th></tr></table></details>
-  <h2>Thumb opposition reach</h2>
-  <table id="reach"><tr><th>Thumb tip to</th><th>gap, mm</th></tr></table>
-  <p class="note">Solved inside the joint limits by <code>design/gestures.py</code>. The target is a tip pinch with the two rounded fingertips 1 mm apart, without any link passing through another. The table is the solver's simplified model; measured on the CAD bodies the gaps are 1.8 to 3.9 mm and nothing overlaps.</p>
-  <p class="note">Design-stage model: not yet built or load-tested.
-    <a href="https://github.com/Gissa777/anthrohand-r1">Source, CAD and bill of materials</a>.</p>
+  <div class="tabs" role="tablist">
+    <button id="tabMove" class="on" role="tab">Motion</button>
+    <button id="tabDrive" role="tab">Drive</button>
+    <button id="tabBuild" role="tab">Assembly</button>
+  </div>
+  <label class="check"><input type="checkbox" id="xray"> X-ray (see the tendons inside the links)</label>
+  <label class="check"><input type="checkbox" id="showTendons" checked> Tendons and sheaths</label>
+  <label class="check"><input type="checkbox" id="wiring"> Wiring view · hide PCB and guard</label>
+  <label class="check"><input type="checkbox" id="showHw" checked> Bearings, pins and springs</label>
+  <div class="legend"><span><i style="background:#d2462f"></i>flexor side</span><span><i style="background:#2f6fd2"></i>extensor side</span><span><i style="background:#8a8f98"></i>PTFE sheath</span></div>
+
+  <section id="paneMove">
+    <h2>Gestures</h2>
+    <div class="row" id="gestures"></div>
+    <label class="check"><input type="checkbox" id="demo" checked> Play the demo sequence</label>
+    <h2>Joints (degrees)</h2>
+    <div id="joints"></div>
+  </section>
+
+  <section id="paneDrive" hidden>
+    <h2>Actuators</h2>
+    <p class="note">One N20 1:150 gearmotor per joint. Each drum carries the joint's flexor in its lower groove
+      and its extensor in the upper one, so a drum turn pulls one side and pays out the other. Drum angle comes
+      from the moment-arm model in <code>design/hand_spec.json</code>; counts are the hall encoder at
+      4200 per output revolution.</p>
+    <table id="acts"><tr><th>#  joint</th><th>drum</th><th>counts</th></tr></table>
+  </section>
+
+  <section id="paneBuild" hidden>
+    <h2>Assembly sequence</h2>
+    <div class="row"><button id="bPrev">◀ Step</button><button id="bPlay" class="on">Play</button><button id="bNext">Step ▶</button></div>
+    <label class="joint"><span>speed</span><input type="range" id="bSpeed" min="0.3" max="3" step="0.1" value="1" aria-label="assembly speed"><output id="bSpeedOut"></output></label>
+    <ol id="steps"></ol>
+    <p class="note">Every part moves in along the direction it is really installed, set where its seat is
+      cut in <code>cad/generate.py</code>: bearings along their pocket, pins along their bore,
+      drums down the motor shaft, links onto their pin.</p>
+  </section>
+
+  <p class="note">Design-stage model, not yet built or load-tested.
+    <a href="https://github.com/Gissa777/anthrohand-r1">Source, CAD, PCB and bill of materials</a>.</p>
 </aside>
 
 <script type="module">
@@ -100,119 +131,232 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 const params = new URLSearchParams(location.search);
 const stage = document.getElementById('stage');
 const status = document.getElementById('status');
-const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+const caption = document.getElementById('caption');
+const dark = matchMedia('(prefers-color-scheme: dark)').matches && !params.get('capture');
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 stage.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(dark ? 0x15171b : 0xf3f1ec);
-const camera = new THREE.PerspectiveCamera(32, 1, 1, 5000);
-camera.position.set(190, 150, 330);
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 6000);
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 82, 0);
 controls.enableDamping = true;
 scene.add(new THREE.HemisphereLight(0xffffff, dark ? 0x30343c : 0xb9b2a4, 1.15));
-const key = new THREE.DirectionalLight(0xffffff, 1.6);
-key.position.set(160, 260, 300);
-scene.add(key);
-const rim = new THREE.DirectionalLight(0xffe2cc, 0.7);
-rim.position.set(-220, 60, -260);
-scene.add(rim);
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(160, 260, 300); scene.add(key);
+const rim = new THREE.DirectionalLight(0xffe2cc, 0.7); rim.position.set(-220, 60, -260); scene.add(rim);
 
+const std = (color, rough = 0.6, metal = 0.05) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
 const MAT = {
-  link: new THREE.MeshStandardMaterial({ color: 0xe9e4d8, roughness: 0.62, metalness: 0.02 }),
-  palm: new THREE.MeshStandardMaterial({ color: 0xd9d2c2, roughness: 0.66, metalness: 0.02 }),
-  cross: new THREE.MeshStandardMaterial({ color: 0xb4532a, roughness: 0.5, metalness: 0.15 }),
-  mount: new THREE.MeshStandardMaterial({ color: 0x4b505a, roughness: 0.55, metalness: 0.3 }),
-  servo: new THREE.MeshStandardMaterial({ color: 0x2b2e35, roughness: 0.5, metalness: 0.2 }),
-  mark: new THREE.MeshStandardMaterial({ color: 0xe08a5b, roughness: 0.5, metalness: 0.1 }),
+  link: std(0xe9e4d8, 0.62), palm: std(0xd9d2c2, 0.66), cross: std(0xb4532a, 0.5, 0.15),
+  mount: std(0x4b505a, 0.55, 0.3), frame: std(0x5d636e, 0.6, 0.2), drum: std(0xc9a227, 0.45, 0.2),
+  motor: std(0xb8bcc4, 0.35, 0.7), pcb: std(0x1f6b3a, 0.55, 0.1), steel: std(0xd4d8de, 0.25, 0.9),
+  spring: std(0x9aa3ad, 0.3, 0.8),
 };
-const matFor = part => part.startsWith('cross') ? MAT.cross
-  : part === 'servo_bank' ? MAT.servo
-  : part.startsWith('forearm') ? MAT.mount
+const padMaterial = std(0xc86140, 0.84);
+const harnessParts = ['zh', 'contacts', 'bundles', ...Array.from({length:6}, (_,i) => 'lead'+(i+1))];
+const wireMaterials = new Map(harnessParts.map((n,i) => [n, std([0xfaf1de,0xcbaa58,0x364856,0xc54235,0x151718,0x278164,0x5188dc,0xe68c26,0x8c7d9b][i],0.56)]));
+const matFor = part => wireMaterials.get(part) || (part === 'controller' ? MAT.pcb : originalMaterial(part));
+const originalMaterial = part => part.endsWith("_pad") ? padMaterial : part.startsWith('cross') ? MAT.cross
+  : part === 'forearm_frame' ? MAT.frame : part.startsWith('forearm') || part === 'carpal' ? MAT.mount
+  : part.startsWith('drum') ? MAT.drum : part === 'hw_n20_motor' ? MAT.motor : part === 'hw_handctl_pcb' ? MAT.pcb
+  : part === 'hw_spring' ? MAT.spring : part.startsWith('hw_') ? MAT.steel
   : (part === 'palm' || part.endsWith('_mc') && !part.startsWith('thumb') || part === 'thumb_base') ? MAT.palm : MAT.link;
+const xrayMats = new Map();
+const xrayOf = m => {
+  if (!xrayMats.has(m)) { const x = m.clone(); x.transparent = true; x.opacity = 0.16; x.depthWrite = false; xrayMats.set(m, x); }
+  return xrayMats.get(m);
+};
 
-const [spec, lib] = await Promise.all([
-  fetch('hand_spec.json').then(r => r.json()),
-  fetch('gestures.json').then(r => r.json()),
-]);
+const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+const [spec, lib, routes, plan] = await Promise.all([get('hand_spec.json'), get('gestures.json'), get('routes_view.json'), get('assembly.json')]);
 
-// ---- build the kinematic tree: parent -> fixed transform -> joint rotation -> mesh
+// ---------------------------------------------------------------- scene graph
 const loader = new STLLoader();
 const geoCache = new Map();
 const loadGeo = part => {
-  if (!geoCache.has(part)) geoCache.set(part, loader.loadAsync(`meshes/${part}.stl`).then(g => { g.computeVertexNormals(); return g; }));
+  const revised = /_(pp|mp|dp|dp_pad)$/.test(part) || part === "thumb_mc" || part.startsWith("fan_");
+  if (!geoCache.has(part)) geoCache.set(part, loader.loadAsync(`meshes/${(part === "controller" || part === "forearm_frame" || harnessParts.includes(part)) ? "r6/" : ["hw_clamp_washer","hw_clamp_screw","palm","carpal","forearm_mount","little_mc","ring_mc","forearm_frame","fan_dorsal","thumb_base","drum_lower","drum_upper","mantle"].includes(part) ? "r5/" : revised ? "r4/" : ""}${part}.stl`).then(g => { g.computeVertexNormals(); return g; }));
   return geoCache.get(part);
 };
-const nodes = {}, joints = {}, bayParts = [];
-const bayBox = document.getElementById('bay');
-if (params.get('bay') === '0') bayBox.checked = false;
-const root = new THREE.Group();
-scene.add(root);
-let loaded = 0;
-const pending = [];
+const root = new THREE.Group(); scene.add(root);
+const nodes = {}, joints = {}, comps = {}, meshes = [], pending = [];
+let missing = new Set();
+const addMesh = (part, parent, isHw) => {
+  const holder = new THREE.Group(); parent.add(holder);
+  const rec = { part, holder, mesh: null, mat: matFor(part), isHw };
+  meshes.push(rec);
+  pending.push(loadGeo(part).then(g => {
+    rec.mesh = new THREE.Mesh(g, rec.mat); holder.add(rec.mesh); applyLook();
+  }).catch(() => { missing.add(part); }));
+  return rec;
+};
 for (const c of spec.components) {
   const fixed = new THREE.Group();
-  const m = new THREE.Matrix4().set(...c.T_parent.flat());
   fixed.matrixAutoUpdate = false;
-  fixed.matrix.copy(m);
-  const jointNode = new THREE.Group();
-  fixed.add(jointNode);
+  fixed.matrix.copy(new THREE.Matrix4().set(...c.T_parent.flat()));
+  const jn = new THREE.Group(); fixed.add(jn);
   (c.parent ? nodes[c.parent] : root).add(fixed);
-  nodes[c.id] = jointNode;
-  if (c.joint) joints[c.joint] = { node: jointNode, axis: new THREE.Vector3(...c.axis).normalize(), limits: c.limits, rest: c.rest, comp: c.id };
-  pending.push(loadGeo(c.part).then(g => {
-    const mesh = new THREE.Mesh(g, matFor(c.part));
-    if (c.part === 'servo_bank' || c.part === 'forearm_frame') { bayParts.push(mesh); mesh.visible = bayBox.checked; }
-    jointNode.add(mesh);
-    status.textContent = ++loaded < spec.components.length ? `loading meshes ${loaded}/${spec.components.length}` : '';
-  }).catch(() => { status.textContent = `missing mesh: ${c.part}.stl`; }));
+  nodes[c.id] = jn;
+  if (c.joint) joints[c.joint] = { node: jn, axis: new THREE.Vector3(...c.axis).normalize(), limits: c.limits, rest: c.rest, comp: c.id };
+  comps[c.id] = { c, rec: addMesh(c.part, jn, false) };
+  if (c.part.endsWith('_dp')) addMesh(c.part + '_pad', comps[c.id].rec.holder, false);
+  if (c.part === "forearm_frame") addMesh("mantle", comps[c.id].rec.holder, false);
+  if (c.part === "palm") addMesh("fan_dorsal", comps[c.id].rec.holder, false);
+}
+// hardware: bearings, pins, springs, motors, drums, PCB
+const hw = {};
+// Distinguish repeated labels on the two fixed metacarpals in both lists.
+const uniqueLabels = () => {
+  const count = new Map();
+  return id => {
+    const n = count.get(id) || 0;
+    count.set(id, n + 1);
+    return n ? id + '#' + n : id;
+  };
+};
+const hardwareKey = uniqueLabels(), stepKey = uniqueLabels();
+for (const s of plan) s.hardware = (s.hardware || []).map(stepKey);
+for (const h of spec.hardware_placements || []) {
+  const g = new THREE.Group(); g.matrixAutoUpdate = false;
+  g.matrix.copy(new THREE.Matrix4().set(...h.T.flat()));
+  nodes[h.comp].add(g);
+  const spin = new THREE.Group(); g.add(spin);
+  const pcb = h.part === 'hw_handctl_pcb';
+  if (pcb) g.matrix.identity(); // R6 uses assembly coordinates from the populated board export.
+  const rec = addMesh(pcb ? 'controller' : h.part, spin, !/^(drum|hw_n20|hw_handctl)/.test(h.part));
+  if (pcb) for (const part of harnessParts) addMesh(part,rec.holder,true);
+  hw[hardwareKey(h.id)] = { h, g, spin, rec };
+  if (h.part === 'drum_upper') {
+    addMesh('hw_clamp_washer', rec.holder, true).holder.position.z = 4.8;
+    addMesh('hw_clamp_screw', rec.holder, true).holder.position.z = 5.3;
+  }
+}
+// drums by actuator
+const drumsOf = {};
+for (const [id, x] of Object.entries(hw)) {
+  const m = id.match(/drum[LU]_(\d+)$/);
+  if (m) (drumsOf[+m[1]] ||= []).push(x);
 }
 
-// ---- pose state
-const q = {}, from = {}, to = {};
-for (const [name, j] of Object.entries(joints)) q[name] = from[name] = to[name] = j.rest;
-const resolve = pose => {
-  const out = {};
-  for (const [name, j] of Object.entries(joints)) out[name] = name in pose ? pose[name] : j.rest;
-  return out;
+// ---------------------------------------------------------------- tendons and sheaths
+const lineGroup = new THREE.Group(); scene.add(lineGroup);
+const segs = [];                                  // [nodeA, localA, nodeB, localB]
+const colors = [];
+const C_F = new THREE.Color(0xd2462f), C_E = new THREE.Color(0x2f6fd2), C_S = new THREE.Color(0x8a8f98);
+const pushPoly = (pts, col) => {
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [ca, pa] = pts[i], [cb, pb] = pts[i + 1];
+    if (!nodes[ca] || !nodes[cb]) continue;
+    segs.push([nodes[ca], new THREE.Vector3(...pa), nodes[cb], new THREE.Vector3(...pb)]);
+    colors.push(col.r, col.g, col.b, col.r, col.g, col.b);
+  }
 };
-// ---- actuators: drum angle = sum(moment arm x joint angle) / drum radius; a spoke on every drum shows it
-const STALL = { 'XL330-M288-T': 1470, 'XC330-M288-T': 1800 };
-const drumDeg = a => a.path.reduce((s, p) => s + p.arm_mm * (q[p.joint] - joints[p.joint].rest), 0) / a.drum_radius_mm;
-const contact = {};                       // joint -> held current (mA) while gripping
-const spokes = [];
-for (const a of spec.actuators) {
-  const g = new THREE.Group();
-  g.position.set(...a.drum_at);
-  const bar = new THREE.Mesh(new THREE.BoxGeometry(13, 2.2, 1.2), MAT.mark);
-  bar.position.z = a.drum_axis[2] * 4.2;
-  g.add(bar);
-  nodes.forearm.add(g);
-  spokes.push({ a, g });
-  bayParts.push(bar);
+const tendonRange = [0, 0];
+for (const t of routes.tendons) for (const ch of t.chains) pushPoly(ch, t.role === 'F' ? C_F : C_E);
+tendonRange[1] = segs.length;
+const tendonSegs = segs.length;
+for (const s of routes.sheaths) {
+  const pts = s.points;
+  if (s.kind === "forearm" && s.name.endsWith("_E")) {
+    const [node, [x, , z]] = pts.at(-1);
+    pushPoly([...pts.filter(([,p]) => p[1] < -98.5), [node,[x,-98.5,z]]], C_S);
+  } else pushPoly(pts, C_S);
 }
-const applyPose = () => {
-  for (const [name, j] of Object.entries(joints)) j.node.quaternion.setFromAxisAngle(j.axis, THREE.MathUtils.degToRad(q[name]));
+const lpos = new Float32Array(segs.length * 6);
+const lgeo = new THREE.BufferGeometry();
+lgeo.setAttribute('position', new THREE.BufferAttribute(lpos, 3));
+lgeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+const lmat = new THREE.LineBasicMaterial({ vertexColors: true, depthTest: true });
+const lines = new THREE.LineSegments(lgeo, lmat);
+lines.frustumCulled = false;
+lineGroup.add(lines);
+const va = new THREE.Vector3(), vb = new THREE.Vector3();
+const updateLines = () => {
+  root.updateMatrixWorld(true);
+  for (let i = 0; i < segs.length; i++) {
+    const [na, pa, nb, pb] = segs[i];
+    va.copy(pa).applyMatrix4(na.matrixWorld); vb.copy(pb).applyMatrix4(nb.matrixWorld);
+    lpos.set([va.x, va.y, va.z, vb.x, vb.y, vb.z], i * 6);
+  }
+  lgeo.attributes.position.needsUpdate = true;
 };
-let t0 = 0, dur = 0, current = 'open';
+const setLineDraw = (frac, sheathsToo = true) => {
+  const n = Math.round(tendonSegs * frac);
+  lgeo.setDrawRange(0, (sheathsToo ? segs.length : n) * 2);
+  if (frac < 1) lgeo.setDrawRange(0, n * 2);
+};
+
+// ---------------------------------------------------------------- pose
+const q = {}, from = {}, to = {};
+for (const [n, j] of Object.entries(joints)) q[n] = from[n] = to[n] = j.rest;
+const resolve = pose => { const o = {}; for (const [n, j] of Object.entries(joints)) o[n] = n in pose ? pose[n] : j.rest; return o; };
+const applyPose = () => { for (const [n, j] of Object.entries(joints)) j.node.quaternion.setFromAxisAngle(j.axis, THREE.MathUtils.degToRad(q[n])); };
+const drumDeg = a => THREE.MathUtils.radToDeg(a.path.reduce((s, p) => s + p.arm_mm * THREE.MathUtils.degToRad(q[p.joint] - joints[p.joint].rest), 0) / a.drum_radius_mm);
+const spinDrums = () => {
+  for (const a of spec.actuators) for (const d of drumsOf[a.id] || []) d.spin.rotation.z = THREE.MathUtils.degToRad(drumDeg(a));
+};
+
+// ---------------------------------------------------------------- look
+const xray = document.getElementById('xray'), showT = document.getElementById('showTendons'), showHw = document.getElementById('showHw');
+if (params.get('xray') === '1') xray.checked = true;
+const wiring = document.getElementById('wiring');
+wiring.checked = params.get('view') === 'wiring';
+wiring.onchange = () => {
+  applyLook();
+  flyTo(wiring.checked ? VIEW.wiring : VIEW.hand);
+};
+const applyLook = () => {
+  for (const r of meshes) if (r.mesh && ['controller','mantle'].includes(r.part)) r.mesh.visible = !wiring.checked;
+  for (const r of meshes) if (r.mesh) r.mesh.material = xray.checked && !r.part.startsWith('hw_') && !r.part.startsWith('drum') ? xrayOf(r.mat) : r.mat;
+  lines.visible = showT.checked && lineVisible;
+  for (const x of Object.values(hw)) x.g.visible = (showHw.checked || !x.rec.isHw) && x.vis !== false;
+};
+let lineVisible = true;
+xray.onchange = showT.onchange = showHw.onchange = applyLook;
+
+// ---------------------------------------------------------------- views
+const VIEW = {
+  wiring: { pos: [110,-215,-430], target: [0,-255,-30] },
+  hand: { pos: [175, 150, 500], target: [20, 84, 0] },
+  palm: { pos: [-150, 135, -500], target: [20, 84, 0] },
+  drive: { pos: [270, 25, 480], target: [0, -210, -10] },
+  wrist: { pos: [150, 90, 140], target: [0, -30, 0] },
+};
+let camGoal = null;
+const flyTo = (v, inst = false) => {
+  camGoal = { pos: new THREE.Vector3(...v.pos), target: new THREE.Vector3(...v.target) };
+  if (inst) { camera.position.copy(camGoal.pos); controls.target.copy(camGoal.target); camGoal = null; }
+};
+flyTo(VIEW.hand, true);
+
+// ---------------------------------------------------------------- tabs
+let mode = 'move';
+const panes = { move: 'paneMove', drive: 'paneDrive', build: 'paneBuild' };
+const tabs = { move: 'tabMove', drive: 'tabDrive', build: 'tabBuild' };
+const setMode = m => {
+  mode = m;
+  for (const [k, id] of Object.entries(panes)) document.getElementById(id).hidden = k !== m;
+  for (const [k, id] of Object.entries(tabs)) document.getElementById(id).classList.toggle('on', k === m);
+  caption.textContent = '';
+  if (m === 'build') { startBuild(0); }
+  else { showAll(); flyTo(m === 'drive' ? VIEW.drive : VIEW.hand); }
+};
+for (const [k, id] of Object.entries(tabs)) document.getElementById(id).onclick = () => setMode(k);
+
+// ---------------------------------------------------------------- motion pane
+let t0 = 0, dur = 0, destination = '';
+const progress = (name, joint, k) => name === 'fist' && joint.startsWith('thumb_') ? k * k : k;
 const goTo = (name, seconds = 0.9) => {
-  current = name;
-  Object.assign(from, q);
-  Object.assign(to, resolve(lib.gestures[name] || {}));
+  destination = name;
+  Object.assign(from, q); Object.assign(to, resolve(lib.gestures[name] || {}));
   t0 = performance.now(); dur = seconds * 1000;
   for (const b of document.querySelectorAll('#gestures button')) b.classList.toggle('on', b.dataset.g === name);
 };
-
-// ---- controls
 const gbox = document.getElementById('gestures');
 for (const name of Object.keys(lib.gestures)) {
-  const b = document.createElement('button');
-  b.textContent = name.replaceAll('_', ' ');
-  b.dataset.g = name;
-  b.onclick = () => { demo.checked = false; for (const k in contact) delete contact[k]; goTo(name); };
-  gbox.append(b);
+  const b = document.createElement('button'); b.textContent = name.replaceAll('_', ' '); b.dataset.g = name;
+  b.onclick = () => { demo.checked = false; goTo(name); }; gbox.append(b);
 }
 const demo = document.getElementById('demo');
 const groups = { Wrist: n => n.startsWith('wrist'), Thumb: n => n.startsWith('thumb'), Index: n => n.startsWith('index'),
@@ -220,35 +364,20 @@ const groups = { Wrist: n => n.startsWith('wrist'), Thumb: n => n.startsWith('th
 const sliders = {};
 const jbox = document.getElementById('joints');
 for (const [title, test] of Object.entries(groups)) {
-  const d = document.createElement('details');
-  d.open = title === 'Index' || title === 'Thumb';
+  const d = document.createElement('details'); d.open = title === 'Wrist' || title === 'Index';
   d.innerHTML = `<summary>${title}</summary>`;
   for (const [name, j] of Object.entries(joints)) {
     if (!test(name)) continue;
-    const row = document.createElement('label');
-    row.className = 'joint';
+    const row = document.createElement('label'); row.className = 'joint';
     const short = name.replace(/^(wrist|thumb|index|middle|ring|little)_/, '').replaceAll('_', ' ');
     row.innerHTML = `<span>${short}</span><input type="range" min="${j.limits[0]}" max="${j.limits[1]}" step="0.5" aria-label="${name}"><output></output>`;
     const input = row.querySelector('input');
-    input.oninput = () => {
-      demo.checked = false;
-      q[name] = to[name] = from[name] = +input.value;
-      for (const k in contact) delete contact[k];
-      dur = 0;
-    };
-    sliders[name] = { input, out: row.querySelector('output'), j };
+    input.oninput = () => { demo.checked = false; q[name] = to[name] = from[name] = +input.value; dur = 0; };
+    sliders[name] = { input, out: row.querySelector('output') };
     d.append(row);
   }
   jbox.append(d);
 }
-const frame = () => {
-  for (const m of bayParts) m.visible = bayBox.checked;
-  if (params.get('capture')) return;
-  if (bayBox.checked) { camera.position.set(400, 170, 700); controls.target.set(0, -15, 0); }
-  else { camera.position.set(190, 150, 330); controls.target.set(0, 82, 0); }
-};
-bayBox.onchange = frame;
-frame();
 const actRows = {};
 const actTable = document.getElementById('acts');
 for (const a of spec.actuators) {
@@ -256,125 +385,199 @@ for (const a of spec.actuators) {
   tr.innerHTML = `<td>${a.id}  ${a.joint.replaceAll('_', ' ')}</td><td></td><td></td>`;
   actRows[a.id] = tr.cells;
 }
-// ---- grip: close toward a fist; joints stop where the object is; stalled servos sit at the current ceiling
-const strength = document.getElementById('strength'), objsize = document.getElementById('objsize');
-const labels = () => {
-  document.getElementById('strengthOut').textContent = strength.value + '%';
-  document.getElementById('objOut').textContent = objsize.value + ' mm';
-};
-strength.oninput = objsize.oninput = () => { labels(); if (Object.keys(contact).length) grip(0.3); };
-labels();
-const grip = (seconds = 1.2) => {
-  demo.checked = false;
-  const fist = resolve(lib.gestures.fist);
-  // crude object model: the bigger the object, the earlier each flexion joint stops (not a contact solver)
-  const f = THREE.MathUtils.clamp(1.25 - objsize.value / 80, 0.12, 1);
-  const pose = {};
-  for (const k in contact) delete contact[k];
-  for (const a of spec.actuators) {
-    const j = a.joint, rest = joints[j].rest;
-    const flex = /_(mcp_flex|pip|dip|mcp|ip)$/.test(j) && Math.abs(fist[j] - rest) > 2;
-    pose[j] = flex ? rest + (fist[j] - rest) * f : fist[j];
-    if (flex && f < 1) contact[j] = Math.round(STALL[a.servo] * strength.value / 100);
-  }
-  current = 'grip';
-  Object.assign(from, q); Object.assign(to, pose);
-  t0 = performance.now(); dur = seconds * 1000;
-  for (const b of document.querySelectorAll('#gestures button')) b.classList.remove('on');
-};
-document.getElementById('gripBtn').onclick = () => grip();
-document.getElementById('releaseBtn').onclick = () => { for (const k in contact) delete contact[k]; goTo('open'); };
-const reach = document.getElementById('reach');
-for (const r of lib.opposition_reach) reach.insertAdjacentHTML('beforeend', `<tr><td>${r.finger} tip</td><td>${r.tip_gap_mm.toFixed(2)}</td></tr>`);
 
-// ---- loop
+// ---------------------------------------------------------------- assembly
+plan[2].title = "Trial fit N20 motors from below. Check connector clearance and flush screw heads before fitting drums.";
+plan[3].title = "Fit the lower D drum, upper drum and washer. Leave the axial clamp loose for threading.";
+plan[15].title = "Set pretension on the bench and secure the axial clamp. Check for slip before powering. Fit the removable guard last.";
+plan[4].title = "Fit the populated controller on four 10 mm spacers. Verify lead slack and plug access before fastening.";
+const steps = plan.filter(s => s.items.some(i => i.comp) || (s.hardware || []).length || /Tendon|Pretension/.test(s.title));
+const stepOfComp = {}, stepOfHw = {};
+steps.forEach((s, i) => {
+  for (const it of s.items) if (it.comp) stepOfComp[it.comp] = { i, it };
+  for (const h of s.hardware || []) stepOfHw[h] = i;
+});
+const tendonStep = steps.findIndex(s => /^Tendons/.test(s.title));
+const stepList = document.getElementById('steps');
+steps.forEach((s, i) => {
+  const li = document.createElement('li'); li.textContent = s.title.split(':')[0];
+  li.title = s.title; li.onclick = () => { playing = true; startBuild(i); }; stepList.append(li);
+});
+let bStep = 0, bT0 = 0, playing = true;
+const bSpeed = document.getElementById('bSpeed');
+const stepDur = i => {
+  const nh = (steps[i].hardware || []).length;
+  return (2.2 + Math.min(nh, 48) * 0.05) * 1000 / +bSpeed.value;
+};
+bSpeed.oninput = () => document.getElementById('bSpeedOut').textContent = (+bSpeed.value).toFixed(1) + '×';
+bSpeed.oninput();
+const showAll = () => {
+  for (const { rec } of Object.values(comps)) { rec.holder.visible = true; rec.holder.position.set(0, 0, 0); }
+  for (const x of Object.values(hw)) { x.vis = true; x.rec.holder.position.set(0, 0, 0); }
+  lineVisible = true; lgeo.setDrawRange(0, Infinity); applyLook();
+};
+const stepCentre = i => {
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3(); const v = new THREE.Vector3();
+  for (const it of steps[i].items) if (it.comp) box.expandByPoint(v.setFromMatrixPosition(nodes[it.comp].matrixWorld));
+  for (const h of steps[i].hardware || []) box.expandByPoint(v.setFromMatrixPosition(hw[h].g.matrixWorld));
+  if (box.isEmpty()) return VIEW.hand;
+  const c = box.getCenter(new THREE.Vector3()), r = Math.max(45, box.getSize(new THREE.Vector3()).length() * 0.75);
+  const dir = new THREE.Vector3(0.55, 0.45, 0.70).normalize();
+  return { pos: c.clone().addScaledVector(dir, r * 3.1).toArray(), target: c.toArray() };
+};
+const startBuild = i => {
+  bStep = Math.max(0, Math.min(steps.length - 1, i)); bT0 = performance.now();
+  Object.assign(q, resolve({})); applyPose();
+  const v = /^Tendons|^Pretension/.test(steps[bStep].title) ? VIEW.hand : stepCentre(bStep);
+  flyTo(v);
+  [...stepList.children].forEach((li, k) => { li.className = k < bStep ? 'done' : k === bStep ? 'now' : ''; });
+  caption.innerHTML = `<b>${bStep + 1}/${steps.length}</b> ${steps[bStep].title}`;
+};
+const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const clamp01 = t => Math.min(1, Math.max(0, t));
+const buildFrame = now => {
+  const T = stepDur(bStep);
+  const k = clamp01((now - bT0) / T);
+  const hwIds = steps[bStep].hardware || [];
+  for (const [cid, { rec }] of Object.entries(comps)) {
+    const s = stepOfComp[cid];
+    const at = s ? s.i : 0;
+    rec.holder.visible = at <= bStep;
+    rec.holder.position.set(0, 0, 0);
+    if (s && at === bStep && s.it.dir) {
+      const kk = easeIO(clamp01(k / 0.5));
+      rec.holder.position.set(...s.it.dir).multiplyScalar(-(s.it.dist || 20) * (1 - kk));
+    }
+  }
+  hwIds.forEach((id, n) => {
+    const x = hw[id];
+    const a = 0.35 + 0.5 * n / Math.max(1, hwIds.length), b = a + 0.25;
+    const kk = easeIO(clamp01((k - a) / (b - a)));
+    // dir is in the component frame; the item's group carries its own rotation T
+    const d = new THREE.Vector3(...x.h.dir).applyMatrix4(new THREE.Matrix4().copy(x.g.matrix).invert().setPosition(0, 0, 0));
+    x.rec.holder.position.copy(d.multiplyScalar(-x.h.dist * (1 - kk)));
+  });
+  for (const [id, x] of Object.entries(hw)) {
+    const s = stepOfHw[id];
+    x.vis = s === undefined ? (stepOfComp[x.h.comp]?.i ?? 0) <= bStep : s <= bStep;
+    if (s !== bStep) x.rec.holder.position.set(0, 0, 0);
+  }
+  lineVisible = tendonStep >= 0 && bStep >= tendonStep;
+  if (bStep === tendonStep) {
+    const n = Math.round(tendonSegs * easeIO(k));
+    lgeo.setDrawRange(0, Math.max(0, (segs.length - tendonSegs + n)) * 2);
+  } else lgeo.setDrawRange(0, Infinity);
+  if (/^Pretension/.test(steps[bStep].title)) {
+    for (const a of spec.actuators) for (const d of drumsOf[a.id] || []) d.spin.rotation.z = Math.sin(k * Math.PI) * 0.6;
+  }
+  applyLook();
+  if (k >= 1 && playing) {
+    if (bStep + 1 < steps.length) startBuild(bStep + 1);
+    else if (now - bT0 > T + 2500) startBuild(0);
+  }
+};
+document.getElementById('bPrev').onclick = () => { playing = false; startBuild(bStep - 1); bT0 = performance.now() - stepDur(bStep); };
+document.getElementById('bNext').onclick = () => { playing = false; startBuild(bStep + 1); };
+document.getElementById('bPlay').onclick = e => { playing = !playing; e.target.classList.toggle('on', playing); if (playing) startBuild(bStep); };
+
+// ---------------------------------------------------------------- loop
 const resize = () => {
   const w = stage.clientWidth, h = stage.clientHeight;
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
 };
 addEventListener('resize', resize); resize();
-const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 let seq = 0, holdUntil = 0;
-const fixedPose = params.get('gesture');
-if (fixedPose) { demo.checked = false; Object.assign(q, resolve(lib.gestures[fixedPose] || {})); Object.assign(to, q); Object.assign(from, q); current = fixedPose; }
-if (params.get('view') === 'palm') camera.position.set(-150, 140, -340);
-window.hand = { goTo, joints, q, lib, spec, setTime: null };
-renderer.setAnimationLoop(now => {
-  if (dur > 0) {
-    const t = Math.min(1, (now - t0) / dur);
-    const k = ease(t);
-    for (const name in q) q[name] = from[name] + (to[name] - from[name]) * k;
-    if (t >= 1) { dur = 0; holdUntil = now + 450; }
+if (params.get('gesture')) { demo.checked = false; Object.assign(q, resolve(lib.gestures[params.get('gesture')] || {})); Object.assign(to, q); }
+if (params.get('view') && VIEW[params.get('view')]) flyTo(VIEW[params.get('view')], true);
+const tick = now => {
+  if (mode === 'build') buildFrame(now);
+  else if (dur > 0) {
+    const t = Math.min(1, (now - t0) / dur), k = easeIO(t);
+    for (const n in q) q[n] = from[n] + (to[n] - from[n]) * progress(destination, n, k);
+    if (t >= 1) { dur = 0; holdUntil = now + 500; }
   } else if (demo.checked && now > holdUntil) {
-    seq = (seq + 1) % lib.demo_sequence.length;
-    goTo(lib.demo_sequence[seq], 1.0);
+    seq = (seq + 1) % lib.demo_sequence.length; goTo(lib.demo_sequence[seq], 1.0);
   }
   applyPose();
-  for (const [name, s] of Object.entries(sliders)) {
-    if (document.activeElement !== s.input) s.input.value = q[name];
-    s.out.textContent = q[name].toFixed(0) + '°';
+  if (mode !== 'build' || !/^Pretension/.test(steps[bStep].title)) spinDrums();
+  updateLines();
+  for (const [n, s] of Object.entries(sliders)) {
+    if (document.activeElement !== s.input) s.input.value = q[n];
+    s.out.textContent = q[n].toFixed(0) + '°';
   }
-  let total = 0;
-  for (const { a, g } of spokes) {
+  if (mode === 'drive') for (const a of spec.actuators) {
     const d = drumDeg(a);
-    g.rotation.z = THREE.MathUtils.degToRad(d) * a.drum_axis[2];
-    const moving = dur > 0 && Math.abs(to[a.joint] - q[a.joint]) > 0.5;
-    const ma = dur === 0 && contact[a.joint] ? contact[a.joint] : moving ? 60 : 15;
-    total += ma;
     actRows[a.id][1].textContent = d.toFixed(0) + '°';
-    actRows[a.id][2].textContent = ma;
+    actRows[a.id][2].textContent = Math.round(d / 360 * a.counts_per_rev);
   }
-  if (Object.keys(contact).length && dur === 0)
-    document.getElementById('gripNote').textContent = `Holding: ${Object.keys(contact).length} joints in contact, bus draw about ${(total / 1000).toFixed(1)} A at 5 V (simulated; drive model only, no contact physics).`;
+  if (camGoal) {
+    camera.position.lerp(camGoal.pos, 0.06); controls.target.lerp(camGoal.target, 0.06);
+    if (camera.position.distanceTo(camGoal.pos) < 0.5) camGoal = null;
+  }
   controls.update();
   renderer.render(scene, camera);
-});
+};
+await Promise.all(pending);
+status.textContent = missing.size ? `missing meshes: ${[...missing].join(', ')}` : '';
+applyLook();
+window.hand = { goTo, joints, q, spec, lib, plan, startBuild, setMode };
+if (params.get('mode')) setMode(params.get('mode'));
+if (!params.get('capture')) renderer.setAnimationLoop(tick);
 
-// ---- capture mode (used to produce the GIFs in media/): ?capture=demo|oppose|grasp
-// Renders the sequence frame by frame, encodes a GIF in the page and POSTs it to tools/serve.py.
+// ---------------------------------------------------------------- capture (tools/serve.py): ?capture=demo|drive|assembly
 const capture = params.get('capture');
 if (capture) {
   const { GIFEncoder, quantize, applyPalette } = await import('https://unpkg.com/gifenc@1.0.3/dist/gifenc.esm.js');
-  await Promise.all(pending);
-  renderer.setAnimationLoop(null);
-  const W = 460, H = 420;
-  renderer.setPixelRatio(1); renderer.setSize(W, H, false);
-  camera.aspect = W / H; camera.updateProjectionMatrix();
-  const clips = {
-    demo: { seq: lib.demo_sequence, cam: [225, 175, 390] },
-    oppose: { seq: ['open', 'oppose_index', 'open', 'oppose_middle', 'open', 'oppose_ring', 'open', 'oppose_little', 'open'], cam: [265, 215, -290] },
-    grasp: { seq: ['open', 'relaxed', 'fist', 'relaxed', 'open', 'spread', 'open'], cam: [-175, 160, -400] },
-    independent: { seq: ['open', 'dip_only', 'open', 'tabletop', 'claw', 'hook', 'open'], cam: [300, 120, 300] },
-    drive: { seq: ['open', 'fist', 'open', 'oppose_index', 'open', 'wrist_flex', 'wrist_extend', 'open'], cam: [370, 200, 740], target: [0, -12, 0], bay: true },
-  };
-  const clip = clips[capture];
-  for (const m of bayParts) m.visible = !!clip.bay;
-  camera.position.set(...clip.cam); controls.target.set(...(clip.target || [0, 84, 0])); controls.update();
+  const W = +(params.get('w') || 560), H = +(params.get('h') || 440);
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d', { willReadFrequently: true });
   const gif = GIFEncoder();
-  const shot = delay => {
-    applyPose(); renderer.render(scene, camera);
+  const shot = (delay, label) => {
+    renderer.render(scene, camera);
     ctx.drawImage(renderer.domElement, 0, 0, W, H);
+    if (label) {
+      ctx.font = '600 14px system-ui, sans-serif'; ctx.fillStyle = '#1d1f23';
+      ctx.fillText(label, 14, H - 16);
+    }
     const { data } = ctx.getImageData(0, 0, W, H);
     const palette = quantize(data, 128);
     gif.writeFrame(applyPalette(data, palette), W, H, { palette, delay });
   };
-  let prev = resolve(lib.gestures[clip.seq[0]] || {});
-  const spin = () => { for (const { a, g } of spokes) g.rotation.z = THREE.MathUtils.degToRad(drumDeg(a)) * a.drum_axis[2]; };
-  Object.assign(q, prev); spin(); shot(500);
-  for (const name of clip.seq.slice(1)) {
-    const next = resolve(lib.gestures[name] || {});
-    const N = 12;
-    for (let i = 1; i <= N; i++) {
-      const k = ease(i / N);
-      for (const j in q) q[j] = prev[j] + (next[j] - prev[j]) * k;
-      spin();
-      shot(i === N ? 450 : 60);
+  const step = (now) => { tick(now); };
+  if (capture === 'assembly') {
+    setMode('build'); playing = false;
+    for (let i = 0; i < steps.length; i++) {
+      startBuild(i);
+      const v = /^Tendons|^Pretension/.test(steps[i].title) ? VIEW.hand : stepCentre(i);
+      flyTo(v, true);
+      const T = stepDur(i), N = Math.max(14, Math.round(T / 110));
+      for (let f = 0; f <= N; f++) { const now = bT0 + T * f / N; buildFrame(now); applyPose(); updateLines(); controls.update(); shot(f === N ? 700 : 80, `${i + 1}/${steps.length}  ${steps[i].title.split(':')[0]}`); }
+      status.textContent = `capturing step ${i + 1}/${steps.length}`;
     }
-    prev = next;
-    status.textContent = `capturing ${name}`;
+  } else {
+    const clips = {
+      demo: { seq: lib.demo_sequence, view: VIEW.hand },
+      xray: { seq: ['open', 'fist', 'open', 'oppose_index', 'open', 'wrist_flex', 'wrist_extend', 'open'], view: VIEW.hand, xray: true },
+      drive: { seq: ['open', 'fist', 'open', 'oppose_index', 'open', 'wrist_flex', 'wrist_extend', 'open'], view: VIEW.drive },
+    };
+    const clip = clips[capture];
+    xray.checked = !!clip.xray; applyLook();
+    flyTo(clip.view, true); controls.update();
+    let prev = resolve(lib.gestures[clip.seq[0]] || {});
+    Object.assign(q, prev); applyPose(); spinDrums(); updateLines(); shot(500, clip.seq[0]);
+    for (const name of clip.seq.slice(1)) {
+      const next = resolve(lib.gestures[name] || {});
+      const N = 14;
+      for (let i = 1; i <= N; i++) {
+        const k = easeIO(i / N);
+        for (const j in q) q[j] = prev[j] + (next[j] - prev[j]) * progress(name, j, k);
+        applyPose(); spinDrums(); updateLines(); shot(i === N ? 450 : 60, name.replaceAll('_', ' '));
+      }
+      prev = next;
+      status.textContent = `capturing ${name}`;
+    }
   }
   gif.finish();
   const r = await fetch(`/upload?name=${capture}.gif`, { method: 'POST', body: gif.bytes() });
