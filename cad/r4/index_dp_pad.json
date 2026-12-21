@@ -1,0 +1,51 @@
+[
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "box",
+      "name": "Contact",
+      "params": {
+        "length": 7.3,
+        "width": 5.0,
+        "height": 2
+      },
+      "at": [
+        0,
+        10.1,
+        -5.3
+      ]
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "fillet",
+      "name": "Plan",
+      "params": {
+        "radius": 1.4
+      },
+      "refs": {
+        "edges": {
+          "of": "edge",
+          "parallel": "z"
+        }
+      }
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "fillet",
+      "name": "Roll",
+      "params": {
+        "radius": 0.85
+      },
+      "refs": {
+        "edges": {
+          "of": "edge",
+          "side": "bottom"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "index_pp": {
+    "records": 19,
+    "contacts": []
+  },
+  "index_mp": {
+    "records": 2,
+    "contacts": []
+  },
+  "middle_pp": {
+    "records": 19,
+    "contacts": []
+  },
+  "middle_mp": {
+    "records": 2,
+    "contacts": []
+  },
+  "ring_pp": {
+    "records": 19,
+    "contacts": []
+  },
+  "ring_mp": {
+    "records": 2,
+    "contacts": []
+  },
+  "little_pp": {
+    "records": 19,
+    "contacts": []
+  },
+  "little_mp": {
+    "records": 2,
+    "contacts": []
+  },
+  "thumb_mc": {
+    "records": 19,
+    "contacts": []
+  },
+  "thumb_pp": {
+    "records": 2,
+    "contacts": []
+  },
+  "ring_mc": {
+    "records": 16,
+    "contacts": []
+  },
+  "little_mc": {
+    "records": 16,
+    "contacts": []
+  },
+  "thumb_base": {
+    "records": 21,
+    "contacts": []
+  },
+  "palm": {
+    "records": 518,
+    "contacts": []
+  },
+  "carpal": {
+    "records": 859,
+    "contacts": []
+  },
+  "forearm_mount": {
+    "records": 690,
+    "contacts": []
+  },
+  "forearm_frame": {
+    "records": 96,
+    "contacts": []
+  }
+}

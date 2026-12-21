@@ -1,5 +1,7 @@
 # ANTHROHAND-R1
 
+> **[R6 engineering trial](cad/r6/README.md)** · [Assembly STEP](cad/r6/Anthrohand_R6.step) · [Wiring preview](cad/r6/wiring.png). The viewer uses the N20 design. The servo specifications, prices and animations below refer to an older revision. Full-range operation is not cleared.
+
 A tendon-driven robot hand laid out on human hand anatomy: five digits, 24 joints, **one motor per joint**, bone-shaped links, and a bill of materials of real, purchasable components. Every servo reports its position (encoder) and its current, so the hand can grip at a chosen strength and know where its fingers stopped.
 
 **Status: design stage.** Nothing here has been printed, assembled or load-tested, and the control code has only run against a simulator. What has been checked, and what failed, is listed under [What has been verified](#what-has-been-verified).
