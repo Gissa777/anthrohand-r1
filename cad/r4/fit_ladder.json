@@ -1,0 +1,342 @@
+[
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "box",
+      "name": "Plate",
+      "params": {
+        "length": 66,
+        "width": 18,
+        "height": 4
+      },
+      "at": [
+        0,
+        0,
+        2
+      ]
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "Pocket682_0",
+      "params": {
+        "radius": 2.45,
+        "height": 2.35
+      },
+      "at": [
+        -27.5,
+        -3.5,
+        2.825
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "Skin_0",
+      "params": {
+        "radius": 1.15,
+        "height": 3
+      },
+      "at": [
+        -27.5,
+        -3.5,
+        1
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "PressBore_0",
+      "params": {
+        "radius": 0.9,
+        "height": 5
+      },
+      "at": [
+        -27.5,
+        4.5,
+        2
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "Pocket682_1",
+      "params": {
+        "radius": 2.475,
+        "height": 2.35
+      },
+      "at": [
+        -16.5,
+        -3.5,
+        2.825
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "Skin_1",
+      "params": {
+        "radius": 1.15,
+        "height": 3
+      },
+      "at": [
+        -16.5,
+        -3.5,
+        1
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "PressBore_1",
+      "params": {
+        "radius": 0.925,
+        "height": 5
+      },
+      "at": [
+        -16.5,
+        4.5,
+        2
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "Pocket682_2",
+      "params": {
+        "radius": 2.5,
+        "height": 2.35
+      },
+      "at": [
+        -5.5,
+        -3.5,
+        2.825
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "Skin_2",
+      "params": {
+        "radius": 1.15,
+        "height": 3
+      },
+      "at": [
+        -5.5,
+        -3.5,
+        1
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "PressBore_2",
+      "params": {
+        "radius": 0.95,
+        "height": 5
+      },
+      "at": [
+        -5.5,
+        4.5,
+        2
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "Pocket682_3",
+      "params": {
+        "radius": 2.525,
+        "height": 2.35
+      },
+      "at": [
+        5.5,
+        -3.5,
+        2.825
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "Skin_3",
+      "params": {
+        "radius": 1.15,
+        "height": 3
+      },
+      "at": [
+        5.5,
+        -3.5,
+        1
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "PressBore_3",
+      "params": {
+        "radius": 0.975,
+        "height": 5
+      },
+      "at": [
+        5.5,
+        4.5,
+        2
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "Pocket682_4",
+      "params": {
+        "radius": 2.55,
+        "height": 2.35
+      },
+      "at": [
+        16.5,
+        -3.5,
+        2.825
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "Skin_4",
+      "params": {
+        "radius": 1.15,
+        "height": 3
+      },
+      "at": [
+        16.5,
+        -3.5,
+        1
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "PressBore_4",
+      "params": {
+        "radius": 1,
+        "height": 5
+      },
+      "at": [
+        16.5,
+        4.5,
+        2
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "Pocket682_5",
+      "params": {
+        "radius": 2.575,
+        "height": 2.35
+      },
+      "at": [
+        27.5,
+        -3.5,
+        2.825
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "Skin_5",
+      "params": {
+        "radius": 1.15,
+        "height": 3
+      },
+      "at": [
+        27.5,
+        -3.5,
+        1
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "PressBore_5",
+      "params": {
+        "radius": 1.025,
+        "height": 5
+      },
+      "at": [
+        27.5,
+        4.5,
+        2
+      ],
+      "mode": "cut"
+    }
+  },
+  {
+    "op": "add_feature",
+    "feature": {
+      "type": "cylinder",
+      "name": "StartNotch",
+      "at": [
+        -33,
+        0,
+        2
+      ],
+      "params": {
+        "radius": 2,
+        "height": 6
+      },
+      "mode": "cut"
+    }
+  }
+]
